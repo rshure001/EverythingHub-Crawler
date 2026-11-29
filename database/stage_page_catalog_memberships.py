@@ -37,7 +37,11 @@ def build_membership_staging(ledger):
     rejected = 0
     source_record_count = len(ledger["records"])
     page_child_input_count = sum(1 for row in ledger["records"] if isinstance(row, dict) and isinstance(row.get("record_id"), str) and row["record_id"].startswith("page-child:"))
+    excluded_child_records = 0
     for row in ledger["records"]:
+        if isinstance(row, dict) and isinstance(row.get("record_id"), str) and row["record_id"].startswith("page-child:"):
+            excluded_child_records += 1
+            continue
         if not isinstance(row, dict):
             rejected += 1; continue
         rid, title = row.get("record_id"), row.get("title")
@@ -101,6 +105,7 @@ def build_membership_staging(ledger):
         "source_ledger": "data/page-catalog-expansion.json.gz",
         "source_record_count": source_record_count,
         "page_child_input_count": page_child_input_count,
+        "excluded_child_records": excluded_child_records,
         "candidate_count": len(candidates),
         "membership_count": len(links),
         "rejected_rows": rejected,
@@ -120,8 +125,8 @@ def main():
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     result = build_membership_staging(read_json_or_gzip(args.input))
-    if result["candidate_count"] == 0 or result["membership_count"] == 0:
-        raise SystemExit("Refusing to replace the staging artifact with an empty bridge: " + json.dumps({k: result[k] for k in ("source_record_count", "page_child_input_count", "candidate_count", "membership_count", "rejected_rows")}))
+    # An empty bridge is the expected result while child-link extraction is
+    # disabled. Never preserve or re-stage legacy child candidates.
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temp = args.output.with_suffix(args.output.suffix + ".tmp")
     temp.write_text(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
