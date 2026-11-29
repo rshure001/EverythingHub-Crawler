@@ -135,11 +135,16 @@
   search.placeholder = "Find a catalog by name, source, or subject";
   search.setAttribute("aria-label", "Find a catalog");
   search.hidden = true;
+  const recordSearch = document.createElement("input");
+  recordSearch.type = "search";
+  recordSearch.placeholder = "Search entries inside the selected catalog";
+  recordSearch.setAttribute("aria-label", "Search catalog entries");
+  recordSearch.hidden = true;
   const grid = document.createElement("div");
   grid.className = "eh-catalog-grid";
   const detail = document.createElement("div");
   detail.className = "eh-catalog-records";
-  panel.append(status, search, grid, detail);
+  panel.append(status, search, recordSearch, grid, detail);
   section.append(heading, intro, toggle, panel);
   results.insertAdjacentElement("afterend", section);
 
@@ -244,7 +249,7 @@
   }
   function renderDocuments() {
     if (!selectedCatalog) return;
-    const query = documentQuery.trim().toLocaleLowerCase();
+    const query = recordSearch.value.trim().toLocaleLowerCase();
     const matches = selectedDocuments.filter(doc =>
       [doc.title, doc.record_type, doc.description, doc.search_text]
         .some(value => String(value || "").toLocaleLowerCase().includes(query))
@@ -305,7 +310,8 @@
           );
       selectedCatalog = item;
       selectedDocuments = docs.filter(doc => doc.public_search_allowed === true);
-      documentQuery = "";
+      recordSearch.value = "";
+      recordSearch.hidden = false;
       renderDocuments();
       status.textContent = "Verified " + item.title + " · " + selectedDocuments.length.toLocaleString() + " searchable entries loaded.";
     } catch (error) {
@@ -331,5 +337,6 @@
     } finally { toggle.disabled = false; }
   });
   search.addEventListener("input", () => { visibleCount = 24; renderCatalogs(); });
+  recordSearch.addEventListener("input", renderDocuments);
   intro.textContent = "Browse free, source-attributed catalogs and their searchable entries. Only records cleared for public search are shown.";
 })();
