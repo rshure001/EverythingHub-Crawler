@@ -21,7 +21,7 @@ const MAX_CATALOG_METADATA_CANDIDATES = 4;
 const MAX_CATALOG_INDEX_FETCHES = 3;
 const MAX_SEARCH_CACHE_ENTRIES = 64;
 const MAX_CATALOG_CACHE_ENTRIES = 5;
-const MAX_SOURCE_PAGES = 250_000;
+const MAX_SOURCE_PAGES = 300_000;
 const MAX_CATALOGS = 30_000;
 // A catalog snapshot contains one index per catalog, up to 256 search shards, and six shared artifacts.
 const MAX_MANIFEST_FILES = MAX_CATALOGS + 1024;
