@@ -163,4 +163,4 @@ jobs:
           path: data/page-derived-catalogs/
           if-no-files-found: error
 
-# Trigger incremental retroactive catalog analysis 2026-11-21 16:28Z.
+# Recovery wake-up 2026-11-29 00:50Z: rebuild candidate catalogs against the latest 245826-page index; preserve all integrity and source-rights gates.
