@@ -91,7 +91,7 @@ class StaticSearchTests(unittest.TestCase):
             api._manifest_int(manifest_bytes, "manifest bytes", 1, api.MAX_MANIFEST_BYTES),
             manifest_bytes,
         )
-        self.assertEqual(api.MAX_PAGES, 250_000)
+        self.assertEqual(api.MAX_PAGES, 300_000)
         self.assertEqual(api.MAX_SHARDS, 900)
         self.assertEqual(api.MAX_PAGES_PER_SHARD, 2_000)
         self.assertGreater(max_pages_per_shard, 0)
@@ -103,7 +103,7 @@ class StaticSearchTests(unittest.TestCase):
 
     def test_capacity_rejects_values_above_publisher_envelope(self):
         limits = [
-            (250_001, "total_pages", api.MAX_PAGES),
+            (300_001, "total_pages", api.MAX_PAGES),
             (901, "shard_count", api.MAX_SHARDS),
             (2_001, "shard pages", api.MAX_PAGES_PER_SHARD),
             (150_000_001, "total compressed bytes", api.MAX_TOTAL_COMPRESSED_BYTES),
