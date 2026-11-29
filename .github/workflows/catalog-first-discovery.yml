@@ -41,7 +41,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: catalog-first-discovery-${{ github.ref }}
+  group: everythinghub-main-writers-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
