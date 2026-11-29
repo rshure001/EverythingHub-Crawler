@@ -88,3 +88,248 @@
     }
   });
 })();
+
+(() => {
+  "use strict";
+  const results = document.getElementById("results");
+  if (!results || document.getElementById("eh-catalog-explorer")) return;
+  const base = "https://raw.githubusercontent.com/rshure001/EverythingHub-Crawler/main/data/universal-catalog-indexes/";
+  const manifestUrl = base + "manifest.json";
+  const style = document.createElement("style");
+  style.textContent = [
+    "#eh-catalog-explorer{max-width:1100px;margin:28px auto;padding:18px;border:1px solid #39ff9a55;border-radius:18px;background:linear-gradient(145deg,#071d24,#082d2b);color:#effff8}",
+    "#eh-catalog-explorer h2{margin:0 0 6px;color:#f5c66b;font-size:22px}",
+    "#eh-catalog-explorer p{margin:6px 0 14px;color:#c8ded6}",
+    "#eh-catalog-explorer button{border:1px solid #39ff9a;border-radius:999px;background:#063b2e;color:#eafff5;padding:9px 14px;font-weight:700;cursor:pointer}",
+    "#eh-catalog-explorer button:disabled{opacity:.55;cursor:wait}",
+    "#eh-catalog-explorer input{width:min(100%,520px);box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #58a98a;background:#03171d;color:#fff;margin:10px 0}",
+    ".eh-catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}",
+    ".eh-catalog-card{padding:12px;border:1px solid #3b806a;border-radius:12px;background:#09242a;min-width:0}",
+    ".eh-catalog-card strong{display:block;color:#fff;margin-bottom:5px;overflow-wrap:anywhere}",
+    ".eh-catalog-meta{font-size:12px;color:#b8d5c9;margin:4px 0 10px}",
+    ".eh-catalog-records{margin-top:14px;padding-top:14px;border-top:1px solid #39ff9a55}",
+    ".eh-catalog-record{padding:10px 0;border-bottom:1px solid #ffffff20}",
+    ".eh-catalog-record a{color:#aaff75}",
+    ".eh-catalog-status{font-size:13px;color:#f4d28c}",
+    "@media(max-width:600px){#eh-catalog-explorer{margin:18px 10px;padding:14px}.eh-catalog-grid{grid-template-columns:1fr}}"
+  ].join("");
+  document.head.append(style);
+
+  const section = document.createElement("section");
+  section.id = "eh-catalog-explorer";
+  section.setAttribute("aria-label", "Browse verified open-data catalogs");
+  const heading = document.createElement("h2");
+  heading.textContent = "Explore catalogs";
+  const intro = document.createElement("p");
+  intro.textContent = "Browse free, source-attributed catalogs and their searchable entries.";
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.textContent = "Browse catalogs";
+  const panel = document.createElement("div");
+  panel.hidden = true;
+  const status = document.createElement("p");
+  status.className = "eh-catalog-status";
+  status.setAttribute("role", "status");
+  const search = document.createElement("input");
+  search.type = "search";
+  search.placeholder = "Find a catalog by name, source, or subject";
+  search.setAttribute("aria-label", "Find a catalog");
+  search.hidden = true;
+  const grid = document.createElement("div");
+  grid.className = "eh-catalog-grid";
+  const detail = document.createElement("div");
+  detail.className = "eh-catalog-records";
+  panel.append(status, search, grid, detail);
+  section.append(heading, intro, toggle, panel);
+  results.insertAdjacentElement("afterend", section);
+
+  let manifest = null;
+  let visibleCount = 24;
+  let selectedCatalog = null;
+  let selectedDocuments = [];
+  let documentQuery = "";
+  const shardCache = new Map();
+
+  function safeLink(value) {
+    try {
+      const url = new URL(String(value || ""));
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch (_) { return ""; }
+  }
+  function addLink(parent, value, label) {
+    const href = safeLink(value);
+    if (!href) return;
+    const a = document.createElement("a");
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = label;
+    parent.append(a);
+  }
+  async function loadManifest() {
+    if (manifest) return manifest;
+    const response = await fetch(manifestUrl, { cache: "no-store", mode: "cors" });
+    if (!response.ok) throw new Error("Catalog manifest request failed: HTTP " + response.status);
+    const data = await response.json();
+    if (!data || !Array.isArray(data.catalog_indexes) || !Array.isArray(data.shards) ||
+        !Number.isInteger(data.catalog_count) || data.catalog_indexes.length !== data.catalog_count) {
+      throw new Error("Catalog manifest failed validation.");
+    }
+    manifest = data;
+    return data;
+  }
+  async function loadShard(file) {
+    if (shardCache.has(file)) return shardCache.get(file);
+    const task = (async () => {
+      const descriptor = manifest.shards.find(item => item.file === file);
+      if (!descriptor || !Number.isInteger(descriptor.bytes) || !/^[a-f0-9]{64}$/i.test(descriptor.sha256 || "")) {
+        throw new Error("Catalog shard is not listed in the verified manifest.");
+      }
+      const response = await fetch(base + file, { cache: "force-cache", mode: "cors" });
+      if (!response.ok) throw new Error("Catalog shard request failed: HTTP " + response.status);
+      const compressed = await response.arrayBuffer();
+      if (compressed.byteLength !== descriptor.bytes) throw new Error("Catalog shard size does not match its manifest.");
+      if (!crypto.subtle || typeof DecompressionStream !== "function") throw new Error("This browser cannot verify and decompress catalog shards.");
+      const digest = await crypto.subtle.digest("SHA-256", compressed);
+      const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+      if (hash !== descriptor.sha256) throw new Error("Catalog shard integrity check failed.");
+      const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const payload = JSON.parse(await new Response(stream).text());
+      if (!payload || !Array.isArray(payload.catalog_indexes)) throw new Error("Catalog shard has an invalid structure.");
+      return payload;
+    })();
+    shardCache.set(file, task);
+    try { return await task; } catch (error) { shardCache.delete(file); throw error; }
+  }
+  function publicCatalogs() {
+    return manifest.catalog_indexes.filter(item =>
+      item.public_search_allowed === true &&
+      item.record_level_clearance === "eligible_per_record" &&
+      ["reviewed", "reviewed_per_dataset"].includes(item.source_terms_status)
+    ).sort((a, b) => String(a.title || "").localeCompare(String(b.title || "")));
+  }
+  function renderCatalogs() {
+    const query = search.value.trim().toLocaleLowerCase();
+    const all = publicCatalogs().filter(item =>
+      [item.title, item.publisher, item.catalog_type, item.subject, item.geography]
+        .some(value => String(value || "").toLocaleLowerCase().includes(query))
+    );
+    grid.replaceChildren();
+    const shown = all.slice(0, visibleCount);
+    for (const item of shown) {
+      const card = document.createElement("article");
+      card.className = "eh-catalog-card";
+      const title = document.createElement("strong");
+      title.textContent = item.title || "Untitled catalog";
+      const meta = document.createElement("div");
+      meta.className = "eh-catalog-meta";
+      meta.textContent = [item.publisher, item.catalog_type, item.record_count + " entries", item.catalog_level]
+        .filter(Boolean).join(" · ");
+      const open = document.createElement("button");
+      open.type = "button";
+      open.textContent = "Open catalog";
+      open.addEventListener("click", () => openCatalog(item, open));
+      card.append(title, meta, open);
+      grid.append(card);
+    }
+    const more = document.createElement("button");
+    more.type = "button";
+    more.textContent = "Show more catalogs (" + Math.max(0, all.length - shown.length) + " remaining)";
+    more.hidden = all.length <= shown.length;
+    more.addEventListener("click", () => { visibleCount += 48; renderCatalogs(); });
+    grid.append(more);
+    status.textContent = all.length.toLocaleString() + " eligible catalogs · " +
+      Number(manifest.unique_public_records || 0).toLocaleString() + " searchable entries · " +
+      Number(manifest.public_record_memberships || 0).toLocaleString() + " catalog connections";
+  }
+  function renderDocuments() {
+    if (!selectedCatalog) return;
+    const query = documentQuery.trim().toLocaleLowerCase();
+    const matches = selectedDocuments.filter(doc =>
+      [doc.title, doc.record_type, doc.description, doc.search_text]
+        .some(value => String(value || "").toLocaleLowerCase().includes(query))
+    );
+    detail.replaceChildren();
+    const title = document.createElement("h3");
+    title.textContent = selectedCatalog.title || "Catalog entries";
+    const note = document.createElement("p");
+    note.textContent = matches.length.toLocaleString() + " searchable entries shown from this catalog. Source attribution is retained.";
+    detail.append(title, note);
+    if (selectedCatalog.source_terms_url) addLink(detail, selectedCatalog.source_terms_url, "Source terms");
+    const list = document.createElement("div");
+    for (const doc of matches.slice(0, 50)) {
+      const row = document.createElement("div");
+      row.className = "eh-catalog-record";
+      const name = document.createElement("strong");
+      name.textContent = doc.title || "Untitled entry";
+      const type = document.createElement("span");
+      type.textContent = " · " + String(doc.record_type || "record");
+      row.append(name, type);
+      const desc = document.createElement("p");
+      desc.textContent = String(doc.description || "").slice(0, 320);
+      row.append(desc);
+      addLink(row, doc.source_url, "Open original source");
+      list.append(row);
+    }
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No searchable entries are available in this catalog shard yet.";
+      list.append(empty);
+    } else if (matches.length > 50) {
+      const limit = document.createElement("p");
+      limit.textContent = "Showing the first 50 matches. Refine the search to narrow the list.";
+      list.append(limit);
+    }
+    detail.append(list);
+  }
+  async function openCatalog(item, button) {
+    button.disabled = true;
+    button.textContent = "Loading…";
+    detail.replaceChildren();
+    status.textContent = "Verifying catalog shard and loading entries…";
+    try {
+      let rootCatalog = item;
+      if (item.catalog_level !== "root" && item.parent_catalog_id) {
+        rootCatalog = manifest.catalog_indexes.find(row => row.catalog_id === item.parent_catalog_id);
+      }
+      if (!rootCatalog) throw new Error("Parent catalog index is unavailable.");
+      const shard = await loadShard(rootCatalog.file);
+      const rootRow = shard.catalog_indexes.find(row => row.catalog_id === rootCatalog.catalog_id);
+      if (!rootRow || !Array.isArray(rootRow.record_search_documents)) {
+        throw new Error("Root catalog search documents are missing.");
+      }
+      const docs = item.catalog_level === "root"
+        ? rootRow.record_search_documents
+        : rootRow.record_search_documents.filter(doc =>
+            Array.isArray(doc.catalog_ids) && doc.catalog_ids.includes(item.catalog_id)
+          );
+      selectedCatalog = item;
+      selectedDocuments = docs.filter(doc => doc.public_search_allowed === true);
+      documentQuery = "";
+      renderDocuments();
+      status.textContent = "Verified " + item.title + " · " + selectedDocuments.length.toLocaleString() + " searchable entries loaded.";
+    } catch (error) {
+      status.textContent = "Catalog could not be opened: " + (error && error.message ? error.message : "request failed");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Open catalog";
+    }
+  }
+  toggle.addEventListener("click", async () => {
+    panel.hidden = !panel.hidden;
+    if (panel.hidden) return;
+    toggle.disabled = true;
+    toggle.textContent = "Loading catalogs…";
+    try {
+      await loadManifest();
+      search.hidden = false;
+      toggle.textContent = "Browse " + publicCatalogs().length.toLocaleString() + " catalogs";
+      renderCatalogs();
+    } catch (error) {
+      status.textContent = "Catalog directory unavailable: " + (error && error.message ? error.message : "request failed");
+      toggle.textContent = "Retry catalog directory";
+    } finally { toggle.disabled = false; }
+  });
+  search.addEventListener("input", () => { visibleCount = 24; renderCatalogs(); });
+  intro.textContent = "Browse free, source-attributed catalogs and their searchable entries. Only records cleared for public search are shown.";
+})();
