@@ -64,5 +64,29 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/007_eh_quad_catalog_relationships.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "select 'catalog_tables=' || count(*) from information_schema.tables where table_schema='eh_quad' and table_name in ('eh_catalogs','eh_catalog_records','eh_catalog_relationships')"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "select 'relationship_fk=' || count(*) from information_schema.table_constraints where constraint_schema='eh_quad' and table_name='eh_catalog_relationships' and constraint_type='FOREIGN KEY'"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          begin;
+          insert into eh_quad.eh_catalogs
+            (catalog_id, source_id, title, catalog_type, source_url)
+          values
+            ('ci:parent', 'ci:parent', 'CI Parent', 'test', 'https://example.org/parent'),
+            ('ci:child', 'ci:child', 'CI Child', 'test', 'https://example.org/child');
+          insert into eh_quad.eh_catalog_relationships
+            (parent_catalog_id, child_catalog_id, relationship_type, relationship_value)
+          values ('ci:parent', 'ci:child', 'organization', 'CI fixture')
+          on conflict do nothing;
+          insert into eh_quad.eh_catalog_relationships
+            (parent_catalog_id, child_catalog_id, relationship_type, relationship_value)
+          values ('ci:parent', 'ci:child', 'organization', 'CI fixture')
+          on conflict do nothing;
+          do $
+          begin
+            if (select count(*) from eh_quad.eh_catalog_relationships
+                where parent_catalog_id='ci:parent' and child_catalog_id='ci:child') <> 1 then
+              raise exception 'parent-child relationship idempotency check failed';
+            end if;
+          end $;
+          rollback;
+          SQL
       - name: Run universal catalog importer unit tests
         run: python -m unittest database.test_import_universal_catalogs -v
