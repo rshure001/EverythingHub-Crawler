@@ -206,7 +206,7 @@ class StageSearchCatalogTests(unittest.TestCase):
         self.assertEqual(checked["total_bytes"], total_compressed)
         self.assertEqual(checked["total_uncompressed_bytes"], total_uncompressed)
 
-    def test_accepts_250k_pages_with_900_shards_and_aggregate_headroom(self):
+    def test_accepts_300k_pages_with_900_shards_and_aggregate_headroom(self):
         total_pages = MAX_INDEXED_PAGES
         shard_count = MAX_SHARD_COUNT
         page_counts = [
@@ -232,7 +232,7 @@ class StageSearchCatalogTests(unittest.TestCase):
             "shards": shards,
         }
         checked = validate_manifest(manifest)
-        self.assertEqual(checked["total_pages"], 250_000)
+        self.assertEqual(checked["total_pages"], 300_000)
         self.assertEqual(len(checked["shards"]), 900)
         self.assertEqual(checked["total_bytes"], 149_999_400)
         self.assertLessEqual(checked["total_bytes"], MAX_TOTAL_COMPRESSED_SHARD_BYTES)
