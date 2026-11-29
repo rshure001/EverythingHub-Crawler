@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T10:22:07.494971+00:00",
+  "updated_at": "2026-11-29T12:48:44.155841+00:00",
   "metric_kind": "pages",
   "target_new_pages_per_hour": 60000,
   "runs": [
@@ -444,27 +444,53 @@
         "wall_clock_pages_per_minute": 4.13,
         "wall_clock_pages_per_hour": 247.9
       }
+    },
+    {
+      "run_id": "46263253982",
+      "run_number": "577",
+      "timestamp": "2026-11-29T12:45:42Z",
+      "indexed_pages_processed": 539,
+      "metric_kind": "pages",
+      "fetch_attempts": 607,
+      "duration_seconds": 420.39,
+      "commit_sha": "f85db9b896df",
+      "manifest_interval": {
+        "valid": true,
+        "metric_kind": "pages",
+        "reason": null,
+        "before_pages": 248784,
+        "after_pages": 249308,
+        "before_updated_at": "2026-11-29T10:18:17Z",
+        "after_updated_at": "2026-11-29T12:45:42Z",
+        "elapsed_seconds": 8845.0,
+        "run_duration_seconds": 420.39,
+        "new_unique_pages": 524,
+        "pages_per_minute": 74.79,
+        "pages_per_hour": 4487.3,
+        "wall_clock_pages_per_minute": 3.55,
+        "wall_clock_pages_per_hour": 213.3
+      }
     }
   ],
   "latest_manifest_interval": {
     "valid": true,
     "metric_kind": "pages",
     "reason": null,
-    "before_pages": 248218,
-    "after_pages": 248784,
-    "before_updated_at": "2026-11-29T08:01:17Z",
-    "after_updated_at": "2026-11-29T10:18:17Z",
-    "elapsed_seconds": 8220.0,
-    "run_duration_seconds": 420.38,
-    "new_unique_pages": 566,
-    "pages_per_minute": 80.78,
-    "pages_per_hour": 4847.0,
-    "wall_clock_pages_per_minute": 4.13,
-    "wall_clock_pages_per_hour": 247.9
+    "before_pages": 248784,
+    "after_pages": 249308,
+    "before_updated_at": "2026-11-29T10:18:17Z",
+    "after_updated_at": "2026-11-29T12:45:42Z",
+    "elapsed_seconds": 8845.0,
+    "run_duration_seconds": 420.39,
+    "new_unique_pages": 524,
+    "pages_per_minute": 74.79,
+    "pages_per_hour": 4487.3,
+    "wall_clock_pages_per_minute": 3.55,
+    "wall_clock_pages_per_hour": 213.3
   },
   "recent_run_activity": {
-    "pages_processed": 581,
-    "fetch_attempts": 668,
+    "pages_processed": 539,
+    "fetch_attempts": 607,
     "run_count": 1
   }
 }
