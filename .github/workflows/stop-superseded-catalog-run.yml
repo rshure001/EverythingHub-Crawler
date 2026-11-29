@@ -1,0 +1,17 @@
+name: Stop superseded branch-only catalog publisher run
+on:
+  push:
+    branches:
+      - production/recursive-entry-page-staging
+    paths:
+      - ".github/workflows/stop-superseded-catalog-run.yml"
+permissions:
+  actions: write
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cancel the superseded feature-branch run that predates the main-only write guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel 46325614226 --repo rshure001/EverythingHub-Crawler
