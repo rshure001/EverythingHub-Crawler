@@ -70,6 +70,48 @@ def build_catalog_rows(payload):
     return rows
 
 
+
+def build_relationship_rows(payload):
+    """Persist explicit parent/child catalog relationships without inventing links."""
+    catalog_ids = {
+        item.get("catalog_id") for item in payload.get("catalogs", [])
+        if isinstance(item, dict) and item.get("catalog_id")
+    }
+    rows = []
+    seen = set()
+    for item in payload.get("catalogs", []):
+        if not isinstance(item, dict):
+            continue
+        child_id = item.get("catalog_id")
+        parent_id = item.get("parent_catalog_id")
+        if not parent_id:
+            continue
+        if not child_id or parent_id == child_id:
+            raise ValueError("catalog parent relationship must reference a distinct child")
+        if parent_id not in catalog_ids:
+            raise ValueError("catalog parent must exist in the same staged payload")
+        kind = (item.get("subcategory_kind") or "").strip()
+        value = (item.get("subcategory_value") or "").strip()
+        if not kind or not value:
+            raise ValueError("subcatalog relationships require kind and value")
+        key = (parent_id, child_id, kind, value)
+        if key not in seen:
+            seen.add(key)
+            rows.append(key)
+    return rows
+
+
+def relationship_upsert_sql():
+    target_schema()
+    return """
+      insert into eh_quad.eh_catalog_relationships
+        (parent_catalog_id, child_catalog_id, relationship_type, relationship_value)
+      values (%s,%s,%s,%s)
+      on conflict (parent_catalog_id, child_catalog_id, relationship_type, relationship_value)
+      do nothing
+    """
+
+
 def build_record_rows(payload):
     rows = []
     for item in payload.get("records", []):
@@ -141,6 +183,7 @@ def main():
     payload = json.loads(raw.decode("utf-8"))
     catalogs = build_catalog_rows(payload)
     records = build_record_rows(payload)
+    relationships = build_relationship_rows(payload)
     try:
         import psycopg
     except ImportError as exc:
@@ -149,6 +192,8 @@ def main():
         with connection.cursor() as cursor:
             cursor.executemany(catalog_upsert_sql(), catalogs)
             connection.commit()
+            cursor.executemany(relationship_upsert_sql(), relationships)
+            connection.commit()
             for offset in range(0, len(records), 500):
                 cursor.executemany(record_upsert_sql(), records[offset:offset + 500])
                 connection.commit()
@@ -156,6 +201,7 @@ def main():
     print(json.dumps({
         "catalogs_processed": len(catalogs),
         "catalog_records_processed": len(records),
+        "parent_child_relationships_processed": len(relationships),
         "production_indexed": False,
         "destination_schema": TARGET_SCHEMA,
     }, indent=2))
