@@ -323,7 +323,7 @@
   }
   async function searchPublicCatalogRecords(query, limit = 20) {
     const text = String(query || "").normalize("NFKC").trim().toLocaleLowerCase().slice(0, 160);
-    const terms = Array.from(new Set(text.match(/[\\p{L}\\p{N}]+/gu) || [])).slice(0, 12);
+    const terms = Array.from(new Set(text.match(/[\p{L}\p{N}]+/gu) || [])).slice(0, 12);
     if (!terms.length) return [];
     await loadManifest();
     const roots = manifest.catalog_indexes.filter(item =>
