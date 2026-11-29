@@ -404,15 +404,15 @@ class CatalogSeedExpansionTests(unittest.TestCase):
         # Binary checkpoints cannot be text-rebased. Rebuild the same bounded,
         # idempotent batch from the newest main ledger after a push race.
         self.assertIn("git reset --hard origin/main", retry_block)
-        self.assertIn("python crawler/catalog_seed_expansion.py --limit 100", retry_block)
+        self.assertIn("python crawler/catalog_seed_expansion.py --limit 1000", retry_block)
         self.assertIn("python database/stage_page_catalog_memberships.py", retry_block)
         self.assertIn("python -m unittest database.test_import_page_catalog_memberships -v", retry_block)
         self.assertIn("git push origin HEAD:main", retry_block)
         self.assertNotIn("git rebase origin/main", retry_block)
 
-    def test_batch_limit_cannot_exceed_one_hundred(self):
-        with self.assertRaisesRegex(ValueError, "between 1 and 100"):
-            expansion.run_batch(Path("missing.json"), Path("state.json.gz"), 101)
+    def test_batch_limit_cannot_exceed_one_thousand(self):
+        with self.assertRaisesRegex(ValueError, "between 1 and 1000"):
+            expansion.run_batch(Path("missing.json"), Path("state.json.gz"), 1001)
 
 
 if __name__ == "__main__":
