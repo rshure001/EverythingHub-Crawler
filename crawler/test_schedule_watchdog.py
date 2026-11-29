@@ -438,7 +438,7 @@ class ScheduleWatchdogTests(unittest.TestCase):
         self.assertIn("status", workflow)
         self.assertIn("actions: write", workflow)
         self.assertIn("contents: write", workflow)
-        self.assertIn("group: eh-crawler-schedule-watchdog", workflow)
+        self.assertIn("group: everythinghub-main-writers-${{ github.ref }}", workflow)
         self.assertIn("recovery_dispatch_decision", workflow)
         blocking_sets = [
             line.strip()
