@@ -30,36 +30,39 @@ def child_row(record_id="page-child:abc", source="https://example.org/catalog"):
 
 
 class MembershipBridgeTests(unittest.TestCase):
-    def test_legacy_child_candidates_are_excluded(self):
+    def test_child_candidates_are_staged_without_publication(self):
         out = build_membership_staging({"records": [child_row()]})
         self.assertEqual(out["source_record_count"], 1)
         self.assertEqual(out["page_child_input_count"], 1)
-        self.assertEqual(out["excluded_child_records"], 1)
-        self.assertEqual(out["candidate_count"], 0)
-        self.assertEqual(out["membership_count"], 0)
+        self.assertEqual(out["excluded_child_records"], 0)
+        self.assertEqual(out["candidate_count"], 1)
+        self.assertEqual(out["membership_count"], 2)
         self.assertEqual(out["rejected_rows"], 0)
-        self.assertEqual(out["candidates"], [])
-        self.assertEqual(out["memberships"], [])
+        self.assertEqual(out["candidates"][0]["candidate_id"], "page-child:abc")
+        self.assertEqual(len(out["memberships"]), 2)
+        self.assertEqual(out["candidates"][0]["staging_status"], "metadata_only_not_a_verified_record")
         self.assertFalse(out["production_import_allowed"])
         self.assertFalse(out["public_search_allowed"])
 
-    def test_duplicate_legacy_children_are_all_excluded(self):
+    def test_duplicate_child_candidates_merge_provenance_and_memberships(self):
         out = build_membership_staging({"records": [
             child_row(source="https://example.org/a"),
             child_row(source="https://example.org/b"),
         ]})
         self.assertEqual(out["page_child_input_count"], 2)
-        self.assertEqual(out["excluded_child_records"], 2)
-        self.assertEqual(out["candidate_count"], 0)
-        self.assertEqual(out["membership_count"], 0)
+        self.assertEqual(out["excluded_child_records"], 0)
+        self.assertEqual(out["candidate_count"], 1)
+        self.assertEqual(out["membership_count"], 2)
+        self.assertEqual(len(out["candidates"][0]["source_urls"]), 2)
+        self.assertEqual(len(out["candidates"][0]["source_provenance"]), 2)
 
     def test_child_rows_are_excluded_even_if_legacy_fields_are_malformed(self):
         bad = child_row()
         bad["verified"] = True
         bad["article_url"] = "http://example.org/not-https"
         out = build_membership_staging({"records": [bad]})
-        self.assertEqual(out["excluded_child_records"], 1)
-        self.assertEqual(out["rejected_rows"], 0)
+        self.assertEqual(out["excluded_child_records"], 0)
+        self.assertEqual(out["rejected_rows"], 1)
         self.assertEqual(out["candidate_count"], 0)
 
     def test_non_child_rows_are_rejected_not_published(self):
