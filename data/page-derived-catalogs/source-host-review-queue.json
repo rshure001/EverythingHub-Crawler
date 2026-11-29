@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "status": "source_review_backlog_not_a_fetch_queue",
-  "generated_at": "2026-11-29T16:55:14Z",
+  "generated_at": "2026-11-29T22:11:32Z",
   "analysis_version": 22,
-  "source_index_pages": 250886,
-  "source_index_updated_at": "2026-11-29T13:50:31Z",
-  "source_index_sha256": "ad4acf240e99b5d10ae8690d08ea9a6a6d2befc0e774d9a5c2e7a13b07a3facf",
+  "source_index_pages": 254326,
+  "source_index_updated_at": "2026-11-29T21:30:45Z",
+  "source_index_sha256": "27f924ff6ec6d85c86e77e3c3bb5f9e53a441fdde70c67827e36817493eff15e",
   "metrics": {
-    "catalog_definition_candidates": 2749,
+    "catalog_definition_candidates": 2750,
     "unique_source_hosts": 119,
-    "unique_source_urls": 2748,
+    "unique_source_urls": 2749,
     "policy_preapproved_urls_needing_runtime_robots_check": 729,
     "policy_preapproved_api_urls_needing_runtime_robots_check": 0,
     "policy_preapproved_catalog_page_urls_needing_runtime_robots_check": 729,
-    "policy_review_required_urls": 1818,
+    "policy_review_required_urls": 1819,
     "path_not_allowlisted_urls": 201,
     "mixed_policy_status_urls": 0,
     "invalid_catalog_candidates": 0,
@@ -17050,8 +17050,8 @@
       "catalog_origin": "content_list_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 156,
-      "source_page_count": 101,
+      "record_count": 194,
+      "source_page_count": 149,
       "source_host": "dvidshub.net",
       "source_url": "https://dvidshub.net/unit/101SB-101ABN",
       "review_status": "policy_review_required",
@@ -17081,8 +17081,8 @@
       "catalog_origin": "source_declared_collection",
       "evidence_strength": "high",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 32,
-      "source_page_count": 708,
+      "record_count": 44,
+      "source_page_count": 724,
       "source_host": "dvidshub.net",
       "source_url": "https://dvidshub.net/publication",
       "review_status": "policy_review_required",
@@ -94982,8 +94982,8 @@
       "catalog_origin": "source_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 24,
-      "source_page_count": 25,
+      "record_count": 25,
+      "source_page_count": 26,
       "source_host": "theguardian.com",
       "source_url": "https://theguardian.com/sport/blog",
       "review_status": "policy_review_required",
@@ -95075,8 +95075,8 @@
       "catalog_origin": "content_list_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 52,
-      "source_page_count": 23,
+      "record_count": 53,
+      "source_page_count": 24,
       "source_host": "theguardian.com",
       "source_url": "https://theguardian.com/artanddesign/gallery/2026/feb/04/she-thought-it-was-too-sexy-portraits-of-kate-moss-grace-jones-and-a-tea-drinking-chimp-in-pictures",
       "review_status": "policy_review_required",
@@ -95100,16 +95100,16 @@
     },
     {
       "catalog_id": "catalog:4aa077891b0eef44548b17e2",
-      "title": "Guardian Events",
+      "title": "Guardian Guardian Events",
       "catalog_type": "events",
       "record_type": "event",
       "catalog_origin": "content_list_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 12,
-      "source_page_count": 5,
+      "record_count": 14,
+      "source_page_count": 7,
       "source_host": "theguardian.com",
-      "source_url": "https://theguardian.com/society/2024/jan/20/maternal-mental-health-care-nhs-postpartum-psychosis-depression-mother-baby-unit",
+      "source_url": "https://theguardian.com/commentisfree/2025/mar/09/the-guardian-view-on-the-edinburgh-fringe-its-no-joke-festivals-need-investment",
       "review_status": "policy_review_required",
       "source_access_mode": null,
       "terms_url": null,
@@ -95137,8 +95137,8 @@
       "catalog_origin": "content_list_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 56,
-      "source_page_count": 31,
+      "record_count": 57,
+      "source_page_count": 32,
       "source_host": "theguardian.com",
       "source_url": "https://theguardian.com/artanddesign/2022/may/01/edward-gorey-stamp-campaign-grandfather-of-goth",
       "review_status": "policy_review_required",
@@ -95234,6 +95234,37 @@
       "source_page_count": 4,
       "source_host": "theguardian.com",
       "source_url": "https://theguardian.com/books/pulitzerprize",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
+      "catalog_id": "catalog:0def4735935a402e689749e5",
+      "title": "Models Guardian Models",
+      "catalog_type": "commerce",
+      "record_type": "model",
+      "catalog_origin": "source_declared_collection",
+      "evidence_strength": "medium",
+      "catalog_status": "definition_only",
+      "record_count": 0,
+      "source_page_count": 4,
+      "source_host": "theguardian.com",
+      "source_url": "https://theguardian.com/fashion/models",
       "review_status": "policy_review_required",
       "source_access_mode": null,
       "terms_url": null,
@@ -185421,10 +185452,62 @@
       "policy_note": null
     },
     {
+      "source_url": "https://theguardian.com/commentisfree/2025/mar/09/the-guardian-view-on-the-edinburgh-fringe-its-no-joke-festivals-need-investment",
+      "source_host": "theguardian.com",
+      "catalog_ids": [
+        "catalog:4aa077891b0eef44548b17e2"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
       "source_url": "https://theguardian.com/culture/museums",
       "source_host": "theguardian.com",
       "catalog_ids": [
         "catalog:b2e661e96d84dca427a4ec77"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
+      "source_url": "https://theguardian.com/fashion/models",
+      "source_host": "theguardian.com",
+      "catalog_ids": [
+        "catalog:0def4735935a402e689749e5"
       ],
       "catalog_count": 1,
       "review_status": "policy_review_required",
@@ -185503,32 +185586,6 @@
       "source_host": "theguardian.com",
       "catalog_ids": [
         "catalog:fd1773221d6bcc35c1e46e91"
-      ],
-      "catalog_count": 1,
-      "review_status": "policy_review_required",
-      "source_access_mode": null,
-      "policy_preapproved": false,
-      "metadata_only": false,
-      "robots_recheck_required": true,
-      "fetch_authorized": false,
-      "terms_url": null,
-      "terms_status": "unreviewed",
-      "per_dataset_rights_required": true,
-      "attribution_required": null,
-      "rights_scope": null,
-      "allowed_metadata_fields": [],
-      "allowed_catalog_path_patterns": [],
-      "prohibited_content": [],
-      "max_response_bytes": 0,
-      "min_interval_seconds": 1.0,
-      "max_requests_per_run": 1,
-      "policy_note": null
-    },
-    {
-      "source_url": "https://theguardian.com/society/2024/jan/20/maternal-mental-health-care-nhs-postpartum-psychosis-depression-mother-baby-unit",
-      "source_host": "theguardian.com",
-      "catalog_ids": [
-        "catalog:4aa077891b0eef44548b17e2"
       ],
       "catalog_count": 1,
       "review_status": "policy_review_required",
@@ -193492,6 +193549,97 @@
       ]
     },
     {
+      "host": "theguardian.com",
+      "catalog_definition_count": 22,
+      "unique_source_urls": 22,
+      "review_status_counts": {
+        "policy_review_required": 22
+      },
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "source_access_modes": [],
+      "metadata_only": false,
+      "allowed_catalog_path_patterns": [],
+      "max_response_bytes": 0,
+      "per_dataset_rights_required": true,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "sample_catalogs": [
+        {
+          "catalog_id": "catalog:08ddb5eb8edc00f62dbdc8cf",
+          "title": "Guardian Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://theguardian.com/technology/article/2024/aug/01/apple-earnings-china-market-iphone-sales",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:40ea1b73ba595b5860b76543",
+          "title": "Guardian Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://theguardian.com/sport/blog",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:8c1fcf10b2c6452e4c83d98c",
+          "title": "Guardian Brands",
+          "catalog_type": "commerce",
+          "source_url": "https://theguardian.com/artanddesign/ceramics?page=2",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:57ef0b4ca4c33cfdb1bf70c7",
+          "title": "Guardian Businesses",
+          "catalog_type": "business_directory",
+          "source_url": "https://theguardian.com/business/2026/oct/25/ettinger-leather-handmaking-wallets-cigar-cases-walsall",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:792a90879160b481333d1782",
+          "title": "Guardian Businesses",
+          "catalog_type": "business_directory",
+          "source_url": "https://theguardian.com/artanddesign/gallery/2026/feb/04/she-thought-it-was-too-sexy-portraits-of-kate-moss-grace-jones-and-a-tea-drinking-chimp-in-pictures",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:4aa077891b0eef44548b17e2",
+          "title": "Guardian Guardian Events",
+          "catalog_type": "events",
+          "source_url": "https://theguardian.com/commentisfree/2025/mar/09/the-guardian-view-on-the-edinburgh-fringe-its-no-joke-festivals-need-investment",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:3e7982a3e0968d8fada655f5",
+          "title": "Guardian People",
+          "catalog_type": "people_directory",
+          "source_url": "https://theguardian.com/artanddesign/2022/may/01/edward-gorey-stamp-campaign-grandfather-of-goth",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:7612da26108dfe80609e78a4",
+          "title": "Guardian Places",
+          "catalog_type": "geographic",
+          "source_url": "https://theguardian.com/business/2025/may/10/britons-swapping-meds-busy-hotspots-destination-dupes",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:2412b771342e0bff05e3ec52",
+          "title": "Guardian Software",
+          "catalog_type": "software",
+          "source_url": "https://theguardian.com/food/2026/nov/03/bakers-and-cake-lovers-have-you-used-ai-for-inspiration",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:c95f22372a2a49e1b0ccdca2",
+          "title": "Guardian Subjects",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://theguardian.com/books/pulitzerprize",
+          "review_status": "policy_review_required"
+        }
+      ]
+    },
+    {
       "host": "nasa.gov",
       "catalog_definition_count": 21,
       "unique_source_urls": 21,
@@ -193578,97 +193726,6 @@
           "title": "Nasa Articles",
           "catalog_type": "knowledge_base",
           "source_url": "https://nasa.gov/archives/research",
-          "review_status": "policy_review_required"
-        }
-      ]
-    },
-    {
-      "host": "theguardian.com",
-      "catalog_definition_count": 21,
-      "unique_source_urls": 21,
-      "review_status_counts": {
-        "policy_review_required": 21
-      },
-      "terms_url": null,
-      "terms_status": "unreviewed",
-      "reviewed_at": null,
-      "source_access_modes": [],
-      "metadata_only": false,
-      "allowed_catalog_path_patterns": [],
-      "max_response_bytes": 0,
-      "per_dataset_rights_required": true,
-      "min_interval_seconds": 1.0,
-      "max_requests_per_run": 1,
-      "policy_note": null,
-      "sample_catalogs": [
-        {
-          "catalog_id": "catalog:08ddb5eb8edc00f62dbdc8cf",
-          "title": "Guardian Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://theguardian.com/technology/article/2024/aug/01/apple-earnings-china-market-iphone-sales",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:40ea1b73ba595b5860b76543",
-          "title": "Guardian Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://theguardian.com/sport/blog",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:8c1fcf10b2c6452e4c83d98c",
-          "title": "Guardian Brands",
-          "catalog_type": "commerce",
-          "source_url": "https://theguardian.com/artanddesign/ceramics?page=2",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:57ef0b4ca4c33cfdb1bf70c7",
-          "title": "Guardian Businesses",
-          "catalog_type": "business_directory",
-          "source_url": "https://theguardian.com/business/2026/oct/25/ettinger-leather-handmaking-wallets-cigar-cases-walsall",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:792a90879160b481333d1782",
-          "title": "Guardian Businesses",
-          "catalog_type": "business_directory",
-          "source_url": "https://theguardian.com/artanddesign/gallery/2026/feb/04/she-thought-it-was-too-sexy-portraits-of-kate-moss-grace-jones-and-a-tea-drinking-chimp-in-pictures",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:4aa077891b0eef44548b17e2",
-          "title": "Guardian Events",
-          "catalog_type": "events",
-          "source_url": "https://theguardian.com/society/2024/jan/20/maternal-mental-health-care-nhs-postpartum-psychosis-depression-mother-baby-unit",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:3e7982a3e0968d8fada655f5",
-          "title": "Guardian People",
-          "catalog_type": "people_directory",
-          "source_url": "https://theguardian.com/artanddesign/2022/may/01/edward-gorey-stamp-campaign-grandfather-of-goth",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:7612da26108dfe80609e78a4",
-          "title": "Guardian Places",
-          "catalog_type": "geographic",
-          "source_url": "https://theguardian.com/business/2025/may/10/britons-swapping-meds-busy-hotspots-destination-dupes",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:2412b771342e0bff05e3ec52",
-          "title": "Guardian Software",
-          "catalog_type": "software",
-          "source_url": "https://theguardian.com/food/2026/nov/03/bakers-and-cake-lovers-have-you-used-ai-for-inspiration",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:c95f22372a2a49e1b0ccdca2",
-          "title": "Guardian Subjects",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://theguardian.com/books/pulitzerprize",
           "review_status": "policy_review_required"
         }
       ]
