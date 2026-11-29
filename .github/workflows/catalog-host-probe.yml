@@ -1,4 +1,5 @@
 name: Probe public catalog interfaces
+# Manual recovery wake-up: rebuild the fail-closed review queue from the verified catalog registry.
 
 on:
   push:
@@ -81,8 +82,6 @@ jobs:
             if git pull --rebase origin main && git push; then
               exit 0
             fi
-            # Rebase conflicts or a non-fast-forward push require rebuilding
-            # the cumulative manifest on top of the latest committed version.
             git rebase --abort || true
             git fetch origin main
             git reset --hard origin/main
