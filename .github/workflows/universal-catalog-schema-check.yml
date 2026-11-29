@@ -88,5 +88,7 @@ jobs:
           end $BODY$;
           rollback;
           SQL
-      - name: Run universal catalog importer unit tests
+      - name: Run universal catalog unit and PostgreSQL integration tests
+        env:
+          DATABASE_URL: postgresql://eh_test:eh_test_password@localhost:5432/everythinghub_test
         run: python -m unittest database.test_import_universal_catalogs -v
