@@ -95,10 +95,10 @@ jobs:
           }, indent=2))
           PY
       - name: Expand one bounded batch of 100 evidence-backed catalog landing pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.ref == 'refs/heads/main'
         run: python crawler/catalog_seed_expansion.py --limit 100
       - name: Build non-public catalog membership bridge from the canonical ledger
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           python database/stage_page_catalog_memberships.py
@@ -138,7 +138,7 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "select 'staged_memberships=' || count(*) from eh_quad.eh_page_catalog_candidate_memberships"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "select 'public_documents=' || count(*) from eh_quad.eh_documents"
       - name: Publish metadata-only expansion ledger and membership bridge
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
