@@ -12260,7 +12260,32 @@ form.addEventListener('submit',async e=>{
    return {...x,title:x.title||x.catalog_title||x.catalog_id||'Catalog candidate',url:x.url||x.source_url||'',snippet,description:snippet,source:x.source||'Everything Hub Catalog Preview',origin:x.origin||'Everything Hub Catalog Preview',mediaType:mediaMode?'web':mode,score:Number(x.score)||0,preview_only:true,commercial_eligible:false};
   }).filter(x=>x.url);
   const pageResults=(d.results||[]).map(x=>({...x,title:x.title||x.url,url:x.url,description:x.snippet||x.description||'',snippet:x.snippet||x.description||'',source:x.source||d.provider||'Everything Hub public search',origin:x.origin||d.source||'Everything Hub public search',mediaType:mediaMode?'web':mode,score:Number(x.relevance??x.score)||0}));
-  return catalogResults.concat(pageResults);
+  let universalCatalogResults = [];
+  if (page === 1 && window.EHUniversalCatalogSearch && typeof window.EHUniversalCatalogSearch.search === "function") {
+   try {
+    const records = await window.EHUniversalCatalogSearch.search(q, 20);
+    universalCatalogResults = records.map(record => ({
+     title: record.title,
+     url: record.url,
+     snippet: record.snippet || record.description || "",
+     description: record.description || "",
+     source: [record.source, record.catalog_title].filter(Boolean).join(" · "),
+     origin: "Everything Hub verified catalog index",
+     mediaType: mediaMode ? "web" : mode,
+     score: Number(record.score) || 0,
+     record_type: record.record_type,
+     catalog_id: record.catalog_id,
+     record_id: record.record_id,
+     source_terms_url: record.source_terms_url,
+     attribution_required: record.attribution_required,
+     license: record.license,
+     verified_catalog_record: true
+    }));
+   } catch (error) {
+    console.warn("Universal catalog search unavailable; retaining other public search results.", error);
+   }
+  }
+  return catalogResults.concat(universalCatalogResults, pageResults);
  };
  const mediaAllowed=x=>window.EHMediaPreviewPolicy?.isMediaPreviewAllowed(x)===true;
  const render=()=>{
