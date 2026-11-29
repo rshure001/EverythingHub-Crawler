@@ -1,60 +1,8 @@
 {
-  "updated_at": "2026-11-29T01:29:08.090197+00:00",
+  "updated_at": "2026-11-29T02:10:13.436489+00:00",
   "metric_kind": "pages",
   "target_new_pages_per_hour": 60000,
   "runs": [
-    {
-      "run_id": "46094801628",
-      "run_number": "547",
-      "timestamp": "2026-11-28T01:54:52Z",
-      "indexed_pages_processed": 408,
-      "metric_kind": "pages",
-      "fetch_attempts": 501,
-      "duration_seconds": 420.55,
-      "commit_sha": "a78f7cf9cf8a",
-      "manifest_interval": {
-        "valid": true,
-        "metric_kind": "pages",
-        "reason": null,
-        "before_pages": 239098,
-        "after_pages": 239491,
-        "before_updated_at": "2026-11-28T00:37:16Z",
-        "after_updated_at": "2026-11-28T01:54:52Z",
-        "elapsed_seconds": 4656.0,
-        "run_duration_seconds": 420.55,
-        "new_unique_pages": 393,
-        "pages_per_minute": 56.07,
-        "pages_per_hour": 3364.2,
-        "wall_clock_pages_per_minute": 5.06,
-        "wall_clock_pages_per_hour": 303.9
-      }
-    },
-    {
-      "run_id": "46095872539",
-      "run_number": "548",
-      "timestamp": "2026-11-28T02:08:41Z",
-      "indexed_pages_processed": 357,
-      "metric_kind": "pages",
-      "fetch_attempts": 416,
-      "duration_seconds": 420.62,
-      "commit_sha": "ca6dbb9b4c3b",
-      "manifest_interval": {
-        "valid": true,
-        "metric_kind": "pages",
-        "reason": null,
-        "before_pages": 239491,
-        "after_pages": 239834,
-        "before_updated_at": "2026-11-28T01:54:52Z",
-        "after_updated_at": "2026-11-28T02:08:41Z",
-        "elapsed_seconds": 829.0,
-        "run_duration_seconds": 420.62,
-        "new_unique_pages": 343,
-        "pages_per_minute": 48.93,
-        "pages_per_hour": 2935.7,
-        "wall_clock_pages_per_minute": 24.83,
-        "wall_clock_pages_per_hour": 1489.5
-      }
-    },
     {
       "run_id": "46108929375",
       "run_number": "549",
@@ -470,27 +418,53 @@
         "wall_clock_pages_per_minute": 6.71,
         "wall_clock_pages_per_hour": 402.8
       }
+    },
+    {
+      "run_id": "46213507207",
+      "run_number": "570",
+      "timestamp": "2026-11-29T02:05:38Z",
+      "indexed_pages_processed": 423,
+      "metric_kind": "pages",
+      "fetch_attempts": 524,
+      "duration_seconds": 420.03,
+      "commit_sha": "5017da859c2e",
+      "manifest_interval": {
+        "valid": true,
+        "metric_kind": "pages",
+        "reason": null,
+        "before_pages": 246208,
+        "after_pages": 246617,
+        "before_updated_at": "2026-11-29T01:24:32Z",
+        "after_updated_at": "2026-11-29T02:05:38Z",
+        "elapsed_seconds": 2466.0,
+        "run_duration_seconds": 420.03,
+        "new_unique_pages": 409,
+        "pages_per_minute": 58.42,
+        "pages_per_hour": 3505.5,
+        "wall_clock_pages_per_minute": 9.95,
+        "wall_clock_pages_per_hour": 597.1
+      }
     }
   ],
   "latest_manifest_interval": {
     "valid": true,
     "metric_kind": "pages",
     "reason": null,
-    "before_pages": 245826,
-    "after_pages": 246208,
-    "before_updated_at": "2026-11-29T00:27:38Z",
-    "after_updated_at": "2026-11-29T01:24:32Z",
-    "elapsed_seconds": 3414.0,
-    "run_duration_seconds": 420.28,
-    "new_unique_pages": 382,
-    "pages_per_minute": 54.54,
-    "pages_per_hour": 3272.1,
-    "wall_clock_pages_per_minute": 6.71,
-    "wall_clock_pages_per_hour": 402.8
+    "before_pages": 246208,
+    "after_pages": 246617,
+    "before_updated_at": "2026-11-29T01:24:32Z",
+    "after_updated_at": "2026-11-29T02:05:38Z",
+    "elapsed_seconds": 2466.0,
+    "run_duration_seconds": 420.03,
+    "new_unique_pages": 409,
+    "pages_per_minute": 58.42,
+    "pages_per_hour": 3505.5,
+    "wall_clock_pages_per_minute": 9.95,
+    "wall_clock_pages_per_hour": 597.1
   },
   "recent_run_activity": {
-    "pages_processed": 397,
-    "fetch_attempts": 485,
-    "run_count": 1
+    "pages_processed": 820,
+    "fetch_attempts": 1009,
+    "run_count": 2
   }
 }
