@@ -327,57 +327,13 @@ def extract_child_records(
     source_metadata: dict | None = None,
     observed_at: str | None = None,
 ) -> list[dict]:
-    normalized_catalog_ids = sorted({value for value in catalog_ids if isinstance(value, str) and value})
-    if not normalized_catalog_ids:
-        return []
-    source_metadata = source_metadata if isinstance(source_metadata, dict) else {}
-    observed_at = observed_at or datetime.now(timezone.utc).isoformat()
-    parser = _ListingParser()
-    parser.feed(html)
-    records = []
-    seen = set()
-    source_host = urlsplit(source_url).hostname
-    provenance = {
-        "source_url": source_url,
-        "catalog_ids": normalized_catalog_ids,
-        "terms_url": source_metadata.get("terms_url"),
-        "terms_status": source_metadata.get("terms_status"),
-        "attribution_required": source_metadata.get("attribution_required"),
-        "rights_scope": source_metadata.get("rights_scope"),
-        "discovered_at": observed_at,
-    }
-    for href, label in parser.links:
-        url = _canonical_child(source_url, href)
-        if not url or not label or url in seen:
-            continue
-        seen.add(url)
-        digest = hashlib.sha256(url.encode("utf-8")).hexdigest()
-        records.append(
-            {
-                "record_id": "page-child:" + digest,
-                "catalog_ids": normalized_catalog_ids,
-                "title": label,
-                "article_url": url,
-                "source_url": source_url,
-                "source_urls": [source_url],
-                "source_host": source_host,
-                "source_hosts": [source_host] if source_host else [],
-                "source_provenance": [provenance],
-                "record_type": "article_link_metadata",
-                "rights_status": "per_record_review_required",
-                "source_terms_url": source_metadata.get("terms_url"),
-                "source_terms_status": source_metadata.get("terms_status"),
-                "attribution_required": source_metadata.get("attribution_required"),
-                "verified": False,
-                "content_fetched": False,
-                "discovered_at": observed_at,
-                "last_seen_at": observed_at,
-            }
-        )
-        if len(records) >= MAX_CHILDREN_PER_PAGE:
-            break
-    return records
+    """Do not turn links inside a catalog landing page into child records.
 
+    Catalog definitions are discovered and classified by the page-derived
+    catalog inventory. This worker only checks approved landing pages; article
+    links and nested child pages are intentionally excluded from its output.
+    """
+    return []
 
 def _merge_record(existing: dict, incoming: dict) -> None:
     for field in ("catalog_ids", "source_urls", "source_hosts"):
@@ -414,14 +370,10 @@ def run_batch(
 
     queue = _read_payload(queue_path)
     state = _read_payload(state_path)
-    prior_records = state.get("records", [])
-    if not isinstance(prior_records, list):
-        prior_records = []
-    records_by_id = {
-        row["record_id"]: row
-        for row in prior_records
-        if isinstance(row, dict) and isinstance(row.get("record_id"), str)
-    }
+    # Older ledger versions contained article-link child candidates. Drop
+    # those staging-only rows during the next canonical checkpoint; they are
+    # not catalog entries and must not flow into the membership bridge.
+    records_by_id = {}
     outcomes = state.get("source_outcomes", {})
     if not isinstance(outcomes, dict):
         outcomes = {}
