@@ -63,6 +63,8 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/003_eh_quad_intelligence.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/004_eh_quad_feedback_cursor.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/005_eh_quad_catalogs.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/007_eh_quad_catalog_relationships.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/008_eh_quad_catalog_record_memberships.sql
       - name: Smoke-test append-only feedback learning in isolated eh_quad
         run: python database/intelligence_feedback_smoke.py
       - name: Run schema-isolation unit tests
