@@ -96,7 +96,7 @@ jobs:
           PY
       - name: Expand one bounded batch of 1000 evidence-backed catalog landing pages
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: python crawler/catalog_seed_expansion.py --limit 10000
+        run: python crawler/catalog_seed_expansion.py --limit 1000
       - name: Build non-public catalog membership bridge from the canonical ledger
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
