@@ -302,8 +302,8 @@ class CanonicalIndexStoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "page count is invalid"):
             index_store.load_index(manifest_path)
 
-    def test_public_search_page_limit_matches_the_250k_publisher_ceiling(self):
-        self.assertEqual(index_store.MAX_PUBLIC_SEARCH_PAGES, 250_000)
+    def test_public_search_page_limit_matches_the_300k_publisher_ceiling(self):
+        self.assertEqual(index_store.MAX_PUBLIC_SEARCH_PAGES, 300_000)
         self.assertEqual(index_store.MAX_PUBLIC_SEARCH_SHARDS, 900)
         self.assertEqual(index_store.MAX_PUBLIC_SEARCH_SHARD_UNCOMPRESSED_BYTES, 600_000)
         self.assertEqual(index_store.MAX_PUBLIC_SEARCH_TOTAL_COMPRESSED_BYTES, 150_000_000)
@@ -328,13 +328,13 @@ class CanonicalIndexStoreTests(unittest.TestCase):
 
         # Counts above the old 180k ceiling must pass the bound check and reach
         # the later manifest-vs-shard integrity check.
-        for total_pages in (180_001, 250_000):
+        for total_pages in (180_001, 250_000, 300_000):
             manifest["total_pages"] = total_pages
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "shard totals do not match manifest total_pages"):
                 index_store.load_index(manifest_path)
 
-        manifest["total_pages"] = 250_001
+        manifest["total_pages"] = 300_001
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "public search manifest page count is invalid"):
             index_store.load_index(manifest_path)
