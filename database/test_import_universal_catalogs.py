@@ -143,7 +143,7 @@ class UniversalCatalogImporterPostgresTests(unittest.TestCase):
         ], "records": []}
 
         with psycopg.connect(os.environ["DATABASE_URL"]) as connection:
-            with connection.transaction():
+            try:
                 with connection.cursor() as cursor:
                     cursor.executemany(importer.catalog_upsert_sql(), importer.build_catalog_rows(payload))
                     relationship_rows = importer.build_relationship_rows(payload)
@@ -155,6 +155,7 @@ class UniversalCatalogImporterPostgresTests(unittest.TestCase):
                         (parent_id, child_id),
                     )
                     self.assertEqual(cursor.fetchone()[0], 1)
+            finally:
                 connection.rollback()
 
 
