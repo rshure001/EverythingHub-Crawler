@@ -28,6 +28,7 @@ class UniversalCatalogImporterTests(unittest.TestCase):
             importer.target_schema("public")
         self.assertIn("eh_quad.eh_catalogs", importer.catalog_upsert_sql())
         self.assertIn("eh_quad.eh_catalog_records", importer.record_upsert_sql())
+        self.assertIn("eh_quad.eh_catalog_relationships", importer.relationship_upsert_sql())
 
     def test_builds_catalog_and_record_rows(self):
         catalogs = importer.build_catalog_rows(self.payload)
@@ -81,6 +82,40 @@ class UniversalCatalogImporterTests(unittest.TestCase):
         }
         self.assertEqual(importer.build_record_rows(restricted), [])
         self.assertEqual(importer.build_catalog_rows(restricted)[0][11], 0)
+
+
+    def test_builds_deduplicated_parent_child_relationships(self):
+        payload = {"catalogs": [
+            {"catalog_id": "root", "source_id": "root", "title": "Root",
+             "catalog_type": "open_data", "source_url": "https://example.org/root"},
+            {"catalog_id": "child", "source_id": "child", "title": "Child",
+             "catalog_type": "open_data", "source_url": "https://example.org/child",
+             "parent_catalog_id": "root", "subcategory_kind": "organization",
+             "subcategory_value": "Agency"},
+            {"catalog_id": "child", "source_id": "child", "title": "Child",
+             "catalog_type": "open_data", "source_url": "https://example.org/child",
+             "parent_catalog_id": "root", "subcategory_kind": "organization",
+             "subcategory_value": "Agency"},
+        ]}
+        self.assertEqual(
+            importer.build_relationship_rows(payload),
+            [("root", "child", "organization", "Agency")],
+        )
+
+    def test_rejects_orphan_and_self_parent_relationships(self):
+        orphan = {"catalogs": [{
+            "catalog_id": "child", "parent_catalog_id": "missing",
+            "subcategory_kind": "tag", "subcategory_value": "science",
+        }]}
+        with self.assertRaises(ValueError):
+            importer.build_relationship_rows(orphan)
+        self_parent = {"catalogs": [{
+            "catalog_id": "same", "parent_catalog_id": "same",
+            "subcategory_kind": "tag", "subcategory_value": "science",
+        }]}
+        with self.assertRaises(ValueError):
+            importer.build_relationship_rows(self_parent)
+
 
 if __name__ == "__main__":
     unittest.main()
