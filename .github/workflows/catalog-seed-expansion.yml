@@ -1,4 +1,4 @@
-name: 100-at-a-time catalog seed expansion
+name: 1000-at-a-time catalog seed expansion
 
 on:
   push:
@@ -43,7 +43,7 @@ jobs:
   expand:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     services:
       postgres:
         image: postgres:16
@@ -94,9 +94,9 @@ jobs:
               "records_published": 0
           }, indent=2))
           PY
-      - name: Expand one bounded batch of 100 evidence-backed catalog landing pages
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.ref == 'refs/heads/main'
-        run: python crawler/catalog_seed_expansion.py --limit 1000
+      - name: Expand one bounded batch of 1000 evidence-backed catalog landing pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python crawler/catalog_seed_expansion.py --limit 10000
       - name: Build non-public catalog membership bridge from the canonical ledger
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
@@ -147,7 +147,7 @@ jobs:
             echo "No expansion ledger changes."
             exit 0
           fi
-          git commit -m "Expand 100 evidence-backed catalog landing pages"
+          git commit -m "Expand 1000 evidence-backed catalog landing pages"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               exit 0
@@ -160,7 +160,7 @@ jobs:
             # artifacts. Never text-rebase them. Re-run the idempotent bounded
             # worker against the newest committed ledger so completed seed URLs
             # are skipped and stable candidate IDs deduplicate any overlap.
-            python crawler/catalog_seed_expansion.py --limit 100
+            python crawler/catalog_seed_expansion.py --limit 1000
             python database/stage_page_catalog_memberships.py
             python -m unittest database.test_import_page_catalog_memberships -v
             python database/import_page_catalog_memberships.py
@@ -169,7 +169,7 @@ jobs:
               echo "Latest main already contains this bounded expansion checkpoint."
               exit 0
             fi
-            git commit -m "Expand 100 evidence-backed catalog landing pages"
+            git commit -m "Expand 1000 evidence-backed catalog landing pages"
           done
           echo "Unable to publish expansion ledger after three bounded rebuild attempts."
           exit 1
