@@ -97,7 +97,7 @@ class RetroCatalogDiscoveryTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         catalog_first = (root / ".github" / "workflows" / "catalog-first-discovery.yml").read_text(encoding="utf-8")
         page_derived = (root / ".github" / "workflows" / "retroactive-catalog-index.yml").read_text(encoding="utf-8")
-        self.assertIn("group: catalog-first-discovery-", catalog_first)
+        self.assertIn("group: everythinghub-main-writers-${{ github.ref }}", catalog_first)
         self.assertIn("group: everythinghub-main-writers-${{ github.ref }}", page_derived)
         self.assertIn('      - "crawler/automation-trigger.json"', page_derived)
         self.assertIn("timeout-minutes: 240", page_derived)
