@@ -3,7 +3,7 @@
 
 Consumes the source-review queue built from the validated page-derived catalog
 registry. It never treats every source page as a catalog. Each run may inspect
-at most ten policy-preapproved catalog landing pages, rechecks robots.txt and
+up to MAX_BATCH policy-preapproved catalog landing pages, rechecks robots.txt and
 source terms at request time, and extracts only same-origin article-link
 metadata. It never fetches child pages, full text, media, or bulk assets.
 """
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "data" / "page-derived-catalogs" / "source-host-review-queue.json"
 INDEX = ROOT / "public-search" / "manifest.json"
 STATE = ROOT / "data" / "page-catalog-expansion.json.gz"
-MAX_BATCH = 100
+MAX_BATCH = 1000
 MAX_CHILDREN_PER_PAGE = 200
 MAX_HTML_BYTES = 1_500_000
 MAX_QUEUE_AGE_SECONDS = 6 * 60 * 60
