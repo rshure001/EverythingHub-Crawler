@@ -112,6 +112,47 @@ def relationship_upsert_sql():
     """
 
 
+
+def build_membership_rows(payload):
+    """Persist every explicit catalog membership for rights-cleared records."""
+    catalog_ids = {
+        item.get("catalog_id") for item in payload.get("catalogs", [])
+        if isinstance(item, dict) and item.get("catalog_id")
+    }
+    rows = []
+    seen = set()
+    for item in payload.get("records", []):
+        if not isinstance(item, dict):
+            continue
+        attrs = item.get("attributes") or {}
+        if not isinstance(attrs, dict) or attrs.get("public_search_allowed") is not True:
+            continue
+        record_id = item.get("record_id")
+        if not record_id:
+            raise ValueError("public catalog memberships require record_id")
+        memberships = item.get("catalog_ids") or [item.get("catalog_id")]
+        if not isinstance(memberships, list):
+            raise ValueError("catalog_ids must be a list")
+        for catalog_id in memberships:
+            if not catalog_id or catalog_id not in catalog_ids:
+                raise ValueError("record membership references a catalog outside the staged payload")
+            key = (record_id, catalog_id)
+            if key not in seen:
+                seen.add(key)
+                rows.append(key)
+    return rows
+
+
+def membership_upsert_sql():
+    target_schema()
+    return """
+      insert into eh_quad.eh_catalog_record_memberships
+        (record_id, catalog_id)
+      values (%s,%s)
+      on conflict (record_id, catalog_id) do nothing
+    """
+
+
 def build_record_rows(payload):
     rows = []
     for item in payload.get("records", []):
@@ -184,6 +225,7 @@ def main():
     catalogs = build_catalog_rows(payload)
     records = build_record_rows(payload)
     relationships = build_relationship_rows(payload)
+    memberships = build_membership_rows(payload)
     try:
         import psycopg
     except ImportError as exc:
@@ -198,10 +240,13 @@ def main():
                 cursor.executemany(record_upsert_sql(), records[offset:offset + 500])
                 connection.commit()
                 print(f"Catalog records processed: {min(offset + 500, len(records)):,}/{len(records):,}")
+            cursor.executemany(membership_upsert_sql(), memberships)
+            connection.commit()
     print(json.dumps({
         "catalogs_processed": len(catalogs),
         "catalog_records_processed": len(records),
         "parent_child_relationships_processed": len(relationships),
+        "record_catalog_memberships_processed": len(memberships),
         "production_indexed": False,
         "destination_schema": TARGET_SCHEMA,
     }, indent=2))
