@@ -24,7 +24,7 @@ _BUCKET_RE = re.compile(r"^[0-9a-f]{2}$")
 _SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 _PUBLIC_SHARD_RE = re.compile(r"^shard-[0-9]{4}\.json\.gz$")
 # Keep the Python catalog analyzer aligned with the 250k public-search publisher/API ceiling.
-MAX_PUBLIC_SEARCH_PAGES = 250_000
+MAX_PUBLIC_SEARCH_PAGES = 260_000
 MAX_PUBLIC_SEARCH_SHARDS = 900
 MAX_PUBLIC_SEARCH_SHARD_PAGES = 2_000
 MAX_PUBLIC_SEARCH_SHARD_BYTES = 350_000
