@@ -39,9 +39,6 @@ def build_membership_staging(ledger):
     page_child_input_count = sum(1 for row in ledger["records"] if isinstance(row, dict) and isinstance(row.get("record_id"), str) and row["record_id"].startswith("page-child:"))
     excluded_child_records = 0
     for row in ledger["records"]:
-        if isinstance(row, dict) and isinstance(row.get("record_id"), str) and row["record_id"].startswith("page-child:"):
-            excluded_child_records += 1
-            continue
         if not isinstance(row, dict):
             rejected += 1; continue
         rid, title = row.get("record_id"), row.get("title")
@@ -125,8 +122,8 @@ def main():
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     result = build_membership_staging(read_json_or_gzip(args.input))
-    # An empty bridge is the expected result while child-link extraction is
-    # disabled. Never preserve or re-stage legacy child candidates.
+    # The bridge contains only unverified metadata candidates; it is never a
+    # production import or public-search authorization.
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temp = args.output.with_suffix(args.output.suffix + ".tmp")
     temp.write_text(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
