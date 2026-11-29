@@ -25,7 +25,7 @@
     productPrice: 1.5, productAvailability: 1.2
   };
   const MAX_SHARDS = 900;
-  const MAX_PAGES = 250000;
+  const MAX_PAGES = 300000;
   const MAX_SHARD_BYTES = 350000;
   const MAX_TOTAL_BYTES = 150000000;
   const MAX_TOTAL_COMPRESSED_BYTES = 150000000;
