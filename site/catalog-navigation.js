@@ -321,6 +321,72 @@
       button.textContent = "Open catalog";
     }
   }
+  async function searchPublicCatalogRecords(query, limit = 20) {
+    const text = String(query || "").normalize("NFKC").trim().toLocaleLowerCase().slice(0, 160);
+    const terms = Array.from(new Set(text.match(/[\\p{L}\\p{N}]+/gu) || [])).slice(0, 12);
+    if (!terms.length) return [];
+    await loadManifest();
+    const roots = manifest.catalog_indexes.filter(item =>
+      item.catalog_level === "root" &&
+      item.public_search_allowed === true &&
+      item.record_level_clearance === "eligible_per_record" &&
+      ["reviewed", "reviewed_per_dataset"].includes(item.source_terms_status)
+    );
+    const shards = await Promise.all(roots.map(async root => {
+      const payload = await loadShard(root.file);
+      const row = payload.catalog_indexes.find(item => item.catalog_id === root.catalog_id);
+      if (!row || !Array.isArray(row.record_search_documents)) {
+        throw new Error("Verified root catalog has no record search documents.");
+      }
+      return { root, documents: row.record_search_documents };
+    }));
+    const bestById = new Map();
+    for (const { root, documents } of shards) {
+      for (const doc of documents) {
+        if (!doc || doc.public_search_allowed !== true || !doc.record_id) continue;
+        const sourceUrl = safeLink(doc.source_url);
+        if (!sourceUrl) continue;
+        const title = String(doc.title || "");
+        const description = String(doc.description || "");
+        const searchable = [title, description, doc.search_text, doc.record_type, doc.keywords]
+          .map(value => String(value || "").normalize("NFKC").toLocaleLowerCase()).join(" ");
+        if (!terms.every(term => searchable.includes(term))) continue;
+        const titleText = title.normalize("NFKC").toLocaleLowerCase();
+        const phrase = terms.join(" ");
+        let score = terms.reduce((sum, term) => sum + (titleText.includes(term) ? 5 : 0) +
+          (description.toLocaleLowerCase().includes(term) ? 1 : 0), 0);
+        if (titleText.includes(phrase)) score += 12;
+        const result = {
+          record_id: String(doc.record_id),
+          title: title || "Untitled catalog entry",
+          url: sourceUrl,
+          description: description.slice(0, 1200),
+          snippet: description.slice(0, 500),
+          record_type: String(doc.record_type || "dataset"),
+          source: String(doc.publisher || root.publisher || "Verified open-data catalog"),
+          catalog_title: String(root.title || ""),
+          catalog_id: String(root.catalog_id),
+          catalog_ids: Array.isArray(doc.catalog_ids) ? doc.catalog_ids : [root.catalog_id],
+          source_terms_url: String(root.source_terms_url || ""),
+          attribution_required: doc.attribution_required ?? root.attribution_required ?? "per_dataset",
+          license: String(doc.license || ""),
+          mediaType: "web",
+          origin: "Everything Hub verified catalog index",
+          score
+        };
+        const prior = bestById.get(result.record_id);
+        if (!prior || result.score > prior.score) bestById.set(result.record_id, result);
+      }
+    }
+    return Array.from(bestById.values())
+      .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
+      .slice(0, Math.max(1, Math.min(Number(limit) || 20, 50)));
+  }
+  window.EHUniversalCatalogSearch = Object.freeze({
+    search: searchPublicCatalogRecords,
+    getCatalogCount: () => manifest ? publicCatalogs().length : 0
+  });
+
   toggle.addEventListener("click", async () => {
     panel.hidden = !panel.hidden;
     if (panel.hidden) return;
