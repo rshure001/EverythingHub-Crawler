@@ -286,7 +286,7 @@ class StageSearchCatalogTests(unittest.TestCase):
             "shard_count": len(shards),
             "shards": shards,
         }
-        with self.assertRaisesRegex(ValueError, "250,000-page safety limit"):
+        with self.assertRaisesRegex(ValueError, "300,000-page safety limit"):
             validate_manifest(manifest)
 
     def test_stages_shards_above_legacy_1000_page_limit(self):
