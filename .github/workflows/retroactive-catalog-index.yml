@@ -164,3 +164,4 @@ jobs:
           if-no-files-found: error
 
 # Recovery wake-up 2026-11-29 01:16Z: rerun bounded catalog inventory against the latest 245826-page index; preserve validation, deduplication, and all source-rights gates.
+# Recovery wake-up 2026-11-29 02:03Z: queue a fresh full catalog inventory after crawler checkpoint; preserve candidate-only publication and record-level rights gates.
