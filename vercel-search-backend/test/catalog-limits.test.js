@@ -27,7 +27,7 @@ test("Vercel catalog loader retains a bounded optional gzip envelope", () => {
 });
 
 test("Vercel catalog loader exposes the 260,000-page bounded shard envelope", () => {
-  assert.equal(MAX_INDEXED_PAGES, 260_000);
+  assert.equal(MAX_INDEXED_PAGES, 300_000);
   assert.equal(MAX_SHARD_COUNT, 900);
   assert.equal(MAX_PAGES_PER_SHARD, 2000);
   assert.equal(MAX_SHARD_BYTES, 350_000);
@@ -50,12 +50,12 @@ test("Vercel shard validator accepts the full 260,000-page capacity envelope", (
     version: 1,
     integrity: "sha256",
     updated_at: Math.floor(Date.now() / 1000),
-    total_pages: 260_000,
+    total_pages: 300_000,
     shard_count: 900,
     shards
   };
   const checked = validateShardManifest(manifest);
-  assert.equal(checked.totalPages, 260_000);
+  assert.equal(checked.totalPages, 300_000);
   assert.equal(checked.totalBytes, 149_999_400);
   assert.equal(checked.totalUncompressedBytes, 540_000_000);
 });
