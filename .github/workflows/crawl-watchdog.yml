@@ -32,7 +32,6 @@ permissions:
 concurrency:
   group: everythinghub-main-writers-${{ github.ref }}
   cancel-in-progress: false
-  cancel-in-progress: false
 jobs:
   guard:
     runs-on: ubuntu-latest
