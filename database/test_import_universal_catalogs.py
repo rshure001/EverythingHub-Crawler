@@ -102,6 +102,37 @@ class UniversalCatalogImporterTests(unittest.TestCase):
             [("root", "child", "organization", "Agency")],
         )
 
+    def test_builds_deduplicated_record_catalog_memberships(self):
+        payload = {
+            "catalogs": [
+                {"catalog_id": "root"},
+                {"catalog_id": "sub"},
+            ],
+            "records": [{
+                "record_id": "record:multi", "catalog_id": "root",
+                "catalog_ids": ["root", "sub", "sub"],
+                "attributes": {"public_search_allowed": True},
+            }],
+        }
+        self.assertEqual(
+            importer.build_membership_rows(payload),
+            [("record:multi", "root"), ("record:multi", "sub")],
+        )
+        self.assertIn("eh_quad.eh_catalog_record_memberships", importer.membership_upsert_sql())
+
+    def test_skips_restricted_record_memberships_and_rejects_orphan_catalogs(self):
+        restricted = {"catalogs": [{"catalog_id": "root"}], "records": [{
+            "record_id": "record:no", "catalog_id": "root",
+            "attributes": {"public_search_allowed": False},
+        }]}
+        self.assertEqual(importer.build_membership_rows(restricted), [])
+        orphan = {"catalogs": [{"catalog_id": "root"}], "records": [{
+            "record_id": "record:orphan", "catalog_ids": ["missing"],
+            "attributes": {"public_search_allowed": True},
+        }]}
+        with self.assertRaises(ValueError):
+            importer.build_membership_rows(orphan)
+
     def test_rejects_orphan_and_self_parent_relationships(self):
         orphan = {"catalogs": [{
             "catalog_id": "child", "parent_catalog_id": "missing",
