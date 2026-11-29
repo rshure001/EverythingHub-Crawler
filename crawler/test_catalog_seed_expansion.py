@@ -50,15 +50,27 @@ class CatalogSeedExpansionTests(unittest.TestCase):
             "rights_scope": "metadata_only",
         }
 
-    def test_child_article_links_are_excluded_at_source(self):
+    def test_child_article_links_become_metadata_only_candidates(self):
         html = '<a href="/journals/demo/articles/one">Article One</a>'
         rows = expansion.extract_child_records(
             html,
             "https://frontiersin.org/journals/demo",
             ["catalog:demo:1"],
-            {"terms_url": "https://example.org/terms", "terms_status": "reviewed_per_dataset"},
+            {
+                "terms_url": "https://example.org/terms",
+                "terms_status": "reviewed_per_dataset",
+                "allowed_metadata_fields": ["title", "article_url"],
+                "attribution_required": "per_dataset",
+                "rights_scope": "metadata_only",
+            },
         )
-        self.assertEqual(rows, [])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["title"], "Article One")
+        self.assertEqual(rows[0]["article_url"], "https://frontiersin.org/journals/demo/articles/one")
+        self.assertTrue(rows[0]["record_id"].startswith("page-child:"))
+        self.assertFalse(rows[0]["verified"])
+        self.assertFalse(rows[0]["content_fetched"])
+        self.assertEqual(rows[0]["rights_status"], "per_record_review_required")
 
     def test_canonical_fetch_url_uses_only_independently_reviewed_host(self):
         apex = self._policy()
@@ -206,11 +218,11 @@ class CatalogSeedExpansionTests(unittest.TestCase):
             self.assertTrue(result["queue_snapshot_compatible_with_current_index"])
             self.assertEqual(result["queue_source_index_page_lag"], 1)
             self.assertEqual(result["last_batch_processed"], 1)
-            self.assertEqual(result["last_batch_new_unique_child_records"], 0)
-            self.assertEqual(result["metrics"]["unique_child_records_staged"], 0)
+            self.assertEqual(result["last_batch_new_unique_child_records"], 1)
+            self.assertEqual(result["metrics"]["unique_child_records_staged"], 1)
             request.assert_called_once()
 
-    def test_batch_processes_at_most_ten_and_deduplicates_records(self):
+    def test_batch_processes_bounded_pages_and_deduplicates_records(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             queue_path = root / "queue.json"
@@ -243,7 +255,8 @@ class CatalogSeedExpansionTests(unittest.TestCase):
 
             self.assertEqual(second["last_batch_size"], 3)
             self.assertEqual(second["eligible_catalog_landing_pages"], 13)
-            self.assertEqual(second["metrics"]["unique_child_records_staged"], 0)
+            self.assertEqual(second["metrics"]["unique_child_records_staged"], 13)
+            self.assertEqual(second["last_batch_new_unique_child_records"], 3)
             self.assertEqual(second["metrics"]["records_published"], 0)
             self.assertEqual(second["metrics"]["child_pages_fetched"], 0)
             self.assertEqual(request.call_count, 13)
@@ -369,8 +382,9 @@ class CatalogSeedExpansionTests(unittest.TestCase):
                 200, {"Content-Type": "text/html; charset=utf-8"}, policy
             )):
                 result = expansion.run_batch(queue_path, state_path, 1, index_path)
-            self.assertEqual(result["records"], [])
-            self.assertEqual(result["metrics"]["unique_child_records_staged"], 0)
+            self.assertEqual(len(result["records"]), 1)
+            self.assertEqual(result["records"][0]["title"], "Child link")
+            self.assertEqual(result["metrics"]["unique_child_records_staged"], 1)
 
     def test_workflow_uses_validated_catalog_review_queue_not_page_profiles(self):
         workflow = (
@@ -390,15 +404,15 @@ class CatalogSeedExpansionTests(unittest.TestCase):
         # Binary checkpoints cannot be text-rebased. Rebuild the same bounded,
         # idempotent batch from the newest main ledger after a push race.
         self.assertIn("git reset --hard origin/main", retry_block)
-        self.assertIn("python crawler/catalog_seed_expansion.py --limit 10", retry_block)
+        self.assertIn("python crawler/catalog_seed_expansion.py --limit 100", retry_block)
         self.assertIn("python database/stage_page_catalog_memberships.py", retry_block)
         self.assertIn("python -m unittest database.test_import_page_catalog_memberships -v", retry_block)
         self.assertIn("git push origin HEAD:main", retry_block)
         self.assertNotIn("git rebase origin/main", retry_block)
 
-    def test_batch_limit_cannot_exceed_ten(self):
-        with self.assertRaisesRegex(ValueError, "between 1 and 10"):
-            expansion.run_batch(Path("missing.json"), Path("state.json.gz"), 11)
+    def test_batch_limit_cannot_exceed_one_hundred(self):
+        with self.assertRaisesRegex(ValueError, "between 1 and 100"):
+            expansion.run_batch(Path("missing.json"), Path("state.json.gz"), 101)
 
 
 if __name__ == "__main__":
