@@ -50,28 +50,15 @@ class CatalogSeedExpansionTests(unittest.TestCase):
             "rights_scope": "metadata_only",
         }
 
-    def test_extracts_unique_same_origin_article_links_only(self):
-        html = """
-        <html><head><title>Journal articles</title></head><body>
-        <a href="/journals/demo/articles/one">Article One</a>
-        <a href="/journals/demo/articles/one#top">Article One duplicate</a>
-        <a href="https://evil.example/journals/demo/articles/two">External</a>
-        <a href="/journals/demo/about">About</a>
-        <a href="/journals/demo/articles/two">Article Two</a>
-        </body></html>
-        """
+    def test_child_article_links_are_excluded_at_source(self):
+        html = '<a href="/journals/demo/articles/one">Article One</a>'
         rows = expansion.extract_child_records(
             html,
             "https://frontiersin.org/journals/demo",
-            ["catalog:demo:1", "catalog:demo:2"],
+            ["catalog:demo:1"],
             {"terms_url": "https://example.org/terms", "terms_status": "reviewed_per_dataset"},
         )
-        self.assertEqual([x["title"] for x in rows], ["Article One", "Article Two"])
-        self.assertEqual(rows[0]["catalog_ids"], ["catalog:demo:1", "catalog:demo:2"])
-        self.assertEqual(rows[0]["rights_status"], "per_record_review_required")
-        self.assertFalse(rows[0]["verified"])
-        self.assertFalse(rows[0]["content_fetched"])
-        self.assertEqual(rows[0]["source_provenance"][0]["terms_status"], "reviewed_per_dataset")
+        self.assertEqual(rows, [])
 
     def test_canonical_fetch_url_uses_only_independently_reviewed_host(self):
         apex = self._policy()
@@ -219,7 +206,8 @@ class CatalogSeedExpansionTests(unittest.TestCase):
             self.assertTrue(result["queue_snapshot_compatible_with_current_index"])
             self.assertEqual(result["queue_source_index_page_lag"], 1)
             self.assertEqual(result["last_batch_processed"], 1)
-            self.assertEqual(result["last_batch_new_unique_child_records"], 1)
+            self.assertEqual(result["last_batch_new_unique_child_records"], 0)
+            self.assertEqual(result["metrics"]["unique_child_records_staged"], 0)
             request.assert_called_once()
 
     def test_batch_processes_at_most_ten_and_deduplicates_records(self):
@@ -255,7 +243,7 @@ class CatalogSeedExpansionTests(unittest.TestCase):
 
             self.assertEqual(second["last_batch_size"], 3)
             self.assertEqual(second["eligible_catalog_landing_pages"], 13)
-            self.assertEqual(second["metrics"]["unique_child_records_staged"], 13)
+            self.assertEqual(second["metrics"]["unique_child_records_staged"], 0)
             self.assertEqual(second["metrics"]["records_published"], 0)
             self.assertEqual(second["metrics"]["child_pages_fetched"], 0)
             self.assertEqual(request.call_count, 13)
@@ -354,21 +342,35 @@ class CatalogSeedExpansionTests(unittest.TestCase):
             self.assertEqual(len(called), 2)
             self.assertEqual({urlsplit(url).hostname for url in called}, {"frontiersin.org", "nature.com"})
 
-    def test_merges_canonical_record_memberships_and_provenance(self):
-        html = '<a href="/journals/demo/articles/one">Article One</a>'
-        first = expansion.extract_child_records(
-            html, "https://frontiersin.org/journals/demo",
-            ["catalog:one"], {"terms_url": "https://example.org/terms"}, "2026-11-23T00:00:00Z"
-        )[0]
-        second = expansion.extract_child_records(
-            html, "https://frontiersin.org/journals/demo",
-            ["catalog:two"], {"terms_url": "https://example.org/terms"}, "2026-11-23T00:01:00Z"
-        )[0]
-        self.assertEqual(first["record_id"], second["record_id"])
-        expansion._merge_record(first, second)
-        self.assertEqual(first["catalog_ids"], ["catalog:one", "catalog:two"])
-        self.assertEqual(len(first["source_provenance"]), 2)
-        self.assertEqual(first["last_seen_at"], "2026-11-23T00:01:00Z")
+    def test_legacy_child_ledger_rows_are_not_carried_forward(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            queue_path = root / "queue.json"
+            state_path = root / "state.json.gz"
+            index_path = root / "manifest.json"
+            index_raw = self._write_payload(index_path, {"total_pages": 1, "updated_at": 1795429785})
+            queue = {
+                "status": "source_review_backlog_not_a_fetch_queue",
+                "source_index_pages": 1,
+                "source_index_updated_at": "2026-11-23T10:29:45Z",
+                "source_index_sha256": hashlib.sha256(index_raw).hexdigest(),
+                "candidate_urls": [self._queue_row(0)],
+            }
+            self._write_payload(queue_path, queue)
+            self._write_payload(state_path, {
+                "records": [{"record_id": "page-child:legacy", "catalog_ids": ["catalog:demo:1"]}],
+                "source_outcomes": {},
+            })
+            policy = self._policy()
+            with patch.object(expansion, "policy_for_host", return_value=policy), patch.object(
+                expansion, "_purpose_path_allowed", return_value=True
+            ), patch.object(expansion, "request_source_bytes", return_value=(
+                b'<a href="/journals/demo0/articles/one">Child link</a>',
+                200, {"Content-Type": "text/html; charset=utf-8"}, policy
+            )):
+                result = expansion.run_batch(queue_path, state_path, 1, index_path)
+            self.assertEqual(result["records"], [])
+            self.assertEqual(result["metrics"]["unique_child_records_staged"], 0)
 
     def test_workflow_uses_validated_catalog_review_queue_not_page_profiles(self):
         workflow = (
