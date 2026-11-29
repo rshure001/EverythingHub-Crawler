@@ -79,13 +79,13 @@ jobs:
             (parent_catalog_id, child_catalog_id, relationship_type, relationship_value)
           values ('ci:parent', 'ci:child', 'organization', 'CI fixture')
           on conflict do nothing;
-          do $
+          do $BODY$
           begin
             if (select count(*) from eh_quad.eh_catalog_relationships
                 where parent_catalog_id='ci:parent' and child_catalog_id='ci:child') <> 1 then
               raise exception 'parent-child relationship idempotency check failed';
             end if;
-          end $;
+          end $BODY$;
           rollback;
           SQL
       - name: Run universal catalog importer unit tests
