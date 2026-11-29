@@ -117,5 +117,46 @@ class UniversalCatalogImporterTests(unittest.TestCase):
             importer.build_relationship_rows(self_parent)
 
 
+class UniversalCatalogImporterPostgresTests(unittest.TestCase):
+    """Optional real-PostgreSQL bridge test; CI supplies an isolated DATABASE_URL."""
+
+    def test_parent_child_rows_round_trip_and_deduplicate(self):
+        import os
+        if not os.environ.get("DATABASE_URL"):
+            self.skipTest("DATABASE_URL not configured; unit-only environment")
+        try:
+            import psycopg
+        except ImportError:
+            self.skipTest("psycopg is not installed")
+
+        import uuid
+        suffix = uuid.uuid4().hex
+        parent_id = f"ci-parent:{suffix}"
+        child_id = f"ci-child:{suffix}"
+        payload = {"catalogs": [
+            {"catalog_id": parent_id, "source_id": parent_id, "title": "CI parent",
+             "catalog_type": "test", "source_url": "https://example.org/parent"},
+            {"catalog_id": child_id, "source_id": child_id, "title": "CI child",
+             "catalog_type": "test", "source_url": "https://example.org/child",
+             "parent_catalog_id": parent_id, "subcategory_kind": "organization",
+             "subcategory_value": "CI fixture"},
+        ], "records": []}
+
+        with psycopg.connect(os.environ["DATABASE_URL"]) as connection:
+            with connection.transaction():
+                with connection.cursor() as cursor:
+                    cursor.executemany(importer.catalog_upsert_sql(), importer.build_catalog_rows(payload))
+                    relationship_rows = importer.build_relationship_rows(payload)
+                    cursor.executemany(importer.relationship_upsert_sql(), relationship_rows)
+                    cursor.executemany(importer.relationship_upsert_sql(), relationship_rows)
+                    cursor.execute(
+                        "select count(*) from eh_quad.eh_catalog_relationships "
+                        "where parent_catalog_id=%s and child_catalog_id=%s",
+                        (parent_id, child_id),
+                    )
+                    self.assertEqual(cursor.fetchone()[0], 1)
+                connection.rollback()
+
+
 if __name__ == "__main__":
     unittest.main()
