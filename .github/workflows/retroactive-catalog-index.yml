@@ -19,6 +19,7 @@ on:
       - "crawler/catalog_host_review_queue.py"
       - "crawler/catalog_source_policy.py"
       - "crawler/catalog_throughput.py"
+      - "crawler/index_store.py"
       - "crawler/test_catalog_throughput.py"
       - "crawler/catalog-source-terms.json"
       - "crawler/product_metadata.py"
