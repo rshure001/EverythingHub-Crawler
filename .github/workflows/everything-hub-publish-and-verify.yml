@@ -74,6 +74,7 @@ jobs:
           if(d.status!=="published"||!d.url||!d.searchUrl||!d.catalogUrl||!Number.isInteger(d.bytes)||!Number.isInteger(d.searchBytes)||!Number.isInteger(d.catalogBytes))throw new Error("Publisher did not confirm all release assets: "+JSON.stringify(d));
           fs.appendFileSync(process.env.GITHUB_OUTPUT,'url='+d.url+'\n');
           fs.appendFileSync(process.env.GITHUB_OUTPUT,'search_url='+d.searchUrl+'\n');
+fs.appendFileSync(process.env.GITHUB_OUTPUT,'catalog_url='+d.catalogUrl+'\n');
           console.log(JSON.stringify({status:d.status,url:d.url,searchUrl:d.searchUrl,catalogUrl:d.catalogUrl,bytes:d.bytes,searchBytes:d.searchBytes,catalogBytes:d.catalogBytes,commitSha:d.commitSha,publisher:d.publisher},null,2));
           NODE
       - name: Verify published HTML and JavaScript assets
