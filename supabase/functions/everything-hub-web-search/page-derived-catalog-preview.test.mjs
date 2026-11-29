@@ -65,11 +65,11 @@ test("manifest validation accepts 19,866 per-catalog indexes, 256 search shards,
   }));
   const files = [...baseFiles, ...catalogFiles, ...searchFiles];
   assert.equal(files.length, 20128);
-  const metadata = validateManifest({
+  const validManifest = {
     version: 1,
     analysis_version: 15,
     integrity: "sha256",
-    source_index_pages: 176642,
+    source_index_pages: 250886,
     source_index_updated_at: "2026-11-22T07:43:23Z",
     source_index_sha256: sha,
     catalog_count: 19866,
@@ -78,7 +78,9 @@ test("manifest validation accepts 19,866 per-catalog indexes, 256 search shards,
     metrics: { records_published: 0 },
     catalogs_verified: 0,
     files,
-  });
+  };
+  const metadata = validateManifest(validManifest);
+  assert.throws(() => validateManifest({ ...validManifest, source_index_pages: 300001 }), /page_catalog_source_count_invalid/);
   assert.equal(metadata.files.size, 20128);
   assert.equal(metadata.searchIndexFiles.length, 256);
 });
@@ -396,7 +398,7 @@ async function makeFixture() {
     version: 1,
     analysis_version: 21,
     integrity: "sha256",
-    source_index_pages: 144241,
+    source_index_pages: 250886,
     source_index_updated_at: updatedIso,
     source_index_sha256: "c".repeat(64),
     catalog_count: catalogs.length,
