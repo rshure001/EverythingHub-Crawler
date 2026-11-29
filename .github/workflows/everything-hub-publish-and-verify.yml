@@ -47,12 +47,36 @@ jobs:
           fs.writeFileSync("/tmp/github-oidc-token",data.value,{mode:0o600});
           console.log(JSON.stringify({repository:payload.repository,ref:payload.ref,workflow_ref:payload.workflow_ref,sha:payload.sha,event_name:payload.event_name,audience:payload.aud},null,2));
           NODE
-      - name: Read-only publisher storage preflight
+      - name: Validate homepage and catalog JavaScript syntax
         run: |
           set -euo pipefail
-          code="$(curl --silent --show-error --max-time 20 "$PUBLISHER_URL?probe=publisher-diagnostic" -o /tmp/probe.json -w '%{http_code}')"
-          echo "Publisher probe HTTP status: $code"
-          cat /tmp/probe.json
+          node --check site/search.js
+          node --check site/catalog-navigation.js
+      - name: Read-only publisher storage preflight with transient 5xx retry
+        run: |
+          set -euo pipefail
+          code="000"
+          for attempt in 1 2 3 4 5; do
+            if code="$(curl --silent --show-error --max-time 20 "$PUBLISHER_URL?probe=publisher-diagnostic" -o /tmp/probe.json -w '%{http_code}')"; then
+              echo "Publisher probe attempt $attempt HTTP status: $code"
+            else
+              code="000"
+              echo "Publisher probe attempt $attempt had a transport error."
+            fi
+            cat /tmp/probe.json 2>/dev/null || true
+            if [ "$code" = "200" ]; then
+              break
+            fi
+            if [ "$code" != "000" ] && [ "$code" -lt 500 ]; then
+              echo "Publisher probe returned a non-retryable HTTP status."
+              exit 1
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              delay=$((attempt * 8))
+              echo "Transient storage connection pressure; retrying in $delay seconds."
+              sleep "$delay"
+            fi
+          done
           test "$code" = "200"
           node <<'NODE'
           const fs=require("node:fs"),d=JSON.parse(fs.readFileSync("/tmp/probe.json","utf8"));
