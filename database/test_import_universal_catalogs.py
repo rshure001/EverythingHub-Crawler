@@ -171,7 +171,13 @@ class UniversalCatalogImporterPostgresTests(unittest.TestCase):
              "catalog_type": "test", "source_url": "https://example.org/child",
              "parent_catalog_id": parent_id, "subcategory_kind": "organization",
              "subcategory_value": "CI fixture"},
-        ], "records": []}
+        ], "records": [{
+            "record_id": f"ci-record:{suffix}", "catalog_id": parent_id,
+            "catalog_ids": [parent_id, child_id], "record_type": "dataset",
+            "title": "CI record", "source_key": f"ci-key:{suffix}",
+            "source_url": "https://example.org/record",
+            "attributes": {"public_search_allowed": True},
+        }]}
 
         with psycopg.connect(os.environ["DATABASE_URL"]) as connection:
             try:
@@ -180,12 +186,22 @@ class UniversalCatalogImporterPostgresTests(unittest.TestCase):
                     relationship_rows = importer.build_relationship_rows(payload)
                     cursor.executemany(importer.relationship_upsert_sql(), relationship_rows)
                     cursor.executemany(importer.relationship_upsert_sql(), relationship_rows)
+                    cursor.executemany(importer.record_upsert_sql(), importer.build_record_rows(payload))
+                    membership_rows = importer.build_membership_rows(payload)
+                    cursor.executemany(importer.membership_upsert_sql(), membership_rows)
+                    cursor.executemany(importer.membership_upsert_sql(), membership_rows)
                     cursor.execute(
                         "select count(*) from eh_quad.eh_catalog_relationships "
                         "where parent_catalog_id=%s and child_catalog_id=%s",
                         (parent_id, child_id),
                     )
                     self.assertEqual(cursor.fetchone()[0], 1)
+                    cursor.execute(
+                        "select count(*) from eh_quad.eh_catalog_record_memberships "
+                        "where record_id=%s",
+                        (f"ci-record:{suffix}",),
+                    )
+                    self.assertEqual(cursor.fetchone()[0], 2)
             finally:
                 connection.rollback()
 
