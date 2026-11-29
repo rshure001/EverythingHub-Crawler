@@ -5,6 +5,7 @@ on:
     paths:
       - "database/005_eh_quad_catalogs.sql"
       - "database/007_eh_quad_catalog_relationships.sql"
+      - "database/008_eh_quad_catalog_record_memberships.sql"
       - "database/import_universal_catalogs.py"
       - "database/test_import_universal_catalogs.py"
       - ".github/workflows/universal-catalog-schema-check.yml"
@@ -12,6 +13,7 @@ on:
     paths:
       - "database/005_eh_quad_catalogs.sql"
       - "database/007_eh_quad_catalog_relationships.sql"
+      - "database/008_eh_quad_catalog_record_memberships.sql"
       - "database/import_universal_catalogs.py"
       - "database/test_import_universal_catalogs.py"
       - ".github/workflows/universal-catalog-schema-check.yml"
@@ -62,7 +64,8 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/002_eh_quad_schema.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/005_eh_quad_catalogs.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/007_eh_quad_catalog_relationships.sql
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "select 'catalog_tables=' || count(*) from information_schema.tables where table_schema='eh_quad' and table_name in ('eh_catalogs','eh_catalog_records','eh_catalog_relationships')"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/008_eh_quad_catalog_record_memberships.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "select 'catalog_tables=' || count(*) from information_schema.tables where table_schema='eh_quad' and table_name in ('eh_catalogs','eh_catalog_records','eh_catalog_relationships','eh_catalog_record_memberships')"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -Atc "select 'relationship_fk=' || count(*) from information_schema.table_constraints where constraint_schema='eh_quad' and table_name='eh_catalog_relationships' and constraint_type='FOREIGN KEY'"
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           begin;
