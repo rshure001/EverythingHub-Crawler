@@ -4,6 +4,7 @@ on:
     paths:
       - ".github/workflows/universal-catalog-preview-smoke.yml"
       - "scripts/universal-catalog-preview-smoke.mjs"
+      - "supabase/functions/everything-hub-catalog-search/**"
   push:
     branches: [main]
     paths:
