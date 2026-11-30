@@ -67,6 +67,7 @@ services:
       DATABASE_URL: postgresql://utopia_storage_api:${UTOPIA_STORAGE_DB_PASSWORD}@everythinghub-db:5432/everythinghub
       UTOPIA_STORAGE_API_TOKEN: ${UTOPIA_STORAGE_API_TOKEN:?Set UTOPIA_STORAGE_API_TOKEN in your environment}
       UTOPIA_STORAGE_ROOTS: /data/disk-a,/data/disk-b
+      UTOPIA_MIN_FREE_BYTES: ${UTOPIA_MIN_FREE_BYTES:-1073741824}
       UTOPIA_PORT: "8081"
     volumes:
       - /srv/utopia/disk-a:/data/disk-a
