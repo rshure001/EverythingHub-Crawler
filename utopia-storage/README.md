@@ -46,21 +46,21 @@ its cost and ownership have been explicitly approved.
 
 ## Database setup
 
-Utopia adds only the `utopia_storage` schema to Everything Hub's own PostgreSQL
-17 stack. It does not replace or alter `eh_quad`.
-
-For a new self-hosted database volume, the compose file mounts the additive
-schema and role initializer. For an existing volume, first take and verify a
-backup, then apply `009_utopia_storage.sql` manually as the database owner.
-Create the restricted `utopia_storage_api` login with the password in
-`UTOPIA_STORAGE_DB_PASSWORD`; never grant it superuser or RLS bypass.
+Utopia runs its own PostgreSQL 17 metadata database in a separate
+`utopia-db` container and named volume. It does not depend on, replace, or
+alter the `eh_quad` database. The object bytes live on the two independent
+disk mounts; Utopia's metadata database stores hashes, versions, and replica
+locations. The restricted `utopia_storage_api` role is created only inside
+the Utopia metadata database and never receives superuser or RLS bypass.
 
 ## Start
 
 1. Copy `database/.env.example` to the private host's `.env` and set unique
    random URL-safe secrets for the Utopia DB password and API token.
 2. Mount two independent disks at the paths above.
-3. From `database/`, run `docker compose up -d --build`.
+3. From `database/`, run `docker compose up -d --build`. Compose starts the
+   Everything Hub database/search stack separately from Utopia's own metadata
+   database and replicated object-storage service.
 4. Check `docker compose ps` and `curl -fsS http://127.0.0.1:58081/healthz`.
    Readiness stays false until both independent disks and PostgreSQL are ready.
 5. Upload using an authenticated PUT to
