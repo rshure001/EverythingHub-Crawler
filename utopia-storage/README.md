@@ -58,7 +58,7 @@ the Utopia metadata database and never receives superuser or RLS bypass.
 
 ## Start
 
-1. Copy `database/.env.example` to the private host's `.env` and set unique
+1. Copy `database/.env.example` to `database/.env` on the private host and set unique
    random URL-safe secrets for the Utopia DB password and API token.
 2. Mount two independent disks at the paths above.
 3. From the repository root, run `bash utopia-storage/host-preflight.sh --deploy`. This verifies the two mounts resolve to separate physical disks, checks free-space reserves and ownership, validates the Compose configuration, and only then starts the stack. Compose starts the
