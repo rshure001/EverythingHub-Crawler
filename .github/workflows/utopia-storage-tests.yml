@@ -72,6 +72,8 @@ jobs:
           $check$;
           SQL
           test "$(psql "$UTOPIA_TEST_DB_URL" -tA -c "SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname='utopia_storage_api'")" = "f"
+      - name: Build the Utopia storage image, including its private control panel
+        run: docker build -f utopia-storage/Dockerfile -t utopia-storage:test .
       - name: Validate Docker Compose configuration
         run: |
           docker compose --env-file database/.env.example -f database/docker-compose.yml config -q
