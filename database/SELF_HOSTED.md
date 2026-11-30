@@ -9,7 +9,7 @@ replica locations. Utopia's database outage cannot directly take down the
 ## First initialization
 
 1. Install Docker Engine and the Docker Compose plugin on a private host.
-2. Copy .env.example to .env and set unique long random secrets for the
+2. Copy `database/.env.example` to `database/.env` and set unique long random secrets for the
    database administrator, search API, Utopia storage DB login, and Utopia
    API token. Keep database passwords URL-safe. Never commit .env.
 3. Create mount points owned by the unprivileged Utopia container UID/GID
@@ -27,14 +27,14 @@ stat -c '%d %n' /srv/utopia/disk-a /srv/utopia/disk-b
    The API reports per-disk total/used/free capacity and blocks writes that
    would leave less than the 1 GiB default reserve. Override with
    UTOPIA_MIN_FREE_BYTES only after setting an intentional capacity policy.
-4. From this directory run:
+4. From the repository root, run:
 
 ```sh
 bash utopia-storage/host-preflight.sh --deploy
-docker compose --env-file .env -f docker-compose.yml ps
-docker compose logs --tail=50 everythinghub-db
-docker compose logs --tail=50 everythinghub-search
-docker compose logs --tail=50 utopia-storage
+docker compose --env-file database/.env -f database/docker-compose.yml ps
+docker compose --env-file database/.env -f database/docker-compose.yml logs --tail=50 everythinghub-db
+docker compose --env-file database/.env -f database/docker-compose.yml logs --tail=50 everythinghub-search
+docker compose --env-file database/.env -f database/docker-compose.yml logs --tail=50 utopia-storage
 ```
 
 On a brand-new Everything Hub named volume, PostgreSQL initialization scripts
