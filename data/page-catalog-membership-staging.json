@@ -1,7 +1,42 @@
 {
   "artifact_type": "page_catalog_membership_staging",
-  "candidate_count": 48,
+  "candidate_count": 72,
   "candidates": [
+    {
+      "candidate_id": "page-child:04fe3e296eb25b3bd7678291800f7b9ce939bfcac83327eababd3e6112be8b2e",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1806926/full",
+      "title": "Mini Review Published on 23 Nov 2026 Emerging therapeutic strategies for the management of knee osteoarthritis in Rehabilitation for Musculoskeletal Conditions Olga LutsenkoRuslan LutsenkoDmitry KhmilEgor Lutsenko Frontiers in Rehabilitation Sciences doi 10.3389/fresc.2026.1806926 771 views",
+      "verified": false
+    },
     {
       "candidate_id": "page-child:067c24bf9df6658fe3636e45b83d9ab61a10cdad09d57d35a9894f7c604e8828",
       "content_fetched": false,
@@ -178,6 +213,76 @@
       "verified": false
     },
     {
+      "candidate_id": "page-child:11c95246e90382a97c7072736e29504e8180805324ef8f46d88c1d5747ebd517",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1998578/full",
+      "title": "Original Research Published on 30 Nov 2026 Temporal evolution of individualized rehabilitation goals after radial extracorporeal shock wave therapy in people with cerebral palsy: a secondary analysis of a randomized controlled trial in Rehabilitation in Neurological Conditions Míriam Tur SeguraAnton",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:12b5ab51577a907a2c8975208e117a36f5277a94802cae150bb495261d1745dc",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1948962/full",
+      "title": "Original Research Published on 30 Nov 2026 Factors associated with PTSD symptom severity three months after discharge from rehabilitation following combat injury: the role of family-related trauma and coping flexibility in Strengthening Rehabilitation in Health Systems Bar LambezShira SegevAdi Grana",
+      "verified": false
+    },
+    {
       "candidate_id": "page-child:133d3644cdf35a6065bda0cf8c64d98140929489e1a973b57dfbb29a2b7734dc",
       "content_fetched": false,
       "discovered_at": "2026-11-30T01:02:01.524179+00:00",
@@ -245,6 +350,76 @@
       "staging_status": "metadata_only_not_a_verified_record",
       "target_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1909974/full",
       "title": "Original Research Accepted on 28 Nov 2026 The Effect of AI-Enhanced Personalized Feedback on University Students' Academic Motivation: A Quasi-Experimental Study in Educational Psychology Yanlei WangXiaoxia WeiJia SongZhongxiao Liu Frontiers in Psychology",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:1a8156c033d406e98bc6dc780158156c1292dacd19593719248523424abb3002",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1995826/full",
+      "title": "Systematic Review Accepted on 28 Nov 2026 Measured, reported, registered: an ICF-based systematic review of outcome domains in rehabilitation research on lipedema in Human Functioning Science: Classification, Measurement and Epidemiology of Functioning SIMONA PORTAROGiulia LeonardiAngelo AlitoGiusep",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:1bf5c8255480b2a8d81bb72464ea86283079166f9e36ef6697c379f7a3bd9647",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1998910/full",
+      "title": "Mini Review Accepted on 19 Nov 2026 Music-Based Interventions for Motor Rehabilitation in Atypical Parkinsonian Disorders: Preliminary Evidence, Candidate Mechanisms, and Research Priorities in Rehabilitation in Neurological Conditions Kyurim KangYuko KoshimoriMichael H ThautAlexander Pantelyat Fron",
       "verified": false
     },
     {
@@ -458,6 +633,76 @@
       "verified": false
     },
     {
+      "candidate_id": "page-child:3c95c17f82ac70e5b79ddf9d5cf1885a0f5af8c11dee9dcf4aa802a617dce134",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1898250/full",
+      "title": "Original Research Published on 18 Nov 2026 Twelve-month trajectories after inpatient rehabilitation in patients with post-COVID syndrome in Strengthening Rehabilitation in Health Systems Annika HorstChristoph HerrmannMichael JöbgesStefan KelmAlexa KupferschmittVolker KöllnerThomas LoewThilo Hinterbe",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:3d4a7f9dc9838258b767e69e7912fc32e6662ac3a78701b2b17aa6eaade0263e",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1975024/full",
+      "title": "Brief Research Report Published on 24 Nov 2026 Simulated driving is impaired by inspiratory loading with dyspnea in older adults in Pulmonary Rehabilitation Eric M. ChoiPeter RassamAnson HeRyan LuiPedram MouseliManjiri KulkarniDmitry RozenbergW. Darlene Reid Frontiers in Rehabilitation Sciences doi",
+      "verified": false
+    },
+    {
       "candidate_id": "page-child:4873458da6b302c7eb059ad3f4031db30a51554c3a3682ae37da31526b8b9c34",
       "content_fetched": false,
       "discovered_at": "2026-11-30T01:02:01.524179+00:00",
@@ -490,6 +735,76 @@
       "staging_status": "metadata_only_not_a_verified_record",
       "target_url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1992847/full",
       "title": "Original Research Accepted on 29 Nov 2026 Comparative Analysis of Amplicon Sequencing and Liquid-phase Probe Capture Sequencing Methods for SARS-CoV-2 Detection in Infectious Diseases: Epidemiology and Prevention WeiMin HanHong TianWenna ZhaoXinyang ZhangTingTing DingXu HanXinrui YangXiaofan SunQi L",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:4934d164d36485beb60d4aade55dcb1cdf9e28ad1ea36339942354ceeccd7088",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1959929/full",
+      "title": "Original Research Accepted on 24 Nov 2026 Kinesiophobia and Nursing Support Needs During Early Mobilization After Total Hip Arthroplasty in Older Adults: A Phenomenological Study in Disability, Rehabilitation, and Inclusion Yuping JinChao TanJinlian ZhuDeng YuchunQian WangDan LeiRonglian DengJin He",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:4daa2e00bc1f46070b393879f6e1c540586ed370a1f2fe0fa98f50f46ce65c1f",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1958498/full",
+      "title": "Community Case Study Published on 30 Nov 2026 From awareness to participation: a Quintuple Helix community case study of occupational therapy-led autism advocacy in India in Disability, Rehabilitation, and Inclusion Dhayanithi KAnas Maqsood Malik Frontiers in Rehabilitation Sciences doi 10.3389/fres",
       "verified": false
     },
     {
@@ -595,6 +910,76 @@
       "staging_status": "metadata_only_not_a_verified_record",
       "target_url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1996703/full",
       "title": "Original Research Accepted on 28 Nov 2026 Fetal Sex-Stratified Alterations in the Maternal Urinary Metabolome Associated with Prenatal PM2.5 Exposure in Environmental Health and Exposome Gain LeeYOUNG-AH YOUYoung Min HurJina ParkDong-Kyu LeeSunwha ParkYoung Ju Kim Frontiers in Public Health",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:5e11e902ee41ea5402bb89739423ffca9cfbbd3e5429688dca21a594638d53f0",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1955651/full",
+      "title": "Systematic Review Accepted on 23 Nov 2026 Controlled studies of Schroth-based exercise for adolescent idiopathic scoliosis: a scoping review in Rehabilitation for Musculoskeletal Conditions Chenlu RaoJinming WangYuying YangJiaxin ZhangMeiyuan HuWenjuan Zhou Frontiers in Rehabilitation Sciences",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:60e99aef8a3cd7d6e0b1f2dd5efc1c8e8456c34a2837c1ff39ca6ab3007ca827",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1956468/full",
+      "title": "Original Research Accepted on 25 Nov 2026 Rate of Second Anterior Cruciate Ligament Injury in Patients with or without Non-Surgically Treated Medial Collateral Ligament Injury in Medical and Surgical Rehabilitation Taha MustafaKristian Heder TernellRamana PiussiRebecca Hamrin SenorskiVolker MusahlRo",
       "verified": false
     },
     {
@@ -808,6 +1193,41 @@
       "verified": false
     },
     {
+      "candidate_id": "page-child:7db7e0ddcac4eb444b7b6597d567836fae10ab12982ed64e274f9f4589441deb",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1975429/full",
+      "title": "Clinical Trial Published on 18 Nov 2026 Telehealth-delivered occupational performance coaching for parents of children with autism in Palestine: feasibility, telehealth acceptance, and exploratory outcomes of an external pilot randomized controlled trial in Rehabilitation in Children and Youth Moham",
+      "verified": false
+    },
+    {
       "candidate_id": "page-child:7ec720a5e082385836ed9990f48e7c49ec01f5d27eb89e90d4e71fe2583171cb",
       "content_fetched": false,
       "discovered_at": "2026-11-30T01:02:01.524179+00:00",
@@ -983,6 +1403,41 @@
       "verified": false
     },
     {
+      "candidate_id": "page-child:8918c458eb5dce406086d6a518ada5a11743cde79ffca3a4038c77037b777a52",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.2030662/full",
+      "title": "Original Research Accepted on 25 Nov 2026 Effects of a 10-week functional training program on postural abnormalities in primary school students in Rehabilitation in Children and Youth Yuan LiZongliang GuoXin LiuChuanfen LiWen Jing Frontiers in Rehabilitation Sciences",
+      "verified": false
+    },
+    {
       "candidate_id": "page-child:8d074f0f5b77f9b9ec6bda978c772c60ccbf20718601bd1ab231bc76c14c1c2c",
       "content_fetched": false,
       "discovered_at": "2026-11-30T01:02:01.524179+00:00",
@@ -1018,6 +1473,76 @@
       "verified": false
     },
     {
+      "candidate_id": "page-child:8e4bf4e6a446c375599ad944f47cbe83160d49c7e7e9cb9124dc1635a0199ae0",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1983986/full",
+      "title": "Systematic Review Accepted on 20 Nov 2026 Complementary and Supportive Interventions in Aphasia Rehabilitation: A Scoping Review with Critical Appraisal in Rehabilitation in Neurological Conditions Robert DarkowHelmut RitschlEva ResingerFelix MuehlensiepenSusann May Frontiers in Rehabilitation Scien",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:8ee0f5367f2d2ee2a0771caeafc53a95b920f453a6abc2f3b62cd1a94a2c2ec6",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1998558/full",
+      "title": "Original Research Accepted on 20 Nov 2026 Adolescent perspectives on future smart orthosis monitoring in scoliosis care: a Norwegian cross-sectional survey in Rehabilitation in Children and Youth Anna MathewKamila SykorovaNenad PavelMarianne Bakke JohnsenMinna PikkarainenMette Fløystad KvammenTrust",
+      "verified": false
+    },
+    {
       "candidate_id": "page-child:9097a3b0a008f3692453092c5bd2cf52dc790f3fc1aa423f42652038ab86283c",
       "content_fetched": false,
       "discovered_at": "2026-11-30T01:02:01.524179+00:00",
@@ -1050,6 +1575,41 @@
       "staging_status": "metadata_only_not_a_verified_record",
       "target_url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.2013142/full",
       "title": "Original Research Accepted on 28 Nov 2026 Substance use and associated factors among undergraduate health professions students in Uganda: associations with offline social networks and social media integration in Substance Use Disorders and Behavioral Addictions Joyce NamwaseEDITH K. WAKIDAISMAIL OPO",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:91816fb3babe95eb6322af0aef62ed98a3febe1924495382f18e5d10917da36d",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1937902/full",
+      "title": "Original Research Published on 18 Nov 2026 Short-term changes in objective gait performance, pain, and functional disability during early postoperative rehabilitation after lumbar spine surgery: an exploratory prospective observational study in Medical and Surgical Rehabilitation Laura ŽalienėVaida",
       "verified": false
     },
     {
@@ -1158,6 +1718,76 @@
       "verified": false
     },
     {
+      "candidate_id": "page-child:9ae2174b6040a2fa7ac0cd7537e8ed4d8caf2d38796ba6da365be463623d1c52",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1998707/full",
+      "title": "Original Research Accepted on 28 Nov 2026 Rehabilitation of basketball and handball players with isokinetic and isotonic training after anterior cruciate ligament reconstruction: A retrospective study in Rehabilitation for Musculoskeletal Conditions Vanja DimitrijevićBojan RaškovićSiniša NikolićDeja",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:a7844fef204ea318d6f16122638aa0a489c1c29b21c5a74eb3569aaed0c809c0",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1930745/full",
+      "title": "Original Research Accepted on 20 Nov 2026 Integrating Breathing Exercises and Daily Walking in Long-COVID Rehabilitation: Insights from an Observational Study in Pulmonary Rehabilitation Annalisa FrizzelliSara BarileAlessandra MarcheseRocco AccogliAlessio PirainoRoberta PisiAlfredo ChettaMarina Aiel",
+      "verified": false
+    },
+    {
       "candidate_id": "page-child:aab4b771cf0d86de7de67757669c2d0067c751b0890ac11b7329670d45e3a56c",
       "content_fetched": false,
       "discovered_at": "2026-11-30T01:02:01.524179+00:00",
@@ -1260,6 +1890,41 @@
       "staging_status": "metadata_only_not_a_verified_record",
       "target_url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1983188/full",
       "title": "Original Research Accepted on 28 Nov 2026 Health–Environment Co-Driven Optimisation of Guidance–Sanction Interventions for Visitor Smoking and Littering at Ecological Scenic Areas: A Displacement-Aware, Survey-Calibrated Simulation Study in Environmental Health and Exposome Pei ZhangJing LiuYe Wang",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:b50f0b9bbbc3fe5a5b45f75d7e3db9860e8fd7dda37c9dcfcd1ce1cc6e417819",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1992159/full",
+      "title": "Case Report Published on 23 Nov 2026 Pain and functional improvements observed during multimodal conservative treatment including iliotibial band stretching in three patients with early-to-mild knee osteoarthritis: a case report in Rehabilitation for Musculoskeletal Conditions Kosuke HisashiShusuke",
       "verified": false
     },
     {
@@ -1403,6 +2068,41 @@
       "verified": false
     },
     {
+      "candidate_id": "page-child:d1e08536076d518d59b6ea70c3f5b7294083711af86eb87a73eb9a5ea5c9a8d8",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1951230/full",
+      "title": "Review Accepted on 23 Nov 2026 Post-Knee Arthroplasty: A Narrative Review of Full-Cycle Rehabilitation in Medical and Surgical Rehabilitation Hongmei RuanZicai LiuPenghuan WuCheng TanYuan ZhangWanxia WangLonghua HuHongyu WangLiqing LiaoQiang Wu Frontiers in Rehabilitation Sciences",
+      "verified": false
+    },
+    {
       "candidate_id": "page-child:d88a74785e2272a9d287b60fac34b4f1489652b37aa93dbd29cb4532c037caf4",
       "content_fetched": false,
       "discovered_at": "2026-11-30T01:02:01.524179+00:00",
@@ -1505,6 +2205,41 @@
       "staging_status": "metadata_only_not_a_verified_record",
       "target_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1938975/full",
       "title": "Systematic Review Accepted on 28 Nov 2026 Regulatory, Socio-Cognitive, and Technological Configurations of L2 Collaborative Writing in Higher Education: A Bounded Systematic Mapping Review of Collaborative-Learning-Indexed Research (2022– 2026) in Educational Psychology Zishu MengQiang Chen Frontier",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:e2b28da6a2e17702845b731738c5811b638d189814cad6fa362fea61d4aaf53a",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1968431/full",
+      "title": "Original Research Accepted on 17 Nov 2026 Reference Values and a Predictive Equation for Six-Minute Walk Distance in Apparently Healthy Adults Residing in Lima, Peru: A Cross-Sectional Study in Pulmonary Rehabilitation Santos Chero-PisfilAimee Diaz-MauRodrigo Torres-CastroMatías Otto-YanezVictor Goy",
       "verified": false
     },
     {
@@ -1613,6 +2348,76 @@
       "verified": false
     },
     {
+      "candidate_id": "page-child:ed0208b30d7d104a466f41b1742dd9ced1690d44fe9f72536dc8c6646222c274",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1975867/full",
+      "title": "Original Research Published on 25 Nov 2026 Role of motor intention in robot-assisted motor learning: a comparison of external-triggered, electromyography-triggered, and voluntary training in Rehabilitation Engineering Kensuke TakenakaKeisuke ShimaKoji Shimatani Frontiers in Rehabilitation Sciences d",
+      "verified": false
+    },
+    {
+      "candidate_id": "page-child:f2f53b4f0cb99d89bb92c55325d03d3f5cfa5a496abec7ad09b6d7ca6f55333d",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1834214/full",
+      "title": "Original Research Published on 23 Nov 2026 Impact of the COVID-19 pandemic on outpatient rehabilitation therapy in patients with central nervous system disorders in Strengthening Rehabilitation in Health Systems Daniel Youngsuk KimKeeyeon Ki-cheon ParkMi Ri SuhJong Moon Kim Frontiers in Rehabilitati",
+      "verified": false
+    },
+    {
       "candidate_id": "page-child:f4505159c460e54aa746df43cf85f135bac313c69694ff3a61db6bd2d5f29db2",
       "content_fetched": false,
       "discovered_at": "2026-11-30T01:00:25.441473+00:00",
@@ -1681,11 +2486,238 @@
       "target_url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1956258/full",
       "title": "Original Research Accepted on 28 Nov 2026 How Health Communication Fosters University Students' Intentions to Exercise Regularly: A Stage-Specific Pathway Through Perceived Vividness and Information Credibility in Public Health Education and Promotion 祥南 李邱晗 朱 Frontiers in Public Health",
       "verified": false
+    },
+    {
+      "candidate_id": "page-child:fb82d06ef7524a8da2d057d9724a9ffd673a7e614852017f65c938fdcb842719",
+      "content_fetched": false,
+      "discovered_at": "2026-11-30T20:53:40.343200+00:00",
+      "last_seen_at": "2026-11-30T20:53:40.343200+00:00",
+      "record_kind": "article_link_metadata",
+      "rights_status": "per_record_review_required",
+      "source_hosts": [
+        "www.frontiersin.org"
+      ],
+      "source_provenance": [
+        {
+          "allowed_metadata_fields": [
+            "title",
+            "article_url"
+          ],
+          "attribution_required": "per_article",
+          "catalog_ids": [
+            "catalog:5ad410460b6ef84d2a0f97da"
+          ],
+          "observed_at": "2026-11-30T20:53:40.343200+00:00",
+          "rights_scope": "per_article_license",
+          "source_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles",
+          "terms_status": "reviewed_per_dataset",
+          "terms_url": "https://www.frontiersin.org/legal/terms-and-conditions"
+        }
+      ],
+      "source_urls": [
+        "https://www.frontiersin.org/journals/rehabilitation-sciences/articles"
+      ],
+      "staging_status": "metadata_only_not_a_verified_record",
+      "target_url": "https://www.frontiersin.org/journals/rehabilitation-sciences/articles/10.3389/fresc.2026.1925218/full",
+      "title": "Original Research Published on 23 Nov 2026 Preliminary outcomes of a personalized psychosocial intervention on HIV knowledge and psychological impact among children living with HIV: a single-group quasi-experimental study in Rehabilitation in Children and Youth Elamurugu ManickamFayaz Ahmad PaulJana",
+      "verified": false
     }
   ],
   "excluded_child_records": 0,
-  "membership_count": 48,
+  "membership_count": 72,
   "memberships": [
+    {
+      "candidate_id": "page-child:04fe3e296eb25b3bd7678291800f7b9ce939bfcac83327eababd3e6112be8b2e",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:9cee87cd8080cfbeba2371683d59a7ecd18cc4b2fe4b37dfa16f75c1cde3c06e",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:11c95246e90382a97c7072736e29504e8180805324ef8f46d88c1d5747ebd517",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:ab455e2b9b83e11b198e07f8963718140623dd92a7d954fab43848fe609ebada",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:12b5ab51577a907a2c8975208e117a36f5277a94802cae150bb495261d1745dc",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:7b204d8444d31ebc579faa1173042daa03dee5418849ef81406ceefc5b690656",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:1a8156c033d406e98bc6dc780158156c1292dacd19593719248523424abb3002",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:0d0201537b04cac19281ea31c9e08f87a592b6476ac0c28007cb8195902d2e83",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:1bf5c8255480b2a8d81bb72464ea86283079166f9e36ef6697c379f7a3bd9647",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:12ff54514770968ddbf99f9039264ffca3f7f3d65e290f1dcfc42061996b43a2",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:3c95c17f82ac70e5b79ddf9d5cf1885a0f5af8c11dee9dcf4aa802a617dce134",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:206e026b8c9e6e20df4db1f0dd77f44e4a415214a0a3509c6f8d250d05faff2d",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:3d4a7f9dc9838258b767e69e7912fc32e6662ac3a78701b2b17aa6eaade0263e",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:fda0356025746528e80b527683b5351238c094c5b8254f2c4c05fd51f98e6c96",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:4934d164d36485beb60d4aade55dcb1cdf9e28ad1ea36339942354ceeccd7088",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:88c2be8d78638d1143f73b32d97b3bd06dc5967f39e6d8a47fa8a34b90acfd03",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:4daa2e00bc1f46070b393879f6e1c540586ed370a1f2fe0fa98f50f46ce65c1f",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:11fa33671edb1b3770ce059d13705a530b1d5ce0a2de35a738e9c730f2f01faa",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:5e11e902ee41ea5402bb89739423ffca9cfbbd3e5429688dca21a594638d53f0",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:312394251619fb12b310c9d91d91a37cd2b46343daec9293d7a1da0c71b9b054",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:60e99aef8a3cd7d6e0b1f2dd5efc1c8e8456c34a2837c1ff39ca6ab3007ca827",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:55015d3cbc4faec939cd678dba17e1a7869a9110915575c3693024e050016d63",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:7db7e0ddcac4eb444b7b6597d567836fae10ab12982ed64e274f9f4589441deb",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:eb60b0879cd273adae279fc81e1181fc5b1d4b5c6a2919e950d2128f72abac34",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:8918c458eb5dce406086d6a518ada5a11743cde79ffca3a4038c77037b777a52",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:d3c902cba6a725f52d29dbb3dfc84738beeef930bddc2228944e250cc9b18b69",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:8e4bf4e6a446c375599ad944f47cbe83160d49c7e7e9cb9124dc1635a0199ae0",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:0e1ada03b7337390cd96cc59c0cbb7622373cfc0959143fbb9ef54db6eb590d5",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:8ee0f5367f2d2ee2a0771caeafc53a95b920f453a6abc2f3b62cd1a94a2c2ec6",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:2adb91cb1ebdc974b120a57b0991fbe6f9bda18dd1011bbba42de24dab92ca19",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:91816fb3babe95eb6322af0aef62ed98a3febe1924495382f18e5d10917da36d",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:5686376d4e36e94db87d52a0169f8f278831f98a4aa4517cec93cbf8b3bb6dba",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:9ae2174b6040a2fa7ac0cd7537e8ed4d8caf2d38796ba6da365be463623d1c52",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:0c10d3f010e5fe1c65993542a65c97cd80eb8c6f25d328b991d3a9b0f35df028",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:a7844fef204ea318d6f16122638aa0a489c1c29b21c5a74eb3569aaed0c809c0",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:1719b6856d8ce1b7c26b74e6cb996f7364391e4448b2c7f5a6814e9f5bcb53a7",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:b50f0b9bbbc3fe5a5b45f75d7e3db9860e8fd7dda37c9dcfcd1ce1cc6e417819",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:081049a3451233f01103f6062ff105705fb0803442004922bedf352cdfe4250d",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:d1e08536076d518d59b6ea70c3f5b7294083711af86eb87a73eb9a5ea5c9a8d8",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:de109457f4d6ee348c6e885d509e1d96f8ea077c07b23f2573c7a38ce5bfed0d",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:e2b28da6a2e17702845b731738c5811b638d189814cad6fa362fea61d4aaf53a",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:ed81ba1683191a9eb2ab930378498f93ae6ff0b185ff9e1b15121c247eb5c54b",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:ed0208b30d7d104a466f41b1742dd9ced1690d44fe9f72536dc8c6646222c274",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:37178ca71af81622331c80a44f8ecaa39d47b3051a2c4e63fcdcd7811c3266ed",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:f2f53b4f0cb99d89bb92c55325d03d3f5cfa5a496abec7ad09b6d7ca6f55333d",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:a74bdcb23bc2719a9afbead3f8340c5ca1405f0331fe3c90ae3951f5b9fe40cc",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
+    {
+      "candidate_id": "page-child:fb82d06ef7524a8da2d057d9724a9ffd673a7e614852017f65c938fdcb842719",
+      "catalog_id": "catalog:5ad410460b6ef84d2a0f97da",
+      "membership_id": "membership:b6719676bd5810023706709c05394a8a8e3d7fa38e6908700218eadcb4d23378",
+      "membership_status": "metadata_only_not_public",
+      "relationship": "candidate_child_link",
+      "rights_status": "per_record_review_required"
+    },
     {
       "candidate_id": "page-child:09407f64c2747fec8935f6c3928c13d2fcce2f2e599e20c86da534fd939c5778",
       "catalog_id": "catalog:bc836ca9ae8c44ee43d6d455",
@@ -2071,11 +3103,11 @@
       "rights_status": "per_record_review_required"
     }
   ],
-  "page_child_input_count": 48,
+  "page_child_input_count": 72,
   "production_import_allowed": false,
   "public_search_allowed": false,
   "rejected_rows": 0,
   "schema_version": 1,
   "source_ledger": "data/page-catalog-expansion.json.gz",
-  "source_record_count": 48
+  "source_record_count": 72
 }
