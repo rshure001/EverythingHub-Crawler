@@ -135,7 +135,20 @@ class Handler(BaseHTTPRequestHandler):
         return bucket, key
 
     def do_GET(self):
-        if self.path == "/healthz":
+        request_path = urlsplit(self.path).path
+        if request_path == "/control":
+            try:
+                page = Path("/app/control.html").read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(page)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(page)
+                return
+            except OSError:
+                return self.send_json(404, {"error": "control_panel_unavailable"})
+        if request_path == "/healthz":
             disk = disk_status()
             try:
                 with psycopg.connect(DATABASE_URL) as conn:
@@ -148,6 +161,23 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authorized():
             return self.send_json(401, {"error": "unauthorized"})
         try:
+            if request_path == "/v1/status":
+                disk = disk_status()
+                with psycopg.connect(DATABASE_URL) as conn:
+                    row = conn.execute("""
+                        SELECT count(*) FILTER (WHERE deleted_at IS NULL),
+                               COALESCE(sum(byte_size) FILTER (WHERE deleted_at IS NULL), 0),
+                               count(DISTINCT bucket) FILTER (WHERE deleted_at IS NULL)
+                        FROM utopia_storage.objects
+                    """).fetchone()
+                    latest = conn.execute("SELECT max(created_at) FROM utopia_storage.events").fetchone()[0]
+                return self.send_json(200, {
+                    "active_objects": row[0],
+                    "logical_bytes": row[1],
+                    "bucket_count": row[2],
+                    "latest_event": latest.isoformat() if latest else None,
+                    **disk,
+                })
             bucket, key = self.parse_object_path()
             with psycopg.connect(DATABASE_URL) as conn:
                 row = conn.execute("""
