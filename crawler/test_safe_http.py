@@ -17,7 +17,7 @@ class BoundedDNSResolutionTests(unittest.TestCase):
         )
         with mock.patch("safe_http.socket.getaddrinfo", return_value=[record]):
             pinned = resolve_public_target("https://example.com/")
-        self.assertEqual(pinned, record)
+        self.assertEqual(pinned, (record[0], record[1], record[2], record[4]))
 
     def test_rejects_dns_resolution_that_exceeds_timeout(self):
         def stalled_lookup(*_args, **_kwargs):
