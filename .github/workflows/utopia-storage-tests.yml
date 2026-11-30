@@ -19,6 +19,22 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: utopia_test
+          POSTGRES_USER: utopia_admin
+          POSTGRES_PASSWORD: test-only-admin-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U utopia_admin -d utopia_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      UTOPIA_TEST_DB_URL: postgresql://utopia_admin:test-only-admin-password@127.0.0.1:5432/utopia_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,6 +47,29 @@ jobs:
           python -m py_compile utopia-storage/storage_api.py
           python -m unittest discover -s utopia-storage -v
           sh -n utopia-storage/055_utopia_storage_role.sh
+      - name: Validate independent Utopia PostgreSQL schema and restricted API role
+        run: |
+          set -euo pipefail
+          psql "$UTOPIA_TEST_DB_URL" -v ON_ERROR_STOP=1 -c "CREATE ROLE utopia_storage_api LOGIN PASSWORD 'test-only-api-password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;"
+          psql "$UTOPIA_TEST_DB_URL" -v ON_ERROR_STOP=1 -f utopia-storage/009_utopia_storage.sql
+          PGPASSWORD=test-only-api-password psql -h 127.0.0.1 -U utopia_storage_api -d utopia_test -v ON_ERROR_STOP=1 <<'SQL'
+          INSERT INTO utopia_storage.objects
+            (bucket, object_key, version, sha256, byte_size, content_type, replica_roots)
+          VALUES ('test', 'smoke/object.bin', 1, repeat('a',64), 0, 'application/octet-stream', ARRAY['/disk-a','/disk-b']);
+          INSERT INTO utopia_storage.events(bucket, object_key, version, action, sha256)
+          VALUES ('test', 'smoke/object.bin', 1, 'PUT', repeat('a',64));
+          DO $check$
+          BEGIN
+            IF (SELECT count(*) FROM utopia_storage.objects) <> 1 THEN
+              RAISE EXCEPTION 'Utopia API role cannot read its object metadata';
+            END IF;
+            IF (SELECT count(*) FROM utopia_storage.events) <> 1 THEN
+              RAISE EXCEPTION 'Utopia API role cannot read its event log';
+            END IF;
+          END
+          $check$;
+          SQL
+          test "$(psql "$UTOPIA_TEST_DB_URL" -tA -c "SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname='utopia_storage_api'")" = "f"
       - name: Validate Docker Compose configuration
         run: |
           docker compose --env-file database/.env.example -f database/docker-compose.yml config -q
