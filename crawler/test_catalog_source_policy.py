@@ -8,6 +8,14 @@ class CatalogSourcePolicyTests(unittest.TestCase):
     def setUp(self):
         policy.reset_policy_state_for_tests()
 
+    def test_request_budget_exhaustion_has_retryable_exception_type(self):
+        source_policy = policy.policy_for_host("opendata.swiss")
+        host = "opendata.swiss"
+        policy._REQUEST_COUNTS[host] = source_policy["max_requests_per_run"]
+        with patch.object(policy, "authorize_source_url", return_value=(source_policy, None, 0, [])):
+            with self.assertRaises(policy.SourceRequestBudgetExceeded):
+                policy.request_source_bytes("https://opendata.swiss/api", purpose="discovery")
+
     def test_registry_defaults_to_deny_for_unreviewed_and_restricted_hosts(self):
         self.assertIsNone(policy.policy_for_host("unknown.example"))
         self.assertFalse(policy.policy_for_host("data.gov.au")["discovery_allowed"])
