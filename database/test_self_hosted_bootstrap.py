@@ -48,4 +48,4 @@ class SelfHostedBootstrapTests(unittest.TestCase):
         guide = " ".join((HERE / "SELF_HOSTED.md").read_text(encoding="utf-8").split())
         self.assertIn("initialization scripts run only when the data directory is empty", guide)
         self.assertIn("docker compose down -v", guide)
-        self.assertIn("managed Supabase database and this self-hosted database remain separate", guide)
+        self.assertIn("keep managed and self-hosted databases separate until a controlled shadow test and explicit cutover approval", guide)
