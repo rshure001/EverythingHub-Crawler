@@ -1,0 +1,27 @@
+services:
+  utopia-storage:
+    build: .
+    container_name: utopia-storage
+    restart: unless-stopped
+    environment:
+      UTOPIA_STORAGE_TOKEN: \${UTOPIA_STORAGE_TOKEN:?Set a long random UTOPIA_STORAGE_TOKEN}
+      UTOPIA_MAX_OBJECT_BYTES: \${UTOPIA_MAX_OBJECT_BYTES:-268435456}
+      UTOPIA_DATA_DIR: /data
+    ports:
+      - "127.0.0.1:58100:8080"
+    volumes:
+      - utopia_objects:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz',timeout=3).read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  utopia_objects:
