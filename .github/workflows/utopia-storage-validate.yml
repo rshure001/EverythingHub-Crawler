@@ -1,0 +1,28 @@
+name: Utopia Disk Storage Center validation
+on:
+  push:
+    branches: [main]
+    paths: ["utopia-storage/**", ".github/workflows/utopia-storage-validate.yml"]
+  pull_request:
+    paths: ["utopia-storage/**", ".github/workflows/utopia-storage-validate.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run storage API security and integrity tests
+        run: python -m unittest discover -s utopia-storage/tests -v
+      - name: Validate container build
+        run: docker build -t utopia-storage-test utopia-storage
+      - name: Validate Compose configuration
+        env:
+          UTOPIA_API_TOKEN: ci-test-token-with-more-than-32-characters
+          UTOPIA_DATA_PATH: /tmp/utopia-ci-data
+        run: docker compose -f utopia-storage/compose.yml config -q
