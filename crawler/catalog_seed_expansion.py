@@ -20,6 +20,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from catalog_source_policy import (
     SourcePolicyError,
+    SourceRequestBudgetExceeded,
     _purpose_path_allowed,
     policy_for_host,
     request_source_bytes,
@@ -242,6 +243,23 @@ def _source_key(seed: dict) -> str:
     return "catalog-source:" + hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
 
 
+
+def _normalize_source_outcomes(outcomes: object) -> dict:
+    """Treat local per-run budget exhaustion as retryable, not a policy denial."""
+    if not isinstance(outcomes, dict):
+        return {}
+    for outcome in outcomes.values():
+        if not isinstance(outcome, dict):
+            continue
+        reason = outcome.get("reason")
+        if (
+            outcome.get("status") == "policy_or_robots_blocked"
+            and isinstance(reason, str)
+            and reason.startswith("per-run request budget exhausted for ")
+        ):
+            outcome["status"] = "retryable_error"
+    return outcomes
+
 def _should_attempt_seed(prior: object, now: datetime | None = None) -> bool:
     if not isinstance(prior, dict):
         return True
@@ -450,9 +468,7 @@ def run_batch(
                 and row.get("record_type") == "article_link_metadata"
             ):
                 records_by_id[record_id] = row
-    outcomes = state.get("source_outcomes", {})
-    if not isinstance(outcomes, dict):
-        outcomes = {}
+    outcomes = _normalize_source_outcomes(state.get("source_outcomes", {}))
 
     current_index = _current_index_snapshot(index_path)
     queue_status = _queue_snapshot_status(queue, current_index)
@@ -589,6 +605,13 @@ def run_batch(
                 "new_unique_child_records": added,
                 "terms_url": policy.get("terms_url"),
                 "terms_status": policy.get("terms_status"),
+            }
+        except SourceRequestBudgetExceeded as exc:
+            outcomes[source_id] = {
+                "status": "retryable_error",
+                "reason": str(exc)[:240],
+                "checked_at": datetime.now(timezone.utc).isoformat(),
+                "catalog_ids": catalog_ids,
             }
         except SourcePolicyError as exc:
             outcomes[source_id] = {

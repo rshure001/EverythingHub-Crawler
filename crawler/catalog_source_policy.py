@@ -31,6 +31,10 @@ class SourcePolicyError(ValueError):
     """Raised when source terms or robots.txt do not authorize a catalog request."""
 
 
+class SourceRequestBudgetExceeded(SourcePolicyError):
+    """Raised when a reviewed host's per-run request budget is exhausted."""
+
+
 def load_registry() -> dict:
     global _REGISTRY
     if _REGISTRY is None:
@@ -165,7 +169,7 @@ def request_source_bytes(
     host = urllib.parse.urlsplit(url).hostname.lower().rstrip(".")
     count = _REQUEST_COUNTS.get(host, 0)
     if count >= int(policy.get("max_requests_per_run", 1)):
-        raise SourcePolicyError(f"per-run request budget exhausted for {host}")
+        raise SourceRequestBudgetExceeded(f"per-run request budget exhausted for {host}")
     now = time.monotonic()
     previous = _LAST_REQUEST_AT.get(host)
     if previous is not None:
