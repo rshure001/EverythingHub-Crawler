@@ -17,7 +17,10 @@ replica locations. Utopia's database outage cannot directly take down the
    device IDs differ:
 
 ```sh
-sudo install -d -o 10002 -g 10002 -m 0750 /srv/utopia/disk-a /srv/utopia/disk-b
+sudo install -d -m 0750 /srv/utopia/disk-a /srv/utopia/disk-b
+# Mount the physical disks, then grant the container UID access:
+sudo chown 10002:10002 /srv/utopia/disk-a /srv/utopia/disk-b
+sudo chmod 0750 /srv/utopia/disk-a /srv/utopia/disk-b
 stat -c '%d %n' /srv/utopia/disk-a /srv/utopia/disk-b
 ```
 
