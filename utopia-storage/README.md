@@ -1,0 +1,73 @@
+# Utopia Disk Storage Center
+
+Utopia is Everything Hub's self-controlled, content-addressed object store. It
+keeps large files on independent disks and stores only metadata, hashes,
+versions, and replica locations in the dedicated PostgreSQL schema
+`utopia_storage`. It is separate from Dog Tag Day data.
+
+## Safety model
+
+- Two independent physical filesystems are mandatory for writes. Two folders
+  on one disk do not count as redundancy.
+- Every object is SHA-256 addressed, written to both disks, flushed with
+  `fsync`, and atomically renamed before its SQL metadata is committed.
+- Object versions are retained. Delete requests are soft deletes; disk blocks
+  are not automatically reclaimed.
+- Reads verify the content hash and try the other replica if one copy is absent
+  or corrupt.
+- Database/API ports bind to loopback only. No public Postgres port is opened.
+- Uploads default to a 100 MiB limit. Increase only after capacity and abuse
+  controls are reviewed.
+- Backups must be copied off-host and restores tested. RAID or two partitions
+  on one physical device are not a backup.
+
+## Hardware layout
+
+Mount two independently failing disks on the host:
+
+- `/srv/utopia/disk-a`
+- `/srv/utopia/disk-b`
+
+Confirm they report different device IDs with `stat -c '%d %n' ...` before
+starting the service. A third, separately located destination is required for
+off-host backups. Do not use a cloud volume or provider unless its cost and
+ownership have been explicitly approved.
+
+## Database setup
+
+Utopia adds only the `utopia_storage` schema to Everything Hub's own PostgreSQL
+17 stack. It does not replace or alter `eh_quad`.
+
+For a new self-hosted database volume, the compose file mounts the additive
+schema and role initializer. For an existing volume, first take and verify a
+backup, then apply `009_utopia_storage.sql` manually as the database owner.
+Create the restricted `utopia_storage_api` login with the password in
+`UTOPIA_STORAGE_DB_PASSWORD`; never grant it superuser or RLS bypass.
+
+## Start
+
+1. Copy `database/.env.example` to the private host's `.env` and set unique
+   random URL-safe secrets for the Utopia DB password and API token.
+2. Mount two independent disks at the paths above.
+3. From `database/`, run `docker compose up -d --build`.
+4. Check `docker compose ps` and `curl -fsS http://127.0.0.1:58081/healthz`.
+   Readiness stays false until both independent disks and PostgreSQL are ready.
+5. Upload using an authenticated PUT to
+   `http://127.0.0.1:58081/v1/objects/{bucket}/{key}`.
+
+Example:
+
+```sh
+curl -X PUT -H "Authorization: Bearer $UTOPIA_STORAGE_API_TOKEN" \
+  -H "Content-Type: application/octet-stream" \
+  --data-binary @sample.bin \
+  http://127.0.0.1:58081/v1/objects/indexes/sample.bin
+```
+
+## Current boundary
+
+This repository change builds the service, schema, and deployment wiring. It
+does not provision physical disks, a server, DNS, or a public endpoint. The
+current account has no DigitalOcean droplets, and no infrastructure is
+created or billed by this change. Utopia is not live until it is deployed on a
+host with two independent disks and passes the health and read/write tests.

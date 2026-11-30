@@ -8,11 +8,13 @@ not part of this stack.
 ## First initialization
 
 1. Install Docker Engine and the Docker Compose plugin on a private host.
-2. Copy .env.example to .env and set three different long random secrets:
-   EH_DB_PASSWORD, EH_SEARCH_DB_PASSWORD, and EH_SEARCH_API_TOKEN.
-   Keep the database passwords URL-safe (letters and numbers) for the
-   connection URI. Never commit .env.
-3. From this directory run:
+2. Copy .env.example to .env and set unique long random secrets for the
+   database administrator, search API, Utopia storage DB login, and Utopia
+   API token. Keep database passwords URL-safe. Never commit .env.
+3. Mount two independently failing physical disks at /srv/utopia/disk-a and
+   /srv/utopia/disk-b. Verify their device IDs differ with:
+   stat -c '%d %n' /srv/utopia/disk-a /srv/utopia/disk-b
+4. From this directory run:
 
 ```sh
 set -a
@@ -22,82 +24,69 @@ docker compose up -d --build
 docker compose ps
 docker compose logs --tail=50 everythinghub-db
 docker compose logs --tail=50 everythinghub-search
+docker compose logs --tail=50 utopia-storage
 ```
 
-On a brand-new named volume, the official PostgreSQL image runs the
-initialization files in order:
-
-1. init/000_roles.sql creates a non-login trusted service_role and a
-   restricted eh_search_api role.
-2. 002_eh_quad_schema.sql creates the dedicated page index, search RPC,
-   crawler queue, host leases, run metrics, media, and lane state.
-3. 003_eh_quad_intelligence.sql creates the source registry, topics,
-   evidence links, append-only feedback, and ranking profiles.
+On a brand-new named volume, PostgreSQL initialization scripts run in order:
+1. init/000_roles.sql creates trusted service and restricted search roles.
+2. 002_eh_quad_schema.sql creates the page index, search RPC and crawler state.
+3. 003_eh_quad_intelligence.sql creates intelligence and feedback tables.
 4. 004_eh_quad_feedback_cursor.sql adds the monotonic feedback cursor.
-5. 005_eh_quad_catalogs.sql creates catalog metadata, records, indexes,
-   and catalog search.
-6. init/050_search_role.sh configures the separate read-only API login and
-   row-level policies. It permits only robots-allowed pages and catalog
-   records explicitly marked public_search_allowed=true.
+5. 005_eh_quad_catalogs.sql creates catalog metadata and records.
+6. init/050_search_role.sh configures the read-only search API role and RLS.
+7. utopia-storage/055_utopia_storage_role.sh creates the restricted Utopia
+   login, followed by utopia-storage/009_utopia_storage.sql creating its
+   separate metadata schema and policies.
 
-The legacy 001_everythinghub_core.sql is intentionally not mounted. It is
-an unqualified first draft and must not be used for the dedicated schema.
+The legacy 001_everythinghub_core.sql is intentionally not mounted.
 
 ## Services and security
 
-- PostgreSQL is bound only to 127.0.0.1:55432; it is not exposed publicly.
-- The authenticated search API is bound only to 127.0.0.1:58080.
-- The search API connects as eh_search_api, not the database administrator.
-  That role is non-superuser, read-only, has no RLS bypass, and can see only
-  robots-allowed pages and explicitly public catalog records.
-- EH_SEARCH_API_TOKEN protects /search; /healthz reports readiness without
-  exposing data.
-- Use DATABASE_URL with the administrator account only for controlled
-  additive imports. Never put admin credentials or service-role keys in
-  browser code.
-- Keep both ports private. Remote access must go through a private network or
-  a separately authenticated application gateway; never expose port 5432
-  directly to the internet.
+- PostgreSQL is bound only to 127.0.0.1:55432.
+- Search API is bound only to 127.0.0.1:58080.
+- Utopia object API is bound only to 127.0.0.1:58081.
+- Search connects as eh_search_api; Utopia connects as utopia_storage_api.
+  Neither API role is a database administrator or has RLS bypass.
+- Utopia writes SHA-256-addressed objects to both disks, fsyncs and atomically
+  renames each replica, then commits versioned metadata. It refuses writes if
+  two independent filesystem devices are not present.
+- Object deletion is soft-delete only. No automatic garbage collection runs.
+- Keep all ports private. Never expose PostgreSQL directly to the internet.
 
-Example local search request:
+## Utopia quick test
 
 ```sh
-curl -H "Authorization: Bearer $EH_SEARCH_API_TOKEN" \
-  "http://127.0.0.1:58080/search?q=NASA&limit=10"
+curl -fsS http://127.0.0.1:58081/healthz
+curl -X PUT -H "Authorization: Bearer $UTOPIA_STORAGE_API_TOKEN" \
+  -H "Content-Type: application/octet-stream" --data-binary @sample.bin \
+  http://127.0.0.1:58081/v1/objects/indexes/sample.bin
+curl -H "Authorization: Bearer $UTOPIA_STORAGE_API_TOKEN" \
+  http://127.0.0.1:58081/v1/objects/indexes/sample.bin -o restored.bin
+sha256sum sample.bin restored.bin
 ```
 
 ## Backups
 
 Create a compressed logical backup:
-
 ```sh
 docker compose exec -T everythinghub-db pg_dump -U everythinghub -d everythinghub -Fc > everythinghub-$(date -u +%Y%m%dT%H%M%SZ).dump
 ```
-
-Keep backups encrypted and off-host. Test restores before relying on them.
-Do not delete the named volume to reset the database.
-
-## Importing existing crawler data
-
-After the new database passes /healthz and the read-only checks, set
-DATABASE_URL from the private .env and run the additive importers from the
-repository root:
-
-```sh
-python database/import_repository_index.py
-python database/import_universal_catalogs.py
-```
-
-Both importers are schema-locked to eh_quad, validate source URLs and
-robots/source-policy flags, and use upserts rather than deleting destination
-rows. Catalog records without explicit public-search approval are skipped.
+Back up both disk contents and the SQL metadata to a third, independently
+located destination. Two local replicas are not an off-host backup. Test
+restores. Do not delete the named PostgreSQL volume or either storage disk.
 
 ## Existing volumes and safe upgrades
 
 PostgreSQL initialization scripts run only when the data directory is empty.
-If a named volume already exists, Docker will not replay these scripts.
-Do not run docker compose down -v, delete the volume, or reset an existing
-database. Apply any needed additive migrations manually after taking a
-verified backup and inspecting the current schema. The managed Supabase
-database and this self-hosted database remain separate until a controlled
-shadow test and explicit cutover approval.
+For an existing volume, take and verify a backup, create the restricted
+utopia_storage_api role, and apply utopia-storage/009_utopia_storage.sql
+manually as the database owner. Do not run docker compose down -v or reset
+existing data. Keep managed and self-hosted databases separate until a
+controlled shadow test and explicit cutover approval.
+
+## Current boundary
+
+This repository contains the Utopia service, schema, tests, and Compose
+wiring. It does not provision physical disks, a server, DNS, or a public
+endpoint. The storage center is not live until deployed on a host with two
+independent disks and its read/write/hash checks pass.

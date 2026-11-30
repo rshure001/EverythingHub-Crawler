@@ -1,0 +1,36 @@
+name: Utopia storage validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - "utopia-storage/**"
+      - "database/docker-compose.yml"
+      - "database/.env.example"
+      - ".github/workflows/utopia-storage-tests.yml"
+  pull_request:
+    paths:
+      - "utopia-storage/**"
+      - "database/docker-compose.yml"
+      - ".github/workflows/utopia-storage-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned PostgreSQL client dependency
+        run: python -m pip install "psycopg[binary]>=3.2,<4"
+      - name: Compile service and run storage safety tests
+        run: |
+          python -m py_compile utopia-storage/storage_api.py
+          python -m unittest discover -s utopia-storage -v
+          sh -n utopia-storage/055_utopia_storage_role.sh
+      - name: Validate Docker Compose configuration
+        run: |
+          docker compose --env-file database/.env.example -f database/docker-compose.yml config -q
