@@ -286,6 +286,13 @@ function emptyResult(manifestInfo, terms, offset, limit) {
   };
 }
 
+/**
+ * @param {string} query
+ * @param {string | null} [lane=null]
+ * @param {number} [limit=10]
+ * @param {number} [offset=0]
+ * @param {Record<string, any>} [options={}]
+ */
 export async function searchPublicCrawlerIndex(query, lane = null, limit = 10, offset = 0, options = {}) {
   const fetchImpl = options.fetchImpl || fetch;
   const cache = options.cache || defaultCache;
