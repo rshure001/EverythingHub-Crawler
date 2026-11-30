@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from types import SimpleNamespace
 
 os.environ.setdefault("DATABASE_URL", "postgresql://unused:unused@localhost/unused")
 os.environ.setdefault("UTOPIA_STORAGE_API_TOKEN", "test-token")
@@ -58,7 +59,8 @@ class UtopiaStorageTests(unittest.TestCase):
     def test_capacity_reserve_blocks_writes_when_disk_is_nearly_full(self):
         with tempfile.TemporaryDirectory() as directory:
             a, b = Path(directory) / "a", Path(directory) / "b"
-            with patch("storage_api.ROOTS", [a, b]), patch("storage_api.MIN_FREE_BYTES", 10**30):
+            fake_stats = [SimpleNamespace(st_dev=101), SimpleNamespace(st_dev=202)]
+            with patch("storage_api.ROOTS", [a, b]), patch("storage_api.MIN_FREE_BYTES", 10**30), patch("storage_api.os.stat", side_effect=fake_stats):
                 status = disk_status()
             self.assertFalse(status["capacity_ready"])
             self.assertTrue(status["redundancy_ready"])
