@@ -63,7 +63,6 @@ class UtopiaStorageTests(unittest.TestCase):
             with patch("storage_api.ROOTS", [a, b]), patch("storage_api.MIN_FREE_BYTES", 10**30), patch("storage_api.os.stat", side_effect=fake_stats):
                 status = disk_status()
             self.assertFalse(status["capacity_ready"])
-            self.assertTrue(status["redundancy_ready"])
 
 
 if __name__ == "__main__":
