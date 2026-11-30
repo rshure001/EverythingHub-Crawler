@@ -30,8 +30,20 @@ CREATE INDEX IF NOT EXISTS utopia_storage_events_created_idx ON utopia_storage.e
 
 ALTER TABLE utopia_storage.objects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE utopia_storage.events ENABLE ROW LEVEL SECURITY;
-REVOKE ALL ON SCHEMA utopia_storage FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON ALL TABLES IN SCHEMA utopia_storage FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON SCHEMA utopia_storage FROM PUBLIC;
+REVOKE ALL ON ALL TABLES IN SCHEMA utopia_storage FROM PUBLIC;
+DO $revoke_optional_roles$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'anon') THEN
+        EXECUTE 'REVOKE ALL ON SCHEMA utopia_storage FROM anon';
+        EXECUTE 'REVOKE ALL ON ALL TABLES IN SCHEMA utopia_storage FROM anon';
+    END IF;
+    IF EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'authenticated') THEN
+        EXECUTE 'REVOKE ALL ON SCHEMA utopia_storage FROM authenticated';
+        EXECUTE 'REVOKE ALL ON ALL TABLES IN SCHEMA utopia_storage FROM authenticated';
+    END IF;
+END
+$revoke_optional_roles$;
 DROP POLICY IF EXISTS utopia_storage_api_objects ON utopia_storage.objects;
 DROP POLICY IF EXISTS utopia_storage_api_events ON utopia_storage.events;
 CREATE POLICY utopia_storage_api_objects ON utopia_storage.objects
