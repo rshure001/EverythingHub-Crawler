@@ -69,3 +69,56 @@ for (const query of ['NASA', 'Las Vegas', 'Rolex']) {
 }
 assert.ok(totalCatalogResults > 0, 'the candidate catalog search must return at least one relevant result across the smoke set');
 console.log('PASS: isolated first-party catalog search exposes integrity-checked candidate catalog previews.');
+
+
+async function getRecordCatalog(recordCatalogId) {
+  const url = new URL('everything-hub-catalog-search', origin.href.endsWith('/') ? origin.href : origin.href + '/');
+  url.searchParams.set('record_catalog_id', recordCatalogId);
+  url.searchParams.set('limit', '8');
+  const response = await fetch(url, {
+    headers: { accept: 'application/json', apikey: key },
+    signal: AbortSignal.timeout(45000),
+  });
+  const text = await response.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error(`Expected JSON for nested catalog ${recordCatalogId}; HTTP ${response.status}; body: ${text.slice(0, 300)}`);
+  }
+  assert.equal(response.status, 200, `nested catalog ${recordCatalogId} returned HTTP ${response.status}: ${text.slice(0, 500)}`);
+  return data;
+}
+
+// Verify the new bounded query-index fallback and a second-level catalog lookup.
+// NASA is intentionally a broad topic with indexed pages but no guaranteed
+// precomputed catalog, so it exercises the query-derived path.
+const queryFallback = await getSearch('NASA');
+assert.equal(queryFallback.catalogPreview.status, 'query-derived-candidate-preview',
+  'NASA should use the query-index fallback when no precomputed catalog matches');
+assert.equal(queryFallback.catalogPreview.previewOnly, true);
+assert.equal(queryFallback.catalogPreview.queryIndexed, true);
+assert.equal(queryFallback.catalogPreview.rightsReviewRequired, true);
+assert.equal(queryFallback.catalogPreview.recordsPublished, 0);
+assert.equal(queryFallback.catalogResults.length, 1);
+const rootCatalogId = queryFallback.catalogResults[0].catalog_id;
+assert.ok(rootCatalogId.startsWith('query:'), 'query-derived collection must have a stable query catalog ID');
+assert.ok(queryFallback.catalogResults[0].matched_records.length > 0, 'query-derived collection must contain indexed page records');
+
+const nested = await getRecordCatalog(rootCatalogId);
+assert.equal(nested.catalogPreview.status, 'query-derived-candidate-preview');
+assert.equal(nested.catalogPreview.previewOnly, true);
+assert.equal(nested.catalogPreview.rightsReviewRequired, true);
+assert.equal(nested.commercial_eligible, false);
+assert.ok(Array.isArray(nested.matched_records) && nested.matched_records.length > 0,
+  'the topic catalog must open into its own page-level catalog');
+assert.equal(Number(nested.recordsPublished || 0), 0);
+console.log(JSON.stringify({
+  query: 'NASA',
+  rootCatalogId,
+  rootRecords: queryFallback.catalogResults[0].matched_records.length,
+  nestedRecords: nested.matched_records.length,
+  status: nested.catalogPreview.status,
+  previewOnly: nested.catalogPreview.previewOnly,
+}));
+console.log('PASS: query-index fallback and nested record-owned catalog are live.');
