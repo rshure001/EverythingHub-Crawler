@@ -33,11 +33,11 @@ class UtopiaStorageTests(unittest.TestCase):
  def test_two_distinct_physical_devices_are_required(self):
   with tempfile.TemporaryDirectory() as d:
    a,b=Path(d)/"a",Path(d)/"b"
-   with patch("storage_api.ROOTS",[a,b]),patch("storage_api.physical_device_id",side_effect=["disk-a","disk-b"]):
+   with patch("storage_api.ROOTS",[a,b]),patch("storage_api.physical_device_id",side_effect=["disk-a","disk-b"]),patch("storage_api.os.path.ismount",return_value=True):
     self.assertTrue(disk_status()["redundancy_ready"])
-   with patch("storage_api.ROOTS",[a,b]),patch("storage_api.physical_device_id",return_value=None):
+   with patch("storage_api.ROOTS",[a,b]),patch("storage_api.physical_device_id",return_value=None),patch("storage_api.os.path.ismount",return_value=True):
     self.assertFalse(disk_status()["redundancy_ready"])
-   with patch("storage_api.ROOTS",[a,b]),patch("storage_api.physical_device_id",side_effect=["disk-a,disk-b","disk-b,disk-c"]):
+   with patch("storage_api.ROOTS",[a,b]),patch("storage_api.physical_device_id",side_effect=["disk-a,disk-b","disk-b,disk-c"]),patch("storage_api.os.path.ismount",return_value=True):
     self.assertFalse(disk_status()["redundancy_ready"])
  def test_capacity_reserve(self):
   with tempfile.TemporaryDirectory() as d:

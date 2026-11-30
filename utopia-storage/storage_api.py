@@ -59,11 +59,11 @@ def disk_status():
  disks=[]
  for root in ROOTS:
   root.mkdir(parents=True,exist_ok=True);u=shutil.disk_usage(root)
-  physical=physical_device_id(root)
-  disks.append({"path":str(root),"physical_device":physical,"total_bytes":u.total,"used_bytes":u.used,"free_bytes":u.free,"capacity_ready":u.free>=MIN_FREE_BYTES})
+  physical=physical_device_id(root);mounted=os.path.ismount(root)
+  disks.append({"path":str(root),"physical_device":physical,"mounted":mounted,"total_bytes":u.total,"used_bytes":u.used,"free_bytes":u.free,"capacity_ready":u.free>=MIN_FREE_BYTES})
  identities=[set(x.split(",")) if x else set() for x in (d["physical_device"] for d in disks)]
  distinct=len(set().union(*identities)) if identities else 0
- independent=len(ROOTS)>=2 and all(identities) and all(identities[i].isdisjoint(identities[j]) for i in range(len(identities)) for j in range(i+1,len(identities)))
+ independent=len(ROOTS)>=2 and all(identities) and all(d["mounted"] for d in disks) and all(identities[i].isdisjoint(identities[j]) for i in range(len(identities)) for j in range(i+1,len(identities)))
  return {"configured_disks":len(ROOTS),"distinct_devices":distinct,"redundancy_ready":bool(independent),"capacity_ready":bool(disks) and all(d["capacity_ready"] for d in disks),"minimum_free_bytes":MIN_FREE_BYTES,"disks":disks}
 def object_path(root,digest):
  if not re.fullmatch(r"[a-f0-9]{64}",digest):raise ValueError("Invalid SHA-256 digest")
