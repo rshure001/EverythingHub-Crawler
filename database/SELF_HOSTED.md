@@ -27,11 +27,8 @@ stat -c '%d %n' /srv/utopia/disk-a /srv/utopia/disk-b
 4. From this directory run:
 
 ```sh
-set -a
-. ./.env
-set +a
-docker compose up -d --build
-docker compose ps
+bash utopia-storage/host-preflight.sh --deploy
+docker compose --env-file .env -f docker-compose.yml ps
 docker compose logs --tail=50 everythinghub-db
 docker compose logs --tail=50 everythinghub-search
 docker compose logs --tail=50 utopia-storage
