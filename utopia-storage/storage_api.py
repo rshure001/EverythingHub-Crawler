@@ -5,6 +5,7 @@ import hmac
 import json
 import os
 import re
+import shutil
 import tempfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -16,17 +17,37 @@ DATABASE_URL = os.environ["DATABASE_URL"]
 API_TOKEN = os.environ["UTOPIA_STORAGE_API_TOKEN"].encode()
 ROOTS = [Path(p).resolve() for p in os.environ.get("UTOPIA_STORAGE_ROOTS", "/data/disk-a,/data/disk-b").split(",") if p]
 MAX_BYTES = int(os.environ.get("UTOPIA_MAX_OBJECT_BYTES", str(100 * 1024 * 1024)))
+MIN_FREE_BYTES = int(os.environ.get("UTOPIA_MIN_FREE_BYTES", str(1024 * 1024 * 1024)))
 BUCKET_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{1,62}$")
 
 
 def disk_status():
     devices = {}
+    disks = []
     for root in ROOTS:
         root.mkdir(parents=True, exist_ok=True)
-        devices[str(root)] = os.stat(root).st_dev
+        stat = os.stat(root)
+        usage = shutil.disk_usage(root)
+        devices[str(root)] = stat.st_dev
+        disks.append({
+            "path": str(root),
+            "device_id": stat.st_dev,
+            "total_bytes": usage.total,
+            "used_bytes": usage.used,
+            "free_bytes": usage.free,
+            "capacity_ready": usage.free >= MIN_FREE_BYTES,
+        })
     distinct = len(set(devices.values()))
-    return {"configured_disks": len(ROOTS), "distinct_devices": distinct,
-            "redundancy_ready": len(ROOTS) >= 2 and distinct == len(ROOTS)}
+    independent = len(ROOTS) >= 2 and distinct == len(ROOTS)
+    capacity_ready = bool(disks) and all(disk["capacity_ready"] for disk in disks)
+    return {
+        "configured_disks": len(ROOTS),
+        "distinct_devices": distinct,
+        "redundancy_ready": independent,
+        "capacity_ready": capacity_ready,
+        "minimum_free_bytes": MIN_FREE_BYTES,
+        "disks": disks,
+    }
 
 
 def object_path(root, digest):
@@ -122,7 +143,7 @@ class Handler(BaseHTTPRequestHandler):
                 db_ok = True
             except Exception:
                 db_ok = False
-            ready = disk["redundancy_ready"] and db_ok
+            ready = disk["redundancy_ready"] and disk["capacity_ready"] and db_ok
             return self.send_json(200 if ready else 503, {"service": "utopia-storage", "ready": ready, "database": db_ok, **disk})
         if not self.authorized():
             return self.send_json(401, {"error": "unauthorized"})
@@ -188,6 +209,8 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "-1"))
             if length < 0 or length > MAX_BYTES:
                 return self.send_json(413, {"error": "invalid_or_oversized_content_length", "max_bytes": MAX_BYTES})
+            if any(item["free_bytes"] < length + MIN_FREE_BYTES for item in disk["disks"]):
+                return self.send_json(507, {"error": "insufficient_storage_reserve", "minimum_free_bytes": MIN_FREE_BYTES, **disk})
             payload = self.rfile.read(length)
             if len(payload) != length:
                 return self.send_json(400, {"error": "incomplete_upload"})
