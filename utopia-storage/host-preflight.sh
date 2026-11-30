@@ -38,7 +38,7 @@ done
 [[ -f "$ENV_FILE" ]] || { echo "BLOCKED: private env file not found: $ENV_FILE" >&2; exit 1; }
 
 for variable in EH_DB_PASSWORD EH_SEARCH_DB_PASSWORD EH_SEARCH_API_TOKEN UTOPIA_META_DB_PASSWORD UTOPIA_STORAGE_DB_PASSWORD UTOPIA_STORAGE_API_TOKEN; do
-  if ! grep -Eq "^\${variable}=.{24,}$" "$ENV_FILE" || grep -Eq "^\${variable}=.*replace-with" "$ENV_FILE"; then
+  if ! grep -Eq "^${variable}=.{24,}$" "$ENV_FILE" || grep -Eq "^${variable}=.*replace-with" "$ENV_FILE"; then
     echo "BLOCKED: $variable is missing, too short, or still a placeholder in $ENV_FILE" >&2
     exit 1
   fi
