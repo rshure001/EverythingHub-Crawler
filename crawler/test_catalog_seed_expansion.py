@@ -158,6 +158,38 @@ class CatalogSeedExpansionTests(unittest.TestCase):
             self.assertEqual(state_path.read_bytes(), previous_state)
             request.assert_not_called()
 
+    def test_empty_review_queue_waits_without_network_or_ledger_mutation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            queue_path = root / "queue.json"
+            state_path = root / "state.json.gz"
+            index_path = root / "manifest.json"
+            queue_path.write_bytes(b"")
+            self._write_payload(index_path, {"total_pages": 5, "updated_at": 1795429785})
+            self._write_payload(state_path, {
+                "records": [{"record_id": "page-child:kept", "title": "Kept metadata",
+                             "article_url": "https://example.org/article",
+                             "catalog_ids": ["catalog:kept"], "verified": False,
+                             "content_fetched": False, "rights_status": "per_record_review_required",
+                             "record_type": "article_link_metadata"}],
+                "source_outcomes": {"catalog-source:kept": {"status": "metadata_listing_processed"}},
+            })
+            previous_state = state_path.read_bytes()
+            with patch.object(expansion, "request_source_bytes") as request:
+                result = expansion.run_batch(queue_path, state_path, 10, index_path)
+            self.assertEqual(result["status"], "waiting_for_fresh_source_review_queue")
+            self.assertEqual(result["eligible_catalog_landing_pages"], 0)
+            self.assertEqual(result["last_batch_size"], 0)
+            self.assertEqual(state_path.read_bytes(), previous_state)
+            request.assert_not_called()
+
+    def test_empty_compressed_ledger_is_not_treated_as_a_fresh_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "state.json.gz"
+            path.write_bytes(b"")
+            with self.assertRaises(ValueError):
+                expansion._read_payload(path)
+
     def test_same_page_count_with_changed_index_hash_is_not_append_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
