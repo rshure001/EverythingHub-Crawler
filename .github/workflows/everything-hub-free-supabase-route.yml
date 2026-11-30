@@ -7,7 +7,7 @@ on:
     paths:
       - 'supabase/functions/everything-hub-deploy-bridge/index.ts'
       - 'supabase/functions/everything-hub-site/index.ts'
-      - 'supabase/functions/everything-hub-homepage-release/index.ts'
+      - 'supabase/functions/everything-hub-homepage-html/index.ts'
       - '.github/workflows/everything-hub-free-supabase-route.yml'
   schedule:
     - cron: '23 * * * *'
@@ -43,11 +43,11 @@ jobs:
           echo "Bridge response HTTP=$code"
           cat /tmp/bridge.headers
           test "$code" = "302"
-          grep -Fqi 'location: https://vdceayvfgkwpgwixrhwi.supabase.co/functions/v1/everything-hub-homepage-release' /tmp/bridge.headers
+          grep -Fqi 'location: https://vdceayvfgkwpgwixrhwi.supabase.co/functions/v1/everything-hub-homepage-html' /tmp/bridge.headers
       - name: Verify active first-party homepage release serves complete HTML
         run: |
           set -euo pipefail
-          code="$(curl --silent --show-error --location --max-time 45 -D /tmp/home.headers -o /tmp/home.html -w '%{http_code}' "https://vdceayvfgkwpgwixrhwi.supabase.co/functions/v1/everything-hub-homepage-release")"
+          code="$(curl --silent --show-error --location --max-time 45 -D /tmp/home.headers -o /tmp/home.html -w '%{http_code}' "https://vdceayvfgkwpgwixrhwi.supabase.co/functions/v1/everything-hub-homepage-html")"
           bytes="$(wc -c < /tmp/home.html)"
           content_type="$(grep -i '^content-type:' /tmp/home.headers | tail -1 || true)"
           echo "First-party homepage HTTP=$code bytes=$bytes $content_type"
@@ -87,7 +87,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Run desktop and mobile browser acceptance
         env:
-          LEGACY_URL: https://vdceayvfgkwpgwixrhwi.supabase.co/functions/v1/everything-hub-homepage-release
+          LEGACY_URL: https://vdceayvfgkwpgwixrhwi.supabase.co/functions/v1/everything-hub-homepage-html
         run: |
           mkdir -p artifacts
           node <<'NODE'
