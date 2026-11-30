@@ -8,7 +8,6 @@ services:
       POSTGRES_USER: everythinghub
       POSTGRES_PASSWORD: ${EH_DB_PASSWORD:?Set EH_DB_PASSWORD in your environment}
       EH_SEARCH_DB_PASSWORD: ${EH_SEARCH_DB_PASSWORD:?Set EH_SEARCH_DB_PASSWORD in your environment}
-      UTOPIA_STORAGE_DB_PASSWORD: ${UTOPIA_STORAGE_DB_PASSWORD:?Set UTOPIA_STORAGE_DB_PASSWORD in your environment}
     ports:
       - "127.0.0.1:55432:5432"
     volumes:
@@ -19,8 +18,6 @@ services:
       - ./004_eh_quad_feedback_cursor.sql:/docker-entrypoint-initdb.d/030_eh_quad_feedback_cursor.sql:ro
       - ./005_eh_quad_catalogs.sql:/docker-entrypoint-initdb.d/040_eh_quad_catalogs.sql:ro
       - ./init/050_search_role.sh:/docker-entrypoint-initdb.d/050_search_role.sh:ro
-      - ../utopia-storage/055_utopia_storage_role.sh:/docker-entrypoint-initdb.d/055_utopia_storage_role.sh:ro
-      - ../utopia-storage/009_utopia_storage.sql:/docker-entrypoint-initdb.d/060_utopia_storage.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U everythinghub -d everythinghub"]
       interval: 10s
@@ -54,6 +51,27 @@ services:
     security_opt:
       - no-new-privileges:true
 
+  utopia-db:
+    image: postgres:17
+    container_name: utopia-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: utopia
+      POSTGRES_USER: utopia_admin
+      POSTGRES_PASSWORD: ${UTOPIA_META_DB_PASSWORD:?Set UTOPIA_META_DB_PASSWORD in your environment}
+      UTOPIA_STORAGE_DB_PASSWORD: ${UTOPIA_STORAGE_DB_PASSWORD:?Set UTOPIA_STORAGE_DB_PASSWORD in your environment}
+    volumes:
+      - utopia_pgdata:/var/lib/postgresql/data
+      - ../utopia-storage/055_utopia_storage_role.sh:/docker-entrypoint-initdb.d/055_utopia_storage_role.sh:ro
+      - ../utopia-storage/009_utopia_storage.sql:/docker-entrypoint-initdb.d/060_utopia_storage.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U utopia_admin -d utopia"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+
   utopia-storage:
     build:
       context: ..
@@ -61,10 +79,10 @@ services:
     container_name: utopia-storage
     restart: unless-stopped
     depends_on:
-      everythinghub-db:
+      utopia-db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://utopia_storage_api:${UTOPIA_STORAGE_DB_PASSWORD}@everythinghub-db:5432/everythinghub
+      DATABASE_URL: postgresql://utopia_storage_api:${UTOPIA_STORAGE_DB_PASSWORD}@utopia-db:5432/utopia
       UTOPIA_STORAGE_API_TOKEN: ${UTOPIA_STORAGE_API_TOKEN:?Set UTOPIA_STORAGE_API_TOKEN in your environment}
       UTOPIA_STORAGE_ROOTS: /data/disk-a,/data/disk-b
       UTOPIA_MIN_FREE_BYTES: ${UTOPIA_MIN_FREE_BYTES:-1073741824}
@@ -84,3 +102,4 @@ services:
 
 volumes:
   everythinghub_pgdata:
+  utopia_pgdata:
