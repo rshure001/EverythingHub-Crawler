@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utopia Disk Storage Center</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#07110f;color:#e9f5ef}
+body{margin:0;padding:28px;max-width:980px;margin-inline:auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.mark{width:46px;height:46px;border-radius:14px;background:#123b2c;display:grid;place-items:center;color:#7cf0b0;font-size:25px}
+h1{font-size:24px;margin:0} .sub{color:#9bb8aa;margin-top:4px;font-size:13px}
+.panel{background:#10201a;border:1px solid #244536;border-radius:16px;padding:20px;margin:14px 0}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input{background:#07110f;border:1px solid #355744;border-radius:9px;color:#fff;padding:12px;min-width:240px;flex:1}
+button{background:#1b7048;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}
+.status{font-weight:700}.good{color:#72e6a5}.bad{color:#ff987e}.muted{color:#9bb8aa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.metric{background:#0a1712;border-radius:12px;padding:15px}.value{font-size:24px;font-weight:750;margin-top:7px}
+.disk{border-top:1px solid #294637;padding:14px 0}.bar{height:9px;border-radius:8px;background:#263c31;overflow:hidden;margin:10px 0}.fill{height:100%;background:#4cc98b}
+small{color:#9bb8aa}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ffb3a4}
+</style>
+</head>
+<body>
+<header><div class="mark">◈</div><div><h1>Utopia Disk Storage Center</h1><div class="sub">Everything Hub · privately controlled storage</div></div></header>
+<section class="panel">
+  <div class="row"><input id="token" type="password" autocomplete="off" placeholder="Storage API token (kept only in this page)"><button id="connect">Connect</button></div>
+  <p id="state" class="muted">Enter the private API token to inspect storage. This page does not save it.</p>
+</section>
+<section class="panel">
+  <div class="grid">
+    <div class="metric"><small>Service readiness</small><div id="ready" class="value">—</div></div>
+    <div class="metric"><small>Active objects</small><div id="objects" class="value">—</div></div>
+    <div class="metric"><small>Logical data</small><div id="logical" class="value">—</div></div>
+    <div class="metric"><small>Catalog buckets</small><div id="buckets" class="value">—</div></div>
+  </div>
+</section>
+<section class="panel"><h2>Physical disks</h2><div id="disks" class="muted">Connect to load disk health.</div></section>
+<section class="panel"><div class="row"><h2 style="margin:0">Integrity and redundancy</h2><span id="redundancy" class="status muted">Not checked</span></div><p id="detail" class="muted">Two independent devices are required. Writes stop before the configured free-space reserve is breached.</p></section>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>{n=Number(n||0);const u=['B','KB','MB','GB','TB','PB'];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(i?1:0)+' '+u[i]};
+async function connect(){
+ const token=$('token').value;
+ $('state').textContent='Checking Utopia…';
+ try{
+  const [h,s]=await Promise.all([
+   fetch('/healthz').then(async r=>({ok:r.ok,data:await r.json()})),
+   fetch('/v1/status',{headers:{Authorization:'Bearer '+token}}).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error||'Status request failed');return d})
+  ]);
+  $('ready').textContent=h.data.ready?'READY':'NOT READY';$('ready').className='value '+(h.data.ready?'good':'bad');
+  $('objects').textContent=Number(s.active_objects||0).toLocaleString();
+  $('logical').textContent=fmt(s.logical_bytes);
+  $('buckets').textContent=Number(s.bucket_count||0).toLocaleString();
+  $('redundancy').textContent=h.data.redundancy_ready?'2 independent disks verified':'Redundancy not ready';
+  $('redundancy').className='status '+(h.data.redundancy_ready?'good':'bad');
+  $('detail').textContent='Database: '+(h.data.database?'connected':'unavailable')+' · Free-space reserve: '+fmt(h.data.minimum_free_bytes)+' per disk · Latest object event: '+(s.latest_event||'none');
+  $('disks').innerHTML=(h.data.disks||[]).map(d=>{const used=d.total_bytes?Math.min(100,100*d.used_bytes/d.total_bytes):0;return '<div class="disk"><div class="row"><strong>'+d.path+'</strong><span class="status '+(d.capacity_ready?'good':'bad')+'">'+(d.capacity_ready?'Capacity OK':'Reserve breached')+'</span></div><div class="bar"><div class="fill" style="width:'+used+'%"></div></div><small>'+fmt(d.used_bytes)+' used · '+fmt(d.free_bytes)+' free · '+fmt(d.total_bytes)+' total</small></div>'}).join('');
+  $('state').textContent='Connected · refreshed '+new Date().toLocaleTimeString();
+ }catch(e){$('state').textContent='Unable to connect: '+e.message;$('ready').textContent='ERROR';$('ready').className='value bad'}
+}
+$('connect').addEventListener('click',connect);
+</script>
+</body>
+</html>
