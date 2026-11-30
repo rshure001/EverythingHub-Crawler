@@ -50,6 +50,24 @@ class CatalogSeedExpansionTests(unittest.TestCase):
             "rights_scope": "metadata_only",
         }
 
+    def test_budget_exhaustion_outcomes_are_reclassified_as_retryable(self):
+        outcomes = {
+            "source:budget": {
+                "status": "policy_or_robots_blocked",
+                "reason": "per-run request budget exhausted for www.frontiersin.org",
+                "checked_at": "2026-11-30T00:00:00+00:00",
+            },
+            "source:robots": {
+                "status": "policy_or_robots_blocked",
+                "reason": "robots.txt denied the landing page",
+                "checked_at": "2026-11-30T00:00:00+00:00",
+            },
+        }
+        normalized = expansion._normalize_source_outcomes(outcomes)
+        self.assertEqual(normalized["source:budget"]["status"], "retryable_error")
+        self.assertEqual(normalized["source:robots"]["status"], "policy_or_robots_blocked")
+        self.assertTrue(expansion._should_attempt_seed(normalized["source:budget"]))
+
     def test_child_article_links_become_metadata_only_candidates(self):
         html = '<a href="/journals/demo/articles/one">Article One</a>'
         rows = expansion.extract_child_records(
