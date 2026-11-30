@@ -52,6 +52,16 @@ class UtopiaStorageTests(unittest.TestCase):
                 status = disk_status()
             self.assertFalse(status["redundancy_ready"])
             self.assertEqual(status["distinct_devices"], 1)
+            self.assertEqual(len(status["disks"]), 2)
+            self.assertTrue(all(item["total_bytes"] > 0 for item in status["disks"]))
+
+    def test_capacity_reserve_blocks_writes_when_disk_is_nearly_full(self):
+        with tempfile.TemporaryDirectory() as directory:
+            a, b = Path(directory) / "a", Path(directory) / "b"
+            with patch("storage_api.ROOTS", [a, b]), patch("storage_api.MIN_FREE_BYTES", 10**30):
+                status = disk_status()
+            self.assertFalse(status["capacity_ready"])
+            self.assertTrue(status["redundancy_ready"])
 
 
 if __name__ == "__main__":
