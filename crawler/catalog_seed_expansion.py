@@ -44,6 +44,12 @@ def _read_payload(path: Path) -> dict:
     if not path.is_file():
         return {}
     raw = path.read_bytes()
+    if not raw.strip():
+        if path.suffix == ".gz":
+            raise ValueError(f"empty compressed state payload: {path}")
+        # An empty review queue is a valid fail-closed state: run_batch will
+        # report that it is waiting and will preserve the resumable ledger.
+        return {}
     if path.suffix == ".gz":
         raw = gzip.decompress(raw)
     value = json.loads(raw.decode("utf-8"))

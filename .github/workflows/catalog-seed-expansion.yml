@@ -79,9 +79,9 @@ jobs:
           from pathlib import Path
           from catalog_seed_expansion import _eligible_seed, _queue_snapshot_compatible_with_current_index
 
-          queue = json.loads(
-              Path("data/page-derived-catalogs/source-host-review-queue.json").read_text(encoding="utf-8")
-          )
+          queue_path = Path("data/page-derived-catalogs/source-host-review-queue.json")
+          queue_text = queue_path.read_text(encoding="utf-8")
+          queue = json.loads(queue_text) if queue_text.strip() else {}
           compatible = _queue_snapshot_compatible_with_current_index(queue, Path("public-search/manifest.json"))
           candidates = queue.get("candidate_urls", []) if isinstance(queue, dict) else []
           eligible = [row for row in candidates if _eligible_seed(row)] if compatible else []
