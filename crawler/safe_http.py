@@ -3,12 +3,42 @@
 import http.client
 import ipaddress
 import socket
+import threading
 import urllib.parse
 import urllib.request
+
+DNS_TIMEOUT_SECONDS = 5
 
 
 class UnsafeTargetError(RuntimeError):
     """Raised when a URL cannot be pinned to a public network destination."""
+
+
+def _getaddrinfo_with_timeout(host, port):
+    """Resolve DNS on a daemon thread so a stuck system resolver cannot pin the crawler."""
+    result = []
+    failure = []
+    finished = threading.Event()
+
+    def resolve():
+        try:
+            result.append(socket.getaddrinfo(host, port, type=socket.SOCK_STREAM))
+        except Exception as error:
+            failure.append(error)
+        finally:
+            finished.set()
+
+    worker = threading.Thread(
+        target=resolve,
+        name="everythinghub-dns",
+        daemon=True,
+    )
+    worker.start()
+    if not finished.wait(DNS_TIMEOUT_SECONDS):
+        raise TimeoutError("DNS resolution exceeded the bounded resolver timeout")
+    if failure:
+        raise failure[0]
+    return result[0]
 
 
 def resolve_public_target(url, test_mode=False):
@@ -24,9 +54,11 @@ def resolve_public_target(url, test_mode=False):
         ):
             raise UnsafeTargetError("URL authority is not an unauthenticated HTTP(S) target")
         port = parsed.port or (443 if parsed.scheme.lower() == "https" else 80)
-        records = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        records = _getaddrinfo_with_timeout(host, port)
     except UnsafeTargetError:
         raise
+    except TimeoutError as error:
+        raise UnsafeTargetError("DNS resolution timed out") from error
     except (OSError, TypeError, ValueError) as error:
         raise UnsafeTargetError("DNS resolution failed or URL authority is invalid") from error
 
