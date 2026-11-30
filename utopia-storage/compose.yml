@@ -1,0 +1,27 @@
+services:
+  utopia-storage:
+    build: .
+    image: everythinghub/utopia-storage:1.0
+    container_name: utopia-storage
+    restart: unless-stopped
+    environment:
+      UTOPIA_API_TOKEN: ${UTOPIA_API_TOKEN:?Set a random token of at least 32 characters}
+      UTOPIA_MAX_OBJECT_BYTES: ${UTOPIA_MAX_OBJECT_BYTES:-2147483648}
+      UTOPIA_DATA_DIR: /var/lib/utopia
+      UTOPIA_BIND: 0.0.0.0
+      UTOPIA_PORT: "8080"
+    ports: ["127.0.0.1:59000:8080"]
+    volumes: ["${UTOPIA_DATA_PATH:-/srv/utopia/data}:/var/lib/utopia"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: 2.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
