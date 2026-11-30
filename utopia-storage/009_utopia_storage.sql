@@ -53,4 +53,4 @@ CREATE POLICY utopia_storage_api_events ON utopia_storage.events
 GRANT USAGE ON SCHEMA utopia_storage TO utopia_storage_api;
 GRANT SELECT, INSERT, UPDATE ON utopia_storage.objects TO utopia_storage_api;
 GRANT SELECT, INSERT ON utopia_storage.events TO utopia_storage_api;
-GRANT USAGE, SELECT ON SEQUENCE utopia_storage_events_event_id_seq TO utopia_storage_api;
+GRANT USAGE, SELECT ON SEQUENCE utopia_storage.events_event_id_seq TO utopia_storage_api;
