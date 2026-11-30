@@ -25,7 +25,6 @@ services:
       retries: 10
     security_opt:
       - no-new-privileges:true
-
   everythinghub-search:
     build:
       context: ..
@@ -50,42 +49,18 @@ services:
       retries: 10
     security_opt:
       - no-new-privileges:true
-
-  utopia-db:
-    image: postgres:17
-    container_name: utopia-db
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: utopia
-      POSTGRES_USER: utopia_admin
-      POSTGRES_PASSWORD: ${UTOPIA_META_DB_PASSWORD:?Set UTOPIA_META_DB_PASSWORD in your environment}
-      UTOPIA_STORAGE_DB_PASSWORD: ${UTOPIA_STORAGE_DB_PASSWORD:?Set UTOPIA_STORAGE_DB_PASSWORD in your environment}
-    volumes:
-      - utopia_pgdata:/var/lib/postgresql/data
-      - ../utopia-storage/055_utopia_storage_role.sh:/docker-entrypoint-initdb.d/055_utopia_storage_role.sh:ro
-      - ../utopia-storage/009_utopia_storage.sql:/docker-entrypoint-initdb.d/060_utopia_storage.sql:ro
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U utopia_admin -d utopia"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-    security_opt:
-      - no-new-privileges:true
-
+  # No PostgreSQL dependency: Utopia keeps object bytes AND metadata on both disks.
   utopia-storage:
     build:
       context: ..
       dockerfile: utopia-storage/Dockerfile
     container_name: utopia-storage
     restart: unless-stopped
-    depends_on:
-      utopia-db:
-        condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://utopia_storage_api:${UTOPIA_STORAGE_DB_PASSWORD}@utopia-db:5432/utopia
       UTOPIA_STORAGE_API_TOKEN: ${UTOPIA_STORAGE_API_TOKEN:?Set UTOPIA_STORAGE_API_TOKEN in your environment}
       UTOPIA_STORAGE_ROOTS: /data/disk-a,/data/disk-b
       UTOPIA_MIN_FREE_BYTES: ${UTOPIA_MIN_FREE_BYTES:-1073741824}
+      UTOPIA_MAX_OBJECT_BYTES: ${UTOPIA_MAX_OBJECT_BYTES:-104857600}
       UTOPIA_PORT: "8081"
     volumes:
       - /srv/utopia/disk-a:/data/disk-a
@@ -99,7 +74,5 @@ services:
       retries: 10
     security_opt:
       - no-new-privileges:true
-
 volumes:
   everythinghub_pgdata:
-  utopia_pgdata:
