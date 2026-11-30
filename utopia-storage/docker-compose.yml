@@ -10,7 +10,7 @@ services:
     ports:
       - "127.0.0.1:58100:8080"
     volumes:
-      - utopia_objects:/data
+      - \${UTOPIA_DISK_PATH:?Set UTOPIA_DISK_PATH to the dedicated mounted disk directory}:/data
     read_only: true
     tmpfs:
       - /tmp:size=32m,noexec,nosuid
@@ -23,5 +23,3 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
-volumes:
-  utopia_objects:

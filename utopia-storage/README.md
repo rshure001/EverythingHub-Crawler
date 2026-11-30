@@ -1,5 +1,5 @@
 # Utopia Disk Storage Center
-A self-hosted, immutable object store for Everything Hub. It is separate from the managed PostgreSQL control database and stores objects by SHA-256 digest. Identical uploads deduplicate. Docker binds the API to loopback only.
+A self-hosted, immutable object store for Everything Hub. It is separate from the managed PostgreSQL control database and stores objects by SHA-256 digest. Identical uploads deduplicate. Docker binds the API to loopback only and requires an explicit host disk path.
 
 ## MVP features
 - Authenticated upload, download and statistics.
@@ -7,16 +7,20 @@ A self-hosted, immutable object store for Everything Hub. It is separate from th
 - SQLite metadata using WAL and FULL synchronous durability.
 - Immutable objects; no delete or overwrite API.
 - 256 MiB default upload ceiling, configurable by environment.
-- Persistent named volume; non-root container; read-only root filesystem; dropped capabilities.
+- Data directory bind-mounted from a dedicated host disk.
+- Non-root container, read-only container filesystem, dropped capabilities.
 - Health endpoint reveals readiness only.
 
-This is a single-node storage service, not yet a replicated cluster. A Docker volume is persistence, not a backup. Do not describe the Mirror layer as complete until an independently located second copy and restore test exist.
+This is a single-node storage service, not yet a replicated cluster. A disk path is persistence, not a backup. Do not describe the Mirror layer as complete until an independently located second copy and restore test exist.
 
 ## Deploy on a host you control
 Requirements: Linux, Docker Engine, Compose plugin, and a dedicated mounted data disk.
-1. Copy this directory to that host.
-2. Create a private .env containing UTOPIA_STORAGE_TOKEN with a unique random value of at least 32 characters. Optionally set UTOPIA_MAX_OBJECT_BYTES.
-3. Check disk and mount capacity with df -h. Keep the data volume on a dedicated disk if possible.
+1. Mount and format your dedicated disk using your host's normal, backed-up administration process. Do not format a disk containing existing data.
+2. Create a storage directory on that mounted disk, for example /mnt/utopia-data, and confirm capacity with df -h.
+3. Create a private .env in this directory:
+   UTOPIA_STORAGE_TOKEN=<unique random value at least 32 characters>
+   UTOPIA_DISK_PATH=/mnt/utopia-data
+   Optionally set UTOPIA_MAX_OBJECT_BYTES=268435456.
 4. Run docker compose up -d --build, then docker compose ps.
 5. Verify curl -fsS http://127.0.0.1:58100/healthz.
 

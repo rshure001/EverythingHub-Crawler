@@ -1,0 +1,26 @@
+name: Utopia Storage Center tests
+on:
+  push:
+    branches: [utopia-storage-center]
+    paths:
+      - "utopia-storage/**"
+      - ".github/workflows/utopia-storage-tests.yml"
+  pull_request:
+    paths:
+      - "utopia-storage/**"
+      - ".github/workflows/utopia-storage-tests.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile storage service
+        run: python -m py_compile utopia-storage/server.py utopia-storage/test_storage.py
+      - name: Test auth, immutable content addressing, deduplication and retrieval
+        run: python -m unittest discover -s utopia-storage -p 'test_storage.py' -v
