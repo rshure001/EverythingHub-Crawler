@@ -28,10 +28,21 @@ Mount two independently failing disks on the host:
 - `/srv/utopia/disk-a`
 - `/srv/utopia/disk-b`
 
-Confirm they report different device IDs with `stat -c '%d %n' ...` before
-starting the service. A third, separately located destination is required for
-off-host backups. Do not use a cloud volume or provider unless its cost and
-ownership have been explicitly approved.
+Create the mount directories with ownership for the unprivileged container user
+(UID/GID 10002), then mount the disks and verify they report different device
+IDs:
+
+```sh
+sudo install -d -o 10002 -g 10002 -m 0750 /srv/utopia/disk-a /srv/utopia/disk-b
+stat -c '%d %n' /srv/utopia/disk-a /srv/utopia/disk-b
+```
+
+Both disks must be independently failing devices. The service reports total,
+used, and free bytes for each disk and refuses new writes if either disk would
+fall below the configurable 1 GiB free-space reserve
+(`UTOPIA_MIN_FREE_BYTES`). A third, separately located destination is
+required for off-host backups. Do not use a cloud volume or provider unless
+its cost and ownership have been explicitly approved.
 
 ## Database setup
 
