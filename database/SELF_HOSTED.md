@@ -85,10 +85,13 @@ sha256sum sample.bin restored.bin
 Create a compressed logical backup:
 ```sh
 docker compose exec -T everythinghub-db pg_dump -U everythinghub -d everythinghub -Fc > everythinghub-$(date -u +%Y%m%dT%H%M%SZ).dump
+docker compose exec -T utopia-db pg_dump -U utopia_admin -d utopia -Fc > utopia-metadata-$(date -u +%Y%m%dT%H%M%SZ).dump
 ```
-Back up both disk contents and the SQL metadata to a third, independently
-located destination. Two local replicas are not an off-host backup. Test
-restores. Do not delete the named PostgreSQL volume or either storage disk.
+Back up both Utopia object-disk contents and the separate Utopia metadata
+database to a third, independently located destination. Keep the Everything
+Hub `eh_quad` backup separate. Two local object replicas are not an off-host
+backup. Test restores of the databases and object files together. Do not
+delete either named PostgreSQL volume or either storage disk.
 
 ## Existing volumes and safe upgrades
 
