@@ -63,7 +63,10 @@ the Utopia metadata database and never receives superuser or RLS bypass.
    database and replicated object-storage service.
 4. Check `docker compose ps` and `curl -fsS http://127.0.0.1:58081/healthz`.
    Readiness stays false until both independent disks and PostgreSQL are ready.
-5. Upload using an authenticated PUT to
+5. Open the private control panel at `http://127.0.0.1:58081/control` and enter
+   the storage API token to inspect disk capacity, redundancy, and object
+   counts. The token is held only in the page's memory.
+6. Upload using an authenticated PUT to
    `http://127.0.0.1:58081/v1/objects/{bucket}/{key}`.
 
 Example:
