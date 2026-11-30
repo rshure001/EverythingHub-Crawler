@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "status": "source_review_backlog_not_a_fetch_queue",
-  "generated_at": "2026-11-30T15:16:27Z",
+  "generated_at": "2026-11-30T16:07:23Z",
   "analysis_version": 22,
-  "source_index_pages": 256229,
-  "source_index_updated_at": "2026-11-30T03:03:06Z",
-  "source_index_sha256": "0dec572a4db7dd5b4f57185b2f959486787431df1c08834fb18c97fa3f51966e",
+  "source_index_pages": 259175,
+  "source_index_updated_at": "2026-11-30T13:00:46Z",
+  "source_index_sha256": "f13c8fadae379111d37c12e6715015a12f68ef46d0e52ffdc495b03bbdaea4f5",
   "metrics": {
-    "catalog_definition_candidates": 2752,
+    "catalog_definition_candidates": 2754,
     "unique_source_hosts": 119,
-    "unique_source_urls": 2751,
+    "unique_source_urls": 2753,
     "policy_preapproved_urls_needing_runtime_robots_check": 729,
     "policy_preapproved_api_urls_needing_runtime_robots_check": 0,
     "policy_preapproved_catalog_page_urls_needing_runtime_robots_check": 729,
-    "policy_review_required_urls": 1821,
+    "policy_review_required_urls": 1823,
     "path_not_allowlisted_urls": 201,
     "mixed_policy_status_urls": 0,
     "invalid_catalog_candidates": 0,
@@ -18542,6 +18542,37 @@
       "source_page_count": 3,
       "source_host": "faa.gov",
       "source_url": "https://faa.gov/uas/resources",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
+      "catalog_id": "catalog:20fd433879e5468fc371688c",
+      "title": "Fao Articles",
+      "catalog_type": "knowledge_base",
+      "record_type": "article",
+      "catalog_origin": "source_declared_collection",
+      "evidence_strength": "high",
+      "catalog_status": "definition_only",
+      "record_count": 0,
+      "source_page_count": 1,
+      "source_host": "fao.org",
+      "source_url": "https://fao.org/webcast/archive/en",
       "review_status": "policy_review_required",
       "source_access_mode": null,
       "terms_url": null,
@@ -87418,8 +87449,8 @@
       "catalog_origin": "source_declared_collection",
       "evidence_strength": "high",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 1884,
-      "source_page_count": 1893,
+      "record_count": 1898,
+      "source_page_count": 1907,
       "source_host": "nationalgeographic.com",
       "source_url": "https://nationalgeographic.com/travel/article/10-best-maine-hotels",
       "review_status": "policy_review_required",
@@ -94982,8 +95013,8 @@
       "catalog_origin": "source_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 25,
-      "source_page_count": 26,
+      "record_count": 26,
+      "source_page_count": 27,
       "source_host": "theguardian.com",
       "source_url": "https://theguardian.com/sport/blog",
       "review_status": "policy_review_required",
@@ -95137,10 +95168,41 @@
       "catalog_origin": "content_list_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 57,
-      "source_page_count": 32,
+      "record_count": 60,
+      "source_page_count": 33,
       "source_host": "theguardian.com",
       "source_url": "https://theguardian.com/artanddesign/2022/may/01/edward-gorey-stamp-campaign-grandfather-of-goth",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
+      "catalog_id": "catalog:78b982e2d1317f11718f4851",
+      "title": "Guardian People",
+      "catalog_type": "people_directory",
+      "record_type": "person",
+      "catalog_origin": "content_list_declared_collection",
+      "evidence_strength": "medium",
+      "catalog_status": "candidate_needs_source_validation",
+      "record_count": 6,
+      "source_page_count": 2,
+      "source_host": "theguardian.com",
+      "source_url": "https://theguardian.com/profile/briana-ellis-gibbs",
       "review_status": "policy_review_required",
       "source_access_mode": null,
       "terms_url": null,
@@ -95168,8 +95230,8 @@
       "catalog_origin": "content_list_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 23,
-      "source_page_count": 11,
+      "record_count": 25,
+      "source_page_count": 13,
       "source_host": "theguardian.com",
       "source_url": "https://theguardian.com/business/2025/may/10/britons-swapping-meds-busy-hotspots-destination-dupes",
       "review_status": "policy_review_required",
@@ -95261,8 +95323,8 @@
       "catalog_origin": "content_list_declared_collection",
       "evidence_strength": "medium",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 10,
-      "source_page_count": 4,
+      "record_count": 17,
+      "source_page_count": 6,
       "source_host": "theguardian.com",
       "source_url": "https://theguardian.com/books/pulitzerprize",
       "review_status": "policy_review_required",
@@ -118569,6 +118631,32 @@
       "source_host": "fao.org",
       "catalog_ids": [
         "catalog:a602cf837ee957cdccd9ec53"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
+      "source_url": "https://fao.org/webcast/archive/en",
+      "source_host": "fao.org",
+      "catalog_ids": [
+        "catalog:20fd433879e5468fc371688c"
       ],
       "catalog_count": 1,
       "review_status": "policy_review_required",
@@ -185722,6 +185810,32 @@
       "policy_note": null
     },
     {
+      "source_url": "https://theguardian.com/profile/briana-ellis-gibbs",
+      "source_host": "theguardian.com",
+      "catalog_ids": [
+        "catalog:78b982e2d1317f11718f4851"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
       "source_url": "https://theguardian.com/sport/blog",
       "source_host": "theguardian.com",
       "catalog_ids": [
@@ -193391,10 +193505,10 @@
     },
     {
       "host": "theguardian.com",
-      "catalog_definition_count": 24,
-      "unique_source_urls": 24,
+      "catalog_definition_count": 25,
+      "unique_source_urls": 25,
       "review_status_counts": {
-        "policy_review_required": 24
+        "policy_review_required": 25
       },
       "terms_url": null,
       "terms_status": "unreviewed",
@@ -193458,6 +193572,13 @@
           "review_status": "policy_review_required"
         },
         {
+          "catalog_id": "catalog:78b982e2d1317f11718f4851",
+          "title": "Guardian People",
+          "catalog_type": "people_directory",
+          "source_url": "https://theguardian.com/profile/briana-ellis-gibbs",
+          "review_status": "policy_review_required"
+        },
+        {
           "catalog_id": "catalog:7612da26108dfe80609e78a4",
           "title": "Guardian Places",
           "catalog_type": "geographic",
@@ -193469,13 +193590,6 @@
           "title": "Guardian Services",
           "catalog_type": "service_directory",
           "source_url": "https://theguardian.com/culture/2024/jan/01/pele-george-best-football-boots-saved-wiltshire-conservation-degraded-plastic",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:2412b771342e0bff05e3ec52",
-          "title": "Guardian Software",
-          "catalog_type": "software",
-          "source_url": "https://theguardian.com/food/2026/nov/03/bakers-and-cake-lovers-have-you-used-ai-for-inspiration",
           "review_status": "policy_review_required"
         }
       ]
@@ -197191,6 +197305,69 @@
       ]
     },
     {
+      "host": "fao.org",
+      "catalog_definition_count": 6,
+      "unique_source_urls": 6,
+      "review_status_counts": {
+        "policy_review_required": 6
+      },
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "source_access_modes": [],
+      "metadata_only": false,
+      "allowed_catalog_path_patterns": [],
+      "max_response_bytes": 0,
+      "per_dataset_rights_required": true,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "sample_catalogs": [
+        {
+          "catalog_id": "catalog:20fd433879e5468fc371688c",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/webcast/archive/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:a466abb9a98e9c534fb8945d",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/publications/FAO-publications-catalogue/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:a602cf837ee957cdccd9ec53",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/sustainable-agricultural-mechanization/resources/publications",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:f5cda5eb9aa3d202e132c7d0",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/biotechnology/resources/publications/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:831dae2129b5685e5939156d",
+          "title": "Fao Products",
+          "catalog_type": "commerce",
+          "source_url": "https://fao.org/animal-health/resources/videos/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:ae1445219fd597aad510bf0d",
+          "title": "Publications Agrifood Economics Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/agrifood-economics-policy/publications/en",
+          "review_status": "policy_review_required"
+        }
+      ]
+    },
+    {
       "host": "go.dev",
       "catalog_definition_count": 6,
       "unique_source_urls": 6,
@@ -197564,62 +197741,6 @@
           "title": "Unicef Resources",
           "catalog_type": "resource_library",
           "source_url": "https://unicef.org/child-rights-convention/resources",
-          "review_status": "policy_review_required"
-        }
-      ]
-    },
-    {
-      "host": "fao.org",
-      "catalog_definition_count": 5,
-      "unique_source_urls": 5,
-      "review_status_counts": {
-        "policy_review_required": 5
-      },
-      "terms_url": null,
-      "terms_status": "unreviewed",
-      "reviewed_at": null,
-      "source_access_modes": [],
-      "metadata_only": false,
-      "allowed_catalog_path_patterns": [],
-      "max_response_bytes": 0,
-      "per_dataset_rights_required": true,
-      "min_interval_seconds": 1.0,
-      "max_requests_per_run": 1,
-      "policy_note": null,
-      "sample_catalogs": [
-        {
-          "catalog_id": "catalog:a466abb9a98e9c534fb8945d",
-          "title": "Fao Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/publications/FAO-publications-catalogue/en",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:a602cf837ee957cdccd9ec53",
-          "title": "Fao Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/sustainable-agricultural-mechanization/resources/publications",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:f5cda5eb9aa3d202e132c7d0",
-          "title": "Fao Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/biotechnology/resources/publications/en",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:831dae2129b5685e5939156d",
-          "title": "Fao Products",
-          "catalog_type": "commerce",
-          "source_url": "https://fao.org/animal-health/resources/videos/en",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:ae1445219fd597aad510bf0d",
-          "title": "Publications Agrifood Economics Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/agrifood-economics-policy/publications/en",
           "review_status": "policy_review_required"
         }
       ]
