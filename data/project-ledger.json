@@ -9570,6 +9570,32 @@
         "repository": "rshure001/EverythingHub-Crawler",
         "source_index_sha256": "3708cb8f96b985a12fc3f7acfa6cb78200b0aad5363a7e445546652abceba5c4"
       }
+    },
+    {
+      "id": "catalog-discovery-46536433027",
+      "timestamp": "2026-11-30T23:38:51Z",
+      "type": "catalog_discovery",
+      "status": "success",
+      "summary": "Catalog-first discovery completed across policy-approved sources; restricted Open Library snapshots were excluded from current public artifacts.",
+      "metrics": {
+        "catalogs": 2,
+        "catalog_records": 58456,
+        "unique_entities": 58456,
+        "ckan_datasets": 58456,
+        "ckan_resources": 273564,
+        "openlibrary_records": 0,
+        "openlibrary_snapshot_records_excluded": 0,
+        "openlibrary_snapshot_catalogs_excluded": 0,
+        "restricted_source_records_excluded": 0,
+        "restricted_source_catalogs_excluded": 0,
+        "source_page_references": 58456,
+        "source_pages_fetched": 0,
+        "indexed_records": 0
+      },
+      "source": {
+        "workflow_run_id": "46536433027",
+        "repository": "rshure001/EverythingHub-Crawler"
+      }
     }
   ]
 }
