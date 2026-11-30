@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "platform/**"
+      - "utopia-storage/**"
       - ".github/workflows/platform-validate.yml"
   pull_request:
     paths:
       - "platform/**"
+      - "utopia-storage/**"
       - ".github/workflows/platform-validate.yml"
   workflow_dispatch:
 
@@ -33,6 +35,15 @@ jobs:
         run: bash -n platform/host-preflight.sh platform/backup-host.sh platform/activate-release.sh platform/install-host.sh platform/host-status.sh
       - name: Run platform safety tests
         run: python -m unittest discover -s platform -p 'test_*.py' -v
+      - name: Run Utopia storage integrity and access-control tests
+        run: python -m unittest discover -s utopia-storage/tests -v
+      - name: Validate Utopia Compose configuration
+        env:
+          UTOPIA_API_TOKEN: ci-test-token-with-more-than-32-characters
+          UTOPIA_DATA_PATH: /tmp/utopia-ci-data
+        run: docker compose -f utopia-storage/compose.yml config -q
+      - name: Validate Utopia backup script syntax
+        run: bash -n utopia-storage/backup.sh
 
   validate-windows-host-script:
     runs-on: windows-latest
