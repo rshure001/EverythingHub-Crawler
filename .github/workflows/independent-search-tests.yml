@@ -44,6 +44,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run bounded DNS transport regression tests
+        working-directory: crawler
+        run: python -m unittest -v test_safe_http
+
       - name: Run independent search and intelligence unit tests
         working-directory: engine
         run: python -m unittest -v test_search_core test_catalog_search test_intelligence_core test_media_intelligence test_extraction_pipeline
