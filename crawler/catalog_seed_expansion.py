@@ -3,7 +3,7 @@
 
 Consumes the source-review queue built from the validated page-derived catalog
 registry. It never treats every source page as a catalog. Each run may inspect
-at most ten policy-preapproved catalog landing pages, rechecks robots.txt and
+up to MAX_BATCH policy-preapproved catalog landing pages, rechecks robots.txt and
 source terms at request time, and extracts only same-origin article-link
 metadata. It never fetches child pages, full text, media, or bulk assets.
 """
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "data" / "page-derived-catalogs" / "source-host-review-queue.json"
 INDEX = ROOT / "public-search" / "manifest.json"
 STATE = ROOT / "data" / "page-catalog-expansion.json.gz"
-MAX_BATCH = 10
+MAX_BATCH = 1000
 MAX_CHILDREN_PER_PAGE = 200
 MAX_HTML_BYTES = 1_500_000
 MAX_QUEUE_AGE_SECONDS = 6 * 60 * 60
@@ -327,13 +327,65 @@ def extract_child_records(
     source_metadata: dict | None = None,
     observed_at: str | None = None,
 ) -> list[dict]:
-    """Do not turn links inside a catalog landing page into child records.
+    """Create bounded, metadata-only child-page candidates from approved listings.
 
-    Catalog definitions are discovered and classified by the page-derived
-    catalog inventory. This worker only checks approved landing pages; article
-    links and nested child pages are intentionally excluded from its output.
+    No child URL is fetched. Only reviewed title/article_url metadata is kept;
+    each candidate remains unverified and requires record-level rights review.
     """
-    return []
+    metadata = source_metadata if isinstance(source_metadata, dict) else {}
+    allowed_fields = metadata.get("allowed_metadata_fields")
+    if not isinstance(allowed_fields, list) or not {"title", "article_url"}.issubset(set(allowed_fields)):
+        return []
+    terms_url = metadata.get("terms_url")
+    terms_status = metadata.get("terms_status")
+    if terms_status not in REVIEWED_STATUSES or not isinstance(terms_url, str) or not terms_url.startswith("https://"):
+        return []
+    clean_catalog_ids = sorted({
+        value for value in catalog_ids
+        if isinstance(value, str) and value.strip()
+    })
+    if not clean_catalog_ids:
+        return []
+
+    parser = _ListingParser()
+    parser.feed(html)
+    source_host = (urlsplit(source_url).hostname or "").lower()
+    observed = observed_at or datetime.now(timezone.utc).isoformat()
+    records = []
+    seen_urls = set()
+    for href, label in parser.links:
+        child_url = _canonical_child(source_url, href)
+        title = " ".join(label.split())[:300]
+        if not child_url or not title or child_url in seen_urls:
+            continue
+        seen_urls.add(child_url)
+        records.append({
+            "record_id": "page-child:" + hashlib.sha256(child_url.encode("utf-8")).hexdigest(),
+            "title": title,
+            "article_url": child_url,
+            "record_type": "article_link_metadata",
+            "catalog_ids": clean_catalog_ids,
+            "source_urls": [source_url],
+            "source_hosts": [source_host] if source_host else [],
+            "source_provenance": [{
+                "source_url": source_url,
+                "catalog_ids": clean_catalog_ids,
+                "terms_url": terms_url,
+                "terms_status": terms_status,
+                "attribution_required": metadata.get("attribution_required"),
+                "rights_scope": metadata.get("rights_scope", "metadata_only"),
+                "observed_at": observed,
+                "allowed_metadata_fields": ["title", "article_url"],
+            }],
+            "rights_status": "per_record_review_required",
+            "verified": False,
+            "content_fetched": False,
+            "discovered_at": observed,
+            "last_seen_at": observed,
+        })
+        if len(records) >= MAX_CHILDREN_PER_PAGE:
+            break
+    return records
 
 def _merge_record(existing: dict, incoming: dict) -> None:
     for field in ("catalog_ids", "source_urls", "source_hosts"):
@@ -370,10 +422,28 @@ def run_batch(
 
     queue = _read_payload(queue_path)
     state = _read_payload(state_path)
-    # Older ledger versions contained article-link child candidates. Drop
-    # those staging-only rows during the next canonical checkpoint; they are
-    # not catalog entries and must not flow into the membership bridge.
+    # Carry forward only well-formed metadata-only candidates. Discard malformed
+    # legacy rows so each scheduled batch accumulates a durable, deduplicated ledger.
     records_by_id = {}
+    prior_records = state.get("records", [])
+    if isinstance(prior_records, list):
+        for row in prior_records:
+            if not isinstance(row, dict):
+                continue
+            record_id = row.get("record_id")
+            target = row.get("article_url")
+            catalog_ids = row.get("catalog_ids")
+            if (
+                isinstance(record_id, str) and record_id.startswith("page-child:")
+                and isinstance(row.get("title"), str) and row.get("title", "").strip()
+                and isinstance(target, str) and target.startswith("https://")
+                and isinstance(catalog_ids, list) and catalog_ids
+                and row.get("verified") is False
+                and row.get("content_fetched") is False
+                and row.get("rights_status") == "per_record_review_required"
+                and row.get("record_type") == "article_link_metadata"
+            ):
+                records_by_id[record_id] = row
     outcomes = state.get("source_outcomes", {})
     if not isinstance(outcomes, dict):
         outcomes = {}
@@ -405,7 +475,7 @@ def run_batch(
             "last_batch_new_unique_child_records": 0,
             "next_source_offset": 0,
             "source_outcomes": outcomes,
-            "records": list(records_by_id.values()),
+            "records": [records_by_id[key] for key in sorted(records_by_id)],
             "metrics": {
                 "unique_child_records_staged": len(records_by_id),
                 "catalog_memberships": sum(len(row.get("catalog_ids", [])) for row in records_by_id.values()),
@@ -569,7 +639,7 @@ def run_batch(
         "last_batch_new_unique_child_records": discovered,
         "next_source_offset": next_cursor,
         "source_outcomes": outcomes,
-        "records": list(records_by_id.values()),
+        "records": [records_by_id[key] for key in sorted(records_by_id)],
         "metrics": {
             "unique_child_records_staged": len(records_by_id),
             "catalog_memberships": sum(len(row.get("catalog_ids", [])) for row in records_by_id.values()),
