@@ -3,7 +3,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 // Serve the canonical homepage function directly. It already returns HTML with
 // an explicit text/html content type; the v2 proxy was being downgraded to text/plain.
 const PUBLISHED_INDEX =
-  "https://vdceayvfgkwpgwixrhwi.supabase.co/functions/v1/everything-hub-homepage-release";
+  "https://vdceayvfgkwpgwixrhwi.supabase.co/functions/v1/everything-hub-homepage-html";
 
 Deno.serve((req: Request) => {
   if (req.method !== "GET" && req.method !== "HEAD") {
@@ -26,7 +26,7 @@ Deno.serve((req: Request) => {
       "cache-control": "no-store, no-cache, must-revalidate, max-age=0",
       "referrer-policy": "strict-origin-when-cross-origin",
       "x-eh-bridge": "supabase-first-party-html-v1-direct",
-      "x-eh-publish-target": "everything-hub-homepage-release",
+      "x-eh-publish-target": "everything-hub-homepage-html",
     },
   });
 });
