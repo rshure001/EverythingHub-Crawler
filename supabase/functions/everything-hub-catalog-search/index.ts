@@ -66,6 +66,9 @@ async function queryDerivedCatalog(query: string, limit: number, offset = 0) {
     record_count: matchedRecords.length,
     total_candidate_page_count: Number(pageSearch.totalCandidatePageCount || pageSearch.candidatePageCount) || pages.length,
     source_page_count: Number(pageSearch.indexedPages) || 0,
+    source_page_updated_at: pageSearch.updatedAt
+      ? new Date(Number(pageSearch.updatedAt) * 1000).toISOString()
+      : null,
     matched_records: matchedRecords,
     url: String(pages[0]?.url || ""),
     snippet: "Query-indexed page collection preview. Counts reflect a bounded candidate set; source terms and individual record rights have not been cleared.",
@@ -189,7 +192,13 @@ Deno.serve(async (req: Request) => {
           queryIndexed: true,
           rightsReviewRequired: true,
           sourceIndexPages: Number(fallback.source_page_count) || 0,
+          pageIndexPages: Number(fallback.source_page_count) || 0,
+          pageIndexUpdatedAt: fallback.source_page_updated_at || null,
           candidatePageCount: Number(fallback.total_candidate_page_count) || 0,
+          catalogCount: 1,
+          recordCount: Number(fallback.record_count) || 0,
+          recordsPublished: 0,
+          sourceTermsReviewedRecords: 0,
           resultCount: 1,
           fallbackUsed: true,
           snapshotError: previewError ? "catalog_snapshot_unavailable" : undefined,
