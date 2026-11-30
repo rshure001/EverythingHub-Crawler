@@ -45,7 +45,7 @@ class SelfHostedBootstrapTests(unittest.TestCase):
         self.assertIn("DATABASE_URL=postgresql://everythinghub:", env)
 
     def test_guide_warns_about_existing_volumes(self):
-        guide = " ".join((HERE / "SELF_HOSTED.md").read_text(encoding="utf-8").split())
+        guide = " ".join((HERE / "SELF_HOSTED.md").read_text(encoding="utf-8").split()).lower()
         self.assertIn("initialization scripts run only when the data directory is empty", guide)
         self.assertIn("docker compose down -v", guide)
         self.assertIn("keep managed and self-hosted databases separate until a controlled shadow test and explicit cutover approval", guide)
