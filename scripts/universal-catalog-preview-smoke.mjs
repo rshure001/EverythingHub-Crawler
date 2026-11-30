@@ -108,7 +108,7 @@ const rootCatalogId = queryFallback.catalogResults[0].catalog_id;
 assert.ok(rootCatalogId.startsWith('query:'), 'query-derived collection must have a stable query catalog ID');
 assert.ok(queryFallback.catalogResults[0].matched_records.length > 0, 'query-derived collection must contain indexed page records');
 const ownedRecord = queryFallback.catalogResults[0].matched_records.find(record =>
-  record.record_catalog_id && record.title && record.title.trim().split(/\\s+/).length <= 6
+  record.record_catalog_id && record.title && record.title.trim().split(' ').filter(Boolean).length <= 6
 ) || queryFallback.catalogResults[0].matched_records[0];
 const ownedCatalogId = ownedRecord.record_catalog_id;
 assert.ok(ownedCatalogId && ownedCatalogId.startsWith('query:'), 'each indexed page record must own a stable catalog ID');
