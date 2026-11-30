@@ -11,9 +11,18 @@ not part of this stack.
 2. Copy .env.example to .env and set unique long random secrets for the
    database administrator, search API, Utopia storage DB login, and Utopia
    API token. Keep database passwords URL-safe. Never commit .env.
-3. Mount two independently failing physical disks at /srv/utopia/disk-a and
-   /srv/utopia/disk-b. Verify their device IDs differ with:
-   stat -c '%d %n' /srv/utopia/disk-a /srv/utopia/disk-b
+3. Create mount points owned by the unprivileged Utopia container UID/GID
+   10002, mount two independently failing physical disks, and verify their
+   device IDs differ:
+
+```sh
+sudo install -d -o 10002 -g 10002 -m 0750 /srv/utopia/disk-a /srv/utopia/disk-b
+stat -c '%d %n' /srv/utopia/disk-a /srv/utopia/disk-b
+```
+
+   The API reports per-disk total/used/free capacity and blocks writes that
+   would leave less than the 1 GiB default reserve. Override with
+   UTOPIA_MIN_FREE_BYTES only after setting an intentional capacity policy.
 4. From this directory run:
 
 ```sh
