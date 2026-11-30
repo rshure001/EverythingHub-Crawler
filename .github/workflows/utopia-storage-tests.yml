@@ -21,5 +21,9 @@ jobs:
         run: |
           python -m py_compile utopia-storage/storage_api.py
           python -m unittest discover -s utopia-storage -v
+          bash -n utopia-storage/host-preflight.sh utopia-storage/backup.sh
+          bash utopia-storage/host-preflight.sh --help
+      - name: Build Utopia storage image
+        run: docker build -f utopia-storage/Dockerfile -t utopia-storage:test .
       - name: Validate Docker Compose configuration
         run: docker compose --env-file database/.env.example -f database/docker-compose.yml config -q

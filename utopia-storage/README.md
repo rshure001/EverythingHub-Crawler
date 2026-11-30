@@ -19,17 +19,18 @@ Utopia resolves each mount through Linux sysfs to its underlying block-device id
 ## Start
 1. Prepare the two mounts and create directories owned by UID/GID 10002.
 2. Set UTOPIA_STORAGE_API_TOKEN in the private database/.env file to a unique random value of at least 32 characters. Set reserve and object-size limits if needed.
-3. From database/, run docker compose up -d --build utopia-storage.
+3. From the repository root, run bash utopia-storage/host-preflight.sh --deploy. This verifies mount points, distinct physical disk ancestry, ownership, free-space reserve, and Compose configuration before deployment.
 4. Verify docker compose ps utopia-storage and curl -fsS http://127.0.0.1:58081/healthz.
-5. Keep the API private. Remote access must use a separately authenticated private gateway. Never expose it directly to the internet.
+5. Open the private control panel at http://127.0.0.1:58081/control. Enter the token to inspect disk health, capacity, object counts, and redundancy; the page keeps the token in memory only.
+6. Keep the API private. Remote access must use a separately authenticated private gateway. Never expose it directly to the internet.
 
-Utopia has no depends_on relationship with everythinghub-db; it can start and operate while PostgreSQL is down.
+Utopia has no dependency on the failing managed PostgreSQL service. Its object bytes and authoritative metadata are mirrored to SQLite catalogs on the two storage disks.
 
 ## API
 PUT /v1/objects/{bucket}/{key} with Authorization: Bearer TOKEN and a request body stores a new immutable content version. GET returns the latest active version; HEAD returns metadata. DELETE is a soft delete only. /v1/stats reports stored objects. /healthz reports readiness and disk topology without exposing object names.
 
 ## Backups and recovery
-The offline backup script is backup.sh; it pauses the storage container for a consistent archive and requires a destination on a different filesystem. Keep a second encrypted off-site copy and test restoration. Two disks in one host protect against a single disk failure, not theft, fire, host loss, or site outage. RAID alone is not a backup.
+Run bash utopia-storage/backup.sh /path/on/a-third-disk to stop writes and create a checksummed archive of both disk mounts. The destination must be on a third filesystem, separate from both object disks. Keep an encrypted off-site copy and test restoration. Two disks in one host protect against a single disk failure, not theft, fire, host loss, or site outage. RAID alone is not a backup.
 
 ## Integration status
 The software and two-disk architecture are committed to the repository and covered by CI. Physical disks and a host have not been provisioned or mounted from this chat; therefore the live service is not yet deployed. No paid cloud server was created. Utopia does not replace the eh_quad relational search engine; it gives Everything Hub a storage layer that remains available when PostgreSQL fails.

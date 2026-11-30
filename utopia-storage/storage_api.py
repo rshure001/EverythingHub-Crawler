@@ -131,11 +131,24 @@ class Handler(BaseHTTPRequestHandler):
   if len(parts)<2:raise ValueError("Bucket and object key are required")
   bucket,key=parts[0],"/".join(parts[1:]);validate_name(bucket,key);return bucket,key
  def do_GET(self):
-  if urlsplit(self.path).path=="/healthz":
+  path=urlsplit(self.path).path
+  if path=="/control":
+   page=Path(__file__).with_name("control.html").read_bytes()
+   self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(page)));self.send_header("Cache-Control","no-store");self.end_headers();self.wfile.write(page);return
+  if path=="/healthz":
    disk=disk_status();meta=metadata_ready();ready=disk["redundancy_ready"] and disk["capacity_ready"] and meta
-   return self.send_json(200 if ready else 503,{"service":"utopia-storage","ready":ready,"metadata":"replicated-local-sqlite" if meta else "unavailable",**disk})
+   return self.send_json(200 if ready else 503,{"service":"utopia-storage","ready":ready,"database":meta,"metadata":"replicated-local-sqlite" if meta else "unavailable",**disk})
   if not self.authorized():return self.send_json(401,{"error":"unauthorized"})
-  if urlsplit(self.path).path=="/v1/stats":
+  if path=="/v1/status":
+   summaries=[]
+   for root in ROOTS:
+    with metadata_connect(root) as c:
+     row=c.execute("""SELECT COUNT(*),COALESCE(SUM(byte_size),0),COUNT(DISTINCT bucket) FROM objects o WHERE deleted_at IS NULL AND version=(SELECT MAX(x.version) FROM objects x WHERE x.bucket=o.bucket AND x.object_key=o.object_key)""").fetchone()
+     event=c.execute("SELECT MAX(created_at) FROM events").fetchone()[0]
+     summaries.append({"active_objects":row[0],"logical_bytes":row[1],"bucket_count":row[2],"latest_event":event})
+   best=max(summaries,key=lambda x:(x["active_objects"],x["logical_bytes"])) if summaries else {"active_objects":0,"logical_bytes":0,"bucket_count":0,"latest_event":None}
+   return self.send_json(200,best)
+  if path=="/v1/stats":
    out={"objects":0,"bytes":0}
    for root in ROOTS:
     with metadata_connect(root) as c:r=c.execute("SELECT COUNT(*),COALESCE(SUM(byte_size),0) FROM objects WHERE deleted_at IS NULL").fetchone()
