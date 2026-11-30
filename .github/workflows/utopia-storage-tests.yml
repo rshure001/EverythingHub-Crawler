@@ -47,6 +47,8 @@ jobs:
           python -m py_compile utopia-storage/storage_api.py
           python -m unittest discover -s utopia-storage -v
           sh -n utopia-storage/055_utopia_storage_role.sh
+          bash -n utopia-storage/host-preflight.sh
+          bash utopia-storage/host-preflight.sh --help
       - name: Validate independent Utopia PostgreSQL schema and restricted API role
         run: |
           set -euo pipefail
