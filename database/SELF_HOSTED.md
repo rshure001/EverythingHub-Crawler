@@ -1,9 +1,10 @@
 # Run Everything Hub's own PostgreSQL database
 
-This is a self-hosted PostgreSQL 17 database for Everything Hub only. It uses
-the dedicated eh_quad schema and the same page, crawler, intelligence, and
-catalog migrations as the managed Everything Hub database. Dog Tag Day is
-not part of this stack.
+This stack runs two independent PostgreSQL 17 databases:
+Everything Hub's own `eh_quad` database for search/catalog intelligence, and
+Utopia's separate metadata database for disk-object hashes, versions, and
+replica locations. Utopia's database outage cannot directly take down the
+`eh_quad` database, and vice versa. Dog Tag Day data is not part of this stack.
 
 ## First initialization
 
@@ -36,26 +37,31 @@ docker compose logs --tail=50 everythinghub-search
 docker compose logs --tail=50 utopia-storage
 ```
 
-On a brand-new named volume, PostgreSQL initialization scripts run in order:
+On a brand-new Everything Hub named volume, PostgreSQL initialization scripts
+run in order:
 1. init/000_roles.sql creates trusted service and restricted search roles.
 2. 002_eh_quad_schema.sql creates the page index, search RPC and crawler state.
 3. 003_eh_quad_intelligence.sql creates intelligence and feedback tables.
 4. 004_eh_quad_feedback_cursor.sql adds the monotonic feedback cursor.
 5. 005_eh_quad_catalogs.sql creates catalog metadata and records.
 6. init/050_search_role.sh configures the read-only search API role and RLS.
-7. utopia-storage/055_utopia_storage_role.sh creates the restricted Utopia
-   login, followed by utopia-storage/009_utopia_storage.sql creating its
-   separate metadata schema and policies.
 
-The legacy 001_everythinghub_core.sql is intentionally not mounted.
+On Utopia's separate `utopia_pgdata` volume, its own initialization creates
+the restricted `utopia_storage_api` login and then applies
+`utopia-storage/009_utopia_storage.sql` to create the `utopia_storage`
+schema and policies. The legacy 001_everythinghub_core.sql is intentionally
+not mounted.
 
 ## Services and security
 
-- PostgreSQL is bound only to 127.0.0.1:55432.
+- Everything Hub PostgreSQL is bound only to 127.0.0.1:55432.
+- Utopia metadata PostgreSQL has no published host port; only the private
+  Compose network can reach it.
 - Search API is bound only to 127.0.0.1:58080.
 - Utopia object API is bound only to 127.0.0.1:58081.
-- Search connects as eh_search_api; Utopia connects as utopia_storage_api.
-  Neither API role is a database administrator or has RLS bypass.
+- Search connects to the Everything Hub database as eh_search_api; Utopia
+  connects to its own metadata database as utopia_storage_api. Neither API
+  role is a database administrator or has RLS bypass.
 - Utopia writes SHA-256-addressed objects to both disks, fsyncs and atomically
   renames each replica, then commits versioned metadata. It refuses writes if
   two independent filesystem devices are not present.
