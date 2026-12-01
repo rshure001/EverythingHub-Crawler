@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Everything Hub — Entry</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#07110e;color:#edf7f1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#123d2b 0,#07110e 48%);min-height:100vh}
+header{padding:22px max(20px,calc((100vw - 1000px)/2));border-bottom:1px solid #24533d}
+header a{color:#a7f3c4;text-decoration:none;font-weight:800;letter-spacing:.02em}
+main{width:min(1000px,calc(100% - 32px));margin:34px auto 80px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0 12px}
+h2{font-size:19px;margin:28px 0 12px;color:#b7f7ce}
+.muted,.meta{color:#a8bdb1;font-size:14px;line-height:1.6}
+.panel{border:1px solid #28563f;background:#0c1b14;border-radius:16px;padding:20px;margin:18px 0}
+.notice{border-left:4px solid #d9a441;background:#2a2111;color:#f5dfad;padding:14px 16px;border-radius:8px;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tag{border:1px solid #34664a;background:#10271a;color:#c5f5d4;border-radius:999px;padding:6px 10px;font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+a{color:#8de7ad}a:hover{color:#d4ffe1}
+.record{border-top:1px solid #264734;padding:14px 0}
+.record:first-child{border-top:0}.record a{font-weight:700;text-decoration:none}
+button{border:1px solid #4b9465;border-radius:999px;background:#123d2b;color:#effff4;padding:11px 18px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+ul{padding-left:20px}.source-list li{margin:7px 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><a href="/">EVERYTHING HUB · EVERYTHING WITHIN REACH</a></header>
+<main id="app" aria-live="polite"><p class="muted">Loading entry page…</p></main>
+<script>
+'use strict';
+const app=document.getElementById('app');
+const recordId=new URLSearchParams(location.search).get('record_id')||'';
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const recordHref=id=>'/record/?record_id='+encodeURIComponent(String(id||''));
+const safeSource=value=>{try{const u=new URL(String(value||''));return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
+let offset=0,loading=false,owner=null,related=[];
+function render(data){
+ owner=data.owner_record||owner;
+ related=related.concat(Array.isArray(data.related_records)?data.related_records:[]);
+ const catalogs=Array.isArray(owner.catalog_ids)?owner.catalog_ids:[];
+ const pages=Array.isArray(owner.source_page_ids)?owner.source_page_ids:[];
+ const sources=Array.isArray(owner.source_urls)?owner.source_urls:[];
+ const sourceHtml=sources.map(value=>{const url=safeSource(value);return url?'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a></li>':''}).join('');
+ const relatedHtml=related.map(item=>'<article class="record"><a href="'+esc(recordHref(item.record_id))+'">'+esc(item.title||'Untitled entry')+'</a><div class="meta">'+esc(item.record_type||'record')+' · '+esc(item.record_id||'')+'</div></article>').join('');
+ const hasMore=Boolean(data.has_more);
+ document.title='Everything Hub — '+String(owner.title||'Entry').slice(0,120);
+ app.innerHTML='<p class="muted"><a href="/">← Back to Everything Hub search</a> · Candidate entry preview</p>'+
+  '<section class="panel"><p class="muted">ENTRY PAGE · '+esc(owner.record_type||'RECORD')+'</p><h1>'+esc(owner.title||'Untitled entry')+'</h1>'+
+  '<p class="meta">Record ID: '+esc(owner.record_id||recordId)+'</p>'+
+  '<div class="notice">Preview only. Source and record-level rights have not been cleared for redistribution or commercial use. This page displays limited metadata and catalog relationships only.</div>'+
+  '<h2>Catalog memberships ('+catalogs.length+')</h2><div class="tags">'+(catalogs.length?catalogs.map(id=>'<span class="tag">'+esc(id)+'</span>').join(''):'<span class="muted">No catalog membership recorded</span>')+'</div>'+
+  '<h2>Source pages ('+pages.length+')</h2><div class="tags">'+(pages.length?pages.map(id=>'<span class="tag">'+esc(id)+'</span>').join(''):'<span class="muted">No source page identity recorded</span>')+'</div>'+
+  (owner.description?'<h2>Summary</h2><p>'+esc(owner.description)+'</p>':'')+
+  (sourceHtml?'<h2>Source references</h2><ul class="source-list">'+sourceHtml+'</ul>':'')+
+  '</section><section class="panel"><h2>Related entries ('+Number(data.related_count||related.length).toLocaleString()+')</h2>'+
+  (relatedHtml||'<p class="muted">No related entries are available in this preview.</p>')+
+  (hasMore?'<button id="more" type="button">Load more related entries</button>':'')+'</section>';
+ const more=document.getElementById('more');
+ if(more)more.addEventListener('click',loadMore);
+}
+async function loadMore(){
+ if(loading||!recordId)return;
+ loading=true;
+ const button=document.getElementById('more');if(button){button.disabled=true;button.textContent='Loading…'}
+ try{
+  const url=new URL('/api/record',location.origin);
+  url.searchParams.set('record_id',recordId);url.searchParams.set('limit','20');url.searchParams.set('offset',String(offset));
+  const response=await fetch(url,{headers:{accept:'application/json'}});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'record_page_unavailable');
+  if(data.preview_only!==true||data.status!=='candidate-preview')throw new Error('record_preview_contract_invalid');
+  offset=Number(data.offset||0)+Array.isArray(data.related_records)?data.related_records.length:0;
+  render(data);
+ }catch(error){app.innerHTML='<section class="panel"><h1>Entry temporarily unavailable</h1><p class="muted">'+esc(error.message||'Please try again later.')+'</p><a href="/">Return to search</a></section>'}
+ finally{loading=false}
+}
+if(!recordId){app.innerHTML='<section class="panel"><h1>Entry ID required</h1><p class="muted">Open this page from a catalog search result.</p><a href="/">Return to Everything Hub</a></section>'}
+else{loadMore()}
+</script>
+</body>
+</html>
