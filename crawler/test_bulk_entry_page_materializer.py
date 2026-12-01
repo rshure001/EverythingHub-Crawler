@@ -111,7 +111,7 @@ class BulkEntryPageMaterializerTests(unittest.TestCase):
         self.assertFalse(summary["writes_performed"])
 
     def test_preflight_rejects_bad_catalog_reference_before_writing_any_batch(self):
-        invalid = dict(self.records[0], catalog_ids=["catalog:missing"])
+        invalid = dict(self.records[0], record_id="record:broken-catalog", catalog_ids=["catalog:missing"])
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "staging"
             with self.assertRaisesRegex(ValueError, "missing catalogs"):
