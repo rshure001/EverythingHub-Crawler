@@ -575,6 +575,17 @@ class PageDerivedCatalogAnalysisTests(unittest.TestCase):
         self.assertEqual(result["metrics"]["unique_catalogs_discovered"], 1)
         self.assertEqual(result["metrics"]["catalog_candidate_page_references"], 2)
         self.assertEqual(result["metrics"]["additional_catalog_page_associations"], 1)
+        self.assertNotIn("duplicate_catalog_candidates", result["metrics"])
+        self.assertNotIn("duplicate_catalog_candidate_page_references", result["metrics"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            incremental = analyze_pages_incremental(
+                pages, source_total=2, cache_dir=Path(tmp), workers=1
+            )
+        self.assertEqual(incremental["metrics"]["unique_catalogs_discovered"], 1)
+        self.assertEqual(incremental["metrics"]["additional_catalog_page_associations"], 1)
+        self.assertNotIn("duplicate_catalog_candidates", incremental["metrics"])
+        self.assertNotIn("duplicate_catalog_candidate_page_references", incremental["metrics"])
 
     def test_common_title_words_do_not_masquerade_as_catalog_titles(self):
         pages = [
