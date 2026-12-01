@@ -88,8 +88,21 @@ def _atomic_json(path: Path, payload: Mapping[str, Any]) -> None:
 
 
 def _source_digest(records: list[Mapping[str, Any]]) -> str:
-    canonical = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    """Hash canonical records incrementally without building a second giant JSON string."""
+    digest = hashlib.sha256()
+    encoder = json.JSONEncoder(
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    digest.update(b"[")
+    for index, record in enumerate(records):
+        if index:
+            digest.update(b",")
+        for chunk in encoder.iterencode(record):
+            digest.update(chunk.encode("utf-8"))
+    digest.update(b"]")
+    return digest.hexdigest()
 
 
 def materialize(
