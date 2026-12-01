@@ -98,7 +98,7 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: python crawler/catalog_seed_expansion.py --limit 10
       - name: Build non-public catalog membership bridge from the canonical ledger
-        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        # Safe on PR/push validation too: this is a local metadata-only staging artifact.
         run: |
           set -euo pipefail
           python database/stage_page_catalog_memberships.py
