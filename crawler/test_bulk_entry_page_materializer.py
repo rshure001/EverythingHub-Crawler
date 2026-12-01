@@ -74,6 +74,38 @@ class BulkEntryPageMaterializerTests(unittest.TestCase):
             self.assertEqual(page["parent_catalog_ids"], ["catalog:alpha"])
             self.assertEqual(page["rights_status"], "publicly_accessible_not_cleared_for_redistribution")
 
+    def test_preflight_excludes_unassigned_and_unprovenanced_records(self):
+        records = [
+            self.records[0],
+            dict(self.records[0], record_id="record:unassigned", catalog_ids=[]),
+            dict(self.records[0], record_id="record:no-provenance", source_urls=[]),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "staging"
+            manifest = write_entry_page_staging(
+                {"records": records, "catalogs": self.catalogs},
+                output,
+                batch_size=10,
+            )
+            self.assertEqual(manifest["canonical_records_total"], 3)
+            self.assertEqual(manifest["eligible_records"], 1)
+            self.assertEqual(manifest["records_processed"], 1)
+            self.assertEqual(manifest["unassigned_records_excluded"], 1)
+            self.assertEqual(manifest["records_missing_provenance_excluded"], 1)
+            self.assertEqual(manifest["records_excluded_total"], 2)
+
+    def test_preflight_rejects_bad_catalog_reference_before_writing_any_batch(self):
+        invalid = dict(self.records[0], catalog_ids=["catalog:missing"])
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "staging"
+            with self.assertRaisesRegex(ValueError, "missing catalogs"):
+                write_entry_page_staging(
+                    {"records": [self.records[0], invalid], "catalogs": self.catalogs},
+                    output,
+                    batch_size=1,
+                )
+            self.assertFalse(output.exists())
+
     def test_rejects_missing_catalog_reference(self):
         with self.assertRaisesRegex(ValueError, "missing catalogs"):
             build_entry_page(self.records[0], set())
