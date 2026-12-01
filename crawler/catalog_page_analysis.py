@@ -4353,8 +4353,8 @@ def measure_persisted_count_deltas(previous_counts: dict, current_counts: dict,
     }
 
 
-def write_entry_page_staging(analysis: dict, output_dir: Path, batch_size: int = 10_000) -> dict:
-    """Preflight and materialize only assigned, provenance-backed canonical records."""
+def preflight_entry_page_records(analysis: dict) -> tuple[list[dict], dict]:
+    """Count eligible records and validate every catalog reference without writing files."""
     records = analysis.get("records")
     catalogs = analysis.get("catalogs")
     if not isinstance(records, list) or not isinstance(catalogs, list):
@@ -4395,17 +4395,26 @@ def write_entry_page_staging(analysis: dict, output_dir: Path, batch_size: int =
         if parent_ids and has_provenance:
             eligible.append(record)
 
-    manifest = materialize_entry_pages(eligible, catalogs, output_dir, batch_size=batch_size)
-    manifest.update({
+    summary = {
         "canonical_records_total": len(records),
         "eligible_records": len(eligible),
         "unassigned_records_excluded": unassigned,
         "records_missing_provenance_excluded": missing_provenance,
         "records_excluded_total": len(records) - len(eligible),
         "eligibility_rule": "at_least_one_valid_catalog_reference_and_source_url_and_source_page_id",
-    })
-    return manifest
+        "writes_performed": False,
+    }
+    return eligible, summary
 
+
+def write_entry_page_staging(analysis: dict, output_dir: Path, batch_size: int = 10_000) -> dict:
+    """Preflight and materialize only assigned, provenance-backed canonical records."""
+    eligible, summary = preflight_entry_page_records(analysis)
+    manifest = materialize_entry_pages(
+        eligible, analysis["catalogs"], output_dir, batch_size=batch_size
+    )
+    manifest.update(summary)
+    return manifest
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -4419,7 +4428,9 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=Path, default=ROOT / "data" / ".page-derived-catalog-cache")
     parser.add_argument("--workers", type=int, default=4, help="Bounded CPU worker processes for uncached host partitions")
     parser.add_argument("--index-batch-size", type=int, default=64, help="Catalog indexes written between durable progress checkpoints")
-    parser.add_argument("--materialize-entry-pages", action="store_true", help="Build resumable, unpublished entry-page batches from canonical analyzer records")
+    entry_page_mode = parser.add_mutually_exclusive_group()
+    entry_page_mode.add_argument("--preflight-entry-pages", action="store_true", help="Count eligible entry pages and validate registries without writing staging files")
+    entry_page_mode.add_argument("--materialize-entry-pages", action="store_true", help="Build resumable, unpublished entry-page batches from canonical analyzer records")
     parser.add_argument("--entry-page-batch-size", type=int, default=10_000, help="Records per resumable entry-page staging batch")
     args = parser.parse_args()
     if args.validate_only:
@@ -4465,6 +4476,10 @@ def main() -> None:
         analysis["count_deltas"] = None
         analysis["elapsed_wall_clock_seconds"] = None
         analysis["throughput"] = None
+    if args.preflight_entry_pages:
+        _, preflight = preflight_entry_page_records(analysis)
+        print(json.dumps({"entry_page_preflight": preflight}, indent=2))
+        return
     manifest = write_outputs(
         analysis,
         args.output_dir,
