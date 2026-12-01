@@ -120,7 +120,7 @@ jobs:
         timeout-minutes: 225
         env:
           PYTHONUNBUFFERED: "1"
-        run: python crawler/catalog_page_analysis.py --index public-search/manifest.json --query Rolex --query "Las Vegas" --query NASA --cache-dir data/.page-derived-catalog-cache --workers 4 --skip-output-validation
+        run: python crawler/catalog_page_analysis.py --index public-search/manifest.json --query Rolex --query "Las Vegas" --query NASA --cache-dir data/.page-derived-catalog-cache --workers 4 --skip-output-validation --materialize-entry-pages --entry-page-output-dir "$RUNNER_TEMP/eh-entry-pages"
       - name: Save resumable per-host catalog cache checkpoint
         if: always()
         uses: actions/cache/save@v4
@@ -157,6 +157,38 @@ jobs:
           else
             echo "::warning::Candidate snapshot and validation succeeded, but first-party search smoke dispatch failed."
           fi
+      - name: Report unpublished entry-page staging size
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path(__import__("os").environ["RUNNER_TEMP"]) / "eh-entry-pages"
+          manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+          total_bytes = sum(path.stat().st_size for path in root.glob("entry-pages-*.ndjson"))
+          print(json.dumps({
+              "records_total": manifest["records_total"],
+              "records_processed": manifest["records_processed"],
+              "batch_files": len(manifest["batch_files"]),
+              "staging_bytes": total_bytes,
+              "publication_status": manifest["publication_status"],
+              "rights_clearance_performed": manifest["rights_clearance_performed"],
+          }, sort_keys=True))
+          if manifest["records_processed"] != manifest["records_total"]:
+              raise SystemExit("entry-page staging is incomplete")
+          if manifest["publication_status"] != "staged_not_published" or manifest["rights_clearance_performed"]:
+              raise SystemExit("entry-page staging unexpectedly changed publication or rights status")
+          PY
+      - name: Upload unpublished entry-page staging artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: entry-page-staging-${{ github.run_id }}
+          path: ${{ runner.temp }}/eh-entry-pages/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 6
       - name: Upload catalog analysis preview from non-main branches
         if: github.ref != 'refs/heads/main'
         uses: actions/upload-artifact@v4
