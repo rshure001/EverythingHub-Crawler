@@ -4354,12 +4354,57 @@ def measure_persisted_count_deltas(previous_counts: dict, current_counts: dict,
 
 
 def write_entry_page_staging(analysis: dict, output_dir: Path, batch_size: int = 10_000) -> dict:
-    """Materialize staged entry pages from the analyzer's validated canonical registries."""
+    """Preflight and materialize only assigned, provenance-backed canonical records."""
     records = analysis.get("records")
     catalogs = analysis.get("catalogs")
     if not isinstance(records, list) or not isinstance(catalogs, list):
         raise ValueError("analysis must contain canonical records and catalog registries")
-    return materialize_entry_pages(records, catalogs, output_dir, batch_size=batch_size)
+    catalog_ids = {
+        item.get("catalog_id") for item in catalogs
+        if isinstance(item, dict) and isinstance(item.get("catalog_id"), str)
+    }
+    if not catalog_ids:
+        raise ValueError("canonical catalog registry is empty or invalid")
+
+    eligible = []
+    seen_record_ids = set()
+    unassigned = 0
+    missing_provenance = 0
+    for record in records:
+        if not isinstance(record, dict):
+            raise ValueError("canonical record registry contains a non-object record")
+        record_id = record.get("record_id")
+        if not isinstance(record_id, str) or not record_id:
+            raise ValueError("canonical record is missing record_id")
+        if record_id in seen_record_ids:
+            raise ValueError(f"duplicate canonical record ID: {record_id}")
+        seen_record_ids.add(record_id)
+        parent_ids = record.get("catalog_ids", [])
+        if not isinstance(parent_ids, (list, tuple)):
+            raise ValueError(f"catalog_ids must be a list for record: {record_id}")
+        if any(not isinstance(item, str) or not item for item in parent_ids):
+            raise ValueError(f"invalid catalog reference for record: {record_id}")
+        missing = sorted(set(parent_ids) - catalog_ids)
+        if missing:
+            raise ValueError(f"record {record_id} references missing catalogs: {missing[:3]}")
+        if not parent_ids:
+            unassigned += 1
+        has_provenance = bool(record.get("source_urls") and record.get("source_page_ids"))
+        if not has_provenance:
+            missing_provenance += 1
+        if parent_ids and has_provenance:
+            eligible.append(record)
+
+    manifest = materialize_entry_pages(eligible, catalogs, output_dir, batch_size=batch_size)
+    manifest.update({
+        "canonical_records_total": len(records),
+        "eligible_records": len(eligible),
+        "unassigned_records_excluded": unassigned,
+        "records_missing_provenance_excluded": missing_provenance,
+        "records_excluded_total": len(records) - len(eligible),
+        "eligibility_rule": "at_least_one_valid_catalog_reference_and_source_url_and_source_page_id",
+    })
+    return manifest
 
 
 def main() -> None:
