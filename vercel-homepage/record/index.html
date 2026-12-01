@@ -41,6 +41,7 @@ function render(data){
  owner=data.owner_record||owner;
  related=related.concat(Array.isArray(data.related_records)?data.related_records:[]);
  const catalogs=Array.isArray(owner.catalog_ids)?owner.catalog_ids:[];
+ const identityCatalog=String(owner.record_catalog_id||'');
  const pages=Array.isArray(owner.source_page_ids)?owner.source_page_ids:[];
  const sources=Array.isArray(owner.source_urls)?owner.source_urls:[];
  const sourceHtml=sources.map(value=>{const url=safeSource(value);return url?'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a></li>':''}).join('');
@@ -51,7 +52,8 @@ function render(data){
   '<section class="panel"><p class="muted">ENTRY PAGE · '+esc(owner.record_type||'RECORD')+'</p><h1>'+esc(owner.title||'Untitled entry')+'</h1>'+
   '<p class="meta">Record ID: '+esc(owner.record_id||recordId)+'</p>'+
   '<div class="notice">Preview only. Source and record-level rights have not been cleared for redistribution or commercial use. This page displays limited metadata and catalog relationships only.</div>'+
-  '<h2>Catalog memberships ('+catalogs.length+')</h2><div class="tags">'+(catalogs.length?catalogs.map(id=>'<span class="tag">'+esc(id)+'</span>').join(''):'<span class="muted">No catalog membership recorded</span>')+'</div>'+
+  '<h2>Catalog memberships ('+catalogs.length+')</h2><div class="tags">'+(catalogs.length?catalogs.map(id=>'<span class="tag">'+esc(id)+'</span>').join(''):'<span class="muted">No semantic catalog membership recorded yet</span>')+'</div>'+
+  '<h2>Entry identity catalog</h2><div class="tags">'+(identityCatalog?'<span class="tag">'+esc(identityCatalog)+'</span>':'<span class="muted">Identity catalog unavailable</span>')+'</div>'+
   '<h2>Source pages ('+pages.length+')</h2><div class="tags">'+(pages.length?pages.map(id=>'<span class="tag">'+esc(id)+'</span>').join(''):'<span class="muted">No source page identity recorded</span>')+'</div>'+
   (owner.description?'<h2>Summary</h2><p>'+esc(owner.description)+'</p>':'')+
   (sourceHtml?'<h2>Source references</h2><ul class="source-list">'+sourceHtml+'</ul>':'')+
