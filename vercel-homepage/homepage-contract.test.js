@@ -81,7 +81,7 @@ test("each catalog record can open a dedicated dynamic entry page with catalog m
   assert.ok(config.rewrites.some(rule =>
     rule.source === "/api/record" && rule.destination === "https://" + backend + "/api/record"
   ), "homepage must route record detail requests to the independent Vercel backend");
-  for (const marker of ["record_id", "catalog_ids", "source_page_ids", "related_records", "preview_only"]) {
+  for (const marker of ["record_id", "record_catalog_id", "catalog_ids", "source_page_ids", "related_records", "preview_only"]) {
     assert.ok(recordPage.includes(marker), "record page is missing " + marker);
   }
   assert.ok(recordPage.includes("/record/?record_id="), "related entries must link to their own record pages");
