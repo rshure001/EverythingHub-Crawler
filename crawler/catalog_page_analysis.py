@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INDEX = ROOT / "data" / "index.json"
 DEFAULT_OUTPUT = ROOT / "data" / "page-derived-catalogs"
 DEFAULT_SOURCE_POLICY_REVIEWS = ROOT / "data" / "source-policy-reviews.json"
-ANALYZER_VERSION = 22
+ANALYZER_VERSION = 23
 TRACKING_KEYS = {"fbclid", "gclid", "dclid", "mc_cid", "mc_eid", "ref", "source"}
 STOP_TOKENS = {
     "the", "and", "for", "with", "from", "our", "your", "all", "new", "home", "page",
@@ -1897,6 +1897,10 @@ def analyze_pages(
     eligibility_rate = (eligible / len(pages) * 100.0) if pages else 0.0
     source_row_deduplication = (duplicate_source_page_rows / source_page_rows * 100.0) if source_page_rows else 0.0
     page_refs = sum(len(x.get("source_page_ids", [])) for x in discovered_catalog_list)
+    additional_catalog_page_associations = max(0, page_refs - len(discovered_catalog_list))
+    average_catalog_page_associations_per_catalog = (
+        page_refs / len(discovered_catalog_list) if discovered_catalog_list else 0.0
+    )
     if include_identity_catalogs:
         identity_metrics, page_identity_catalogs, record_identity_catalogs = _build_identity_catalogs(
             page_rows, record_list, stream_catalogs=False
@@ -1948,11 +1952,14 @@ def analyze_pages(
         "source_terms_reviewed_records": sum(x.get("source_terms_status") != "not_reviewed" for x in record_list),
         "commercially_eligible_records": sum(bool(x.get("commercial_eligible")) for x in record_list),
         "catalog_page_associations": page_refs,
-        "catalog_page_associations": page_refs,
         "catalog_candidate_page_references": page_refs,
         "catalog_candidate_occurrences": page_refs,
-        "duplicate_catalog_candidates": max(0, page_refs - len(discovered_catalog_list)),
-        "duplicate_catalog_candidate_page_references": max(0, page_refs - len(discovered_catalog_list)),
+        "additional_catalog_page_associations": additional_catalog_page_associations,
+        "average_catalog_page_associations_per_catalog": round(average_catalog_page_associations_per_catalog, 4),
+        # Legacy names retained for existing consumers; these count additional
+        # page associations, not duplicate catalog entities.
+        "duplicate_catalog_candidates": additional_catalog_page_associations,
+        "duplicate_catalog_candidate_page_references": additional_catalog_page_associations,
         "subcatalogs_discovered": sum(bool(x["parent_catalog_id"]) for x in discovered_catalog_list),
         "catalog_definition_pages": sum(bool(x.get("catalog_definition")) for x in page_rows),
         "unique_records": len(record_list),
