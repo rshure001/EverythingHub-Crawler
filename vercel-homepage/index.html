@@ -12282,8 +12282,11 @@ form.addEventListener('submit',async e=>{
     :image!=='#'
      ?'<a class="preview" target="_blank" rel="noopener noreferrer" href="'+link+'"><img loading="lazy" src="'+image+'" alt="" referrerpolicy="no-referrer">'+(isVideo(x)?'<span class="play">▶</span>':'')+'</a>'
      :isVideo(x)?'<a class="preview video-link" target="_blank" rel="noopener noreferrer" href="'+link+'"><span class="play">▶</span><span>WATCH VIDEO</span></a>':'';
+   const recordPageLink=x.record_id
+    ?'<a class="source" href="'+esc('/record/?record_id='+encodeURIComponent(String(x.record_id)))+'">Open Everything Hub entry page</a>'
+    :'';
    const sourceLabel=isMedia?[x.source||host(x.url),x.creator||x.credit,x.license].filter(Boolean).join(' · '):(x.crawlerIndexRecord?(x.origin+' · '+(x.sourceHost||host(x.url))):(x.source||host(x.url)));
-   return '<article class="result">'+preview+'<div class="result-copy"><a target="_blank" rel="noopener noreferrer" href="'+link+'">'+esc(x.title||'Public source result')+'</a>'+(isVideo(x)?'<span class="media-tag">VIDEO</span>':'')+'<p>'+esc(x.snippet||'')+'</p><div class="source">'+esc(sourceLabel)+'</div></div></article>';
+   return '<article class="result">'+preview+'<div class="result-copy"><a target="_blank" rel="noopener noreferrer" href="'+link+'">'+esc(x.title||'Public source result')+'</a>'+(isVideo(x)?'<span class="media-tag">VIDEO</span>':'')+'<p>'+esc(x.snippet||'')+'</p><div class="source">'+esc(sourceLabel)+'</div>'+recordPageLink+'</div></article>';
   }).join('');
   const moreAvailable=shown<matches.length||(shown>=matches.length&&apiHasMore);
   const resultLabel=activeType==='web'&&totalIndexed?'Showing '+matches.length.toLocaleString()+' results · '+totalIndexed.toLocaleString()+' matching candidate pages scanned':matches.length.toLocaleString()+' '+activeType+' results';
