@@ -81,7 +81,7 @@ async function loadMore(){
  }catch(error){app.innerHTML='<section class="panel"><h1>Entry temporarily unavailable</h1><p class="muted">'+esc(error.message||'Please try again later.')+'</p><a href="/">Return to search</a></section>'}
  finally{loading=false}
 }
-if(!recordId||!query){app.innerHTML='<section class="panel"><h1>Entry ID required</h1><p class="muted">Open this page from a catalog search result.</p><a href="/">Return to Everything Hub</a></section>'}
+if(!recordId||!query){app.innerHTML='<section class="panel"><h1>Entry ID and search context required</h1><p class="muted">Open this page from a catalog search result.</p><a href="/">Return to Everything Hub</a></section>'}
 else{loadMore()}
 </script>
 </body>
