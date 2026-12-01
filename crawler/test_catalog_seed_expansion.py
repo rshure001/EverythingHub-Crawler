@@ -465,5 +465,26 @@ class CatalogSeedExpansionTests(unittest.TestCase):
             expansion.run_batch(Path("missing.json"), Path("state.json.gz"), 1001)
 
 
+
+    def test_crawler_lock_does_not_starve_catalog_inventory_or_expansion(self):
+        root = Path(__file__).resolve().parents[1]
+        workflows = root / ".github" / "workflows"
+
+        def concurrency_group(filename):
+            lines = (workflows / filename).read_text(encoding="utf-8").splitlines()
+            start = next(i for i, line in enumerate(lines) if line.strip() == "concurrency:")
+            end = next(i for i in range(start + 1, len(lines)) if lines[i].strip() == "jobs:")
+            group_line = next(line for line in lines[start:end] if line.strip().startswith("group:"))
+            return group_line.split(":", 1)[1].strip()
+
+        inventory_group = concurrency_group("retroactive-catalog-index.yml")
+        expansion_group = concurrency_group("catalog-seed-expansion.yml")
+        crawler_group = concurrency_group("crawl.yml")
+
+        # Inventory and its dependent expansion remain serialized together.
+        self.assertEqual(inventory_group, expansion_group)
+        # Frequent crawler runs must not evict the inventory/expansion pending slot.
+        self.assertNotEqual(crawler_group, expansion_group)
+
 if __name__ == "__main__":
     unittest.main()
