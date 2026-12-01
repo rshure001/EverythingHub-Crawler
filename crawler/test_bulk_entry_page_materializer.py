@@ -8,6 +8,7 @@ from bulk_entry_page_materializer import (
     materialize,
     stable_entry_page_id,
 )
+from catalog_page_analysis import write_entry_page_staging
 
 
 class BulkEntryPageMaterializerTests(unittest.TestCase):
@@ -54,6 +55,24 @@ class BulkEntryPageMaterializerTests(unittest.TestCase):
             self.assertEqual(len(lines), 5)
             self.assertEqual(len({json.loads(line)["record_id"] for line in lines}), 5)
             self.assertTrue(all(json.loads(line)["publication_status"] == "staged_not_published" for line in lines))
+
+    def test_catalog_analyzer_wires_canonical_records_into_staged_entry_pages(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary) / "entry-pages"
+            analysis = {
+                "records": self.records,
+                "catalogs": [{"catalog_id": "catalog:alpha"}],
+            }
+            manifest = write_entry_page_staging(analysis, output, batch_size=1)
+            self.assertEqual(manifest["records_total"], 1)
+            self.assertEqual(manifest["records_processed"], 1)
+            self.assertEqual(manifest["publication_status"], "staged_not_published")
+            self.assertFalse(manifest["rights_clearance_performed"])
+            page_path = output / manifest["batch_files"][0]
+            page = json.loads(page_path.read_text(encoding="utf-8"))
+            self.assertEqual(page["record_id"], "record:one")
+            self.assertEqual(page["parent_catalog_ids"], ["catalog:alpha"])
+            self.assertEqual(page["rights_status"], "publicly_accessible_not_cleared_for_redistribution")
 
     def test_rejects_missing_catalog_reference(self):
         with self.assertRaisesRegex(ValueError, "missing catalogs"):
