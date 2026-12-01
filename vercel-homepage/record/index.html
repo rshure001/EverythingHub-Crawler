@@ -72,7 +72,7 @@ async function loadMore(){
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||'record_page_unavailable');
   if(data.preview_only!==true||data.status!=='candidate-preview')throw new Error('record_preview_contract_invalid');
-  offset=Number(data.offset||0)+Array.isArray(data.related_records)?data.related_records.length:0;
+  offset=Number(data.offset||0)+(Array.isArray(data.related_records)?data.related_records.length:0);
   render(data);
  }catch(error){app.innerHTML='<section class="panel"><h1>Entry temporarily unavailable</h1><p class="muted">'+esc(error.message||'Please try again later.')+'</p><a href="/">Return to search</a></section>'}
  finally{loading=false}
