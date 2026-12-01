@@ -42,7 +42,7 @@ permissions:
   actions: write
   contents: write
 concurrency:
-  group: everythinghub-main-writers-${{ github.ref }}
+  group: everythinghub-crawler-main-writer-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   crawl:
