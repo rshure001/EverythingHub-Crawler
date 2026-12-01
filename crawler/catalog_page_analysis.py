@@ -22,6 +22,7 @@ from itertools import islice
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from bulk_entry_page_materializer import materialize as materialize_entry_pages
 from index_store import load_index
 from record_related_catalogs import validate_record_catalog_inputs
 
@@ -4352,6 +4353,15 @@ def measure_persisted_count_deltas(previous_counts: dict, current_counts: dict,
     }
 
 
+def write_entry_page_staging(analysis: dict, output_dir: Path, batch_size: int = 10_000) -> dict:
+    """Materialize staged entry pages from the analyzer's validated canonical registries."""
+    records = analysis.get("records")
+    catalogs = analysis.get("catalogs")
+    if not isinstance(records, list) or not isinstance(catalogs, list):
+        raise ValueError("analysis must contain canonical records and catalog registries")
+    return materialize_entry_pages(records, catalogs, output_dir, batch_size=batch_size)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--index", type=Path, default=DEFAULT_INDEX)
@@ -4364,6 +4374,8 @@ def main() -> None:
     parser.add_argument("--cache-dir", type=Path, default=ROOT / "data" / ".page-derived-catalog-cache")
     parser.add_argument("--workers", type=int, default=4, help="Bounded CPU worker processes for uncached host partitions")
     parser.add_argument("--index-batch-size", type=int, default=64, help="Catalog indexes written between durable progress checkpoints")
+    parser.add_argument("--materialize-entry-pages", action="store_true", help="Build resumable, unpublished entry-page batches from canonical analyzer records")
+    parser.add_argument("--entry-page-batch-size", type=int, default=10_000, help="Records per resumable entry-page staging batch")
     args = parser.parse_args()
     if args.validate_only:
         print(json.dumps(validate_outputs(args.output_dir, progress=True), indent=2))
@@ -4415,7 +4427,15 @@ def main() -> None:
         progress=True,
         validate_output=not args.skip_output_validation,
     )
+    entry_page_staging = None
+    if args.materialize_entry_pages:
+        entry_page_staging = write_entry_page_staging(
+            analysis,
+            args.output_dir / "entry-pages",
+            batch_size=args.entry_page_batch_size,
+        )
     print(json.dumps({
+        "entry_page_staging": entry_page_staging,
         "metrics": analysis["metrics"],
         "previous_counts": analysis["previous_counts"],
         "count_deltas": analysis["count_deltas"],
