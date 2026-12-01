@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-01T03:13:38.692Z",
-  "reason": "Explicit workflow_dispatch fallback because 26230 frontier URLs remain queued; the last crawler attempt started 922 seconds ago (five-minute minimum interval satisfied); manifest age is 409s; no queued or running crawler; one bounded recovery crawl; normal schedule unchanged.",
-  "manifest_before_pages": 263350,
-  "manifest_before_updated_at": "2026-12-01T03:06:49Z",
-  "frontier_pending_count": 26230
+  "updated_at": "2026-12-01T04:51:42.528Z",
+  "reason": "Explicit workflow_dispatch fallback because 26209 frontier URLs remain queued; the last crawler attempt started 5865 seconds ago (five-minute minimum interval satisfied); manifest age is 5361s; no queued or running crawler; one bounded recovery crawl; normal schedule unchanged.",
+  "manifest_before_pages": 263712,
+  "manifest_before_updated_at": "2026-12-01T03:22:21Z",
+  "frontier_pending_count": 26209
 }
