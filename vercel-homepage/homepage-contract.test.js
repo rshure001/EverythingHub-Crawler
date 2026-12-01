@@ -73,3 +73,17 @@ test("core navigation links resolve to the Vercel site or the public catalog sou
   assert.ok(html.includes("github.com/rshure001/EverythingHub-Crawler/tree/main/data/page-derived-catalogs"));
   assert.ok(html.includes('href="https://DogTagDay.org"'));
 });
+
+test("each catalog record can open a dedicated dynamic entry page with catalog membership", () => {
+  const recordPage = fs.readFileSync(path.join(root, "record", "index.html"), "utf8");
+  assert.ok(html.includes("x.record_id"), "search results must carry record identity");
+  assert.ok(html.includes("/record/?record_id="), "record search results must link to their internal entry page");
+  assert.ok(config.rewrites.some(rule =>
+    rule.source === "/api/record" && rule.destination === "https://" + backend + "/api/record"
+  ), "homepage must route record detail requests to the independent Vercel backend");
+  for (const marker of ["record_id", "catalog_ids", "source_page_ids", "related_records", "preview_only"]) {
+    assert.ok(recordPage.includes(marker), "record page is missing " + marker);
+  }
+  assert.ok(recordPage.includes("/record/?record_id="), "related entries must link to their own record pages");
+  assert.ok(/noindex/i.test(recordPage), "candidate record pages must stay out of external search indexes until rights are reviewed");
+});
