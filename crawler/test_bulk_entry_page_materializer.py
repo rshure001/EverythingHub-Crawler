@@ -36,18 +36,23 @@ class BulkEntryPageMaterializerTests(unittest.TestCase):
         self.assertEqual(page["source_terms_status"], "not_reviewed")
         self.assertFalse(page["commercial_eligible"])
 
-    def test_materializes_in_batches_and_resumes_idempotently(self):
+    def test_materializes_in_batches_and_resume_adds_no_duplicates(self):
         records = [dict(self.records[0], record_id=f"record:{i}") for i in range(5)]
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             first = materialize(records, self.catalogs, output, batch_size=2)
             self.assertEqual(first["records_processed"], 5)
-            self.assertEqual(first["records_written_this_run"], 5)
+            self.assertEqual(len(first["batch_files"]), 3)
             second = materialize(records, self.catalogs, output, batch_size=2)
             self.assertEqual(second["records_processed"], 5)
-            self.assertEqual(second["records_written_this_run"], 0)
-            lines = (output / "entry-pages.ndjson").read_text(encoding="utf-8").splitlines()
+            self.assertEqual(second["batch_files"], first["batch_files"])
+            lines = [
+                line
+                for name in second["batch_files"]
+                for line in (output / name).read_text(encoding="utf-8").splitlines()
+            ]
             self.assertEqual(len(lines), 5)
+            self.assertEqual(len({json.loads(line)["record_id"] for line in lines}), 5)
             self.assertTrue(all(json.loads(line)["publication_status"] == "staged_not_published" for line in lines))
 
     def test_rejects_missing_catalog_reference(self):
@@ -64,12 +69,16 @@ class BulkEntryPageMaterializerTests(unittest.TestCase):
             output = Path(temporary)
             materialize(self.records, self.catalogs, output)
             changed = [dict(self.records[0], title="Changed")]
-            # The source digest intentionally tracks record identity and provenance,
-            # not presentation text; title edits remain compatible with same IDs.
-            materialize(changed, self.catalogs, output)
-            changed[0]["source_urls"] = ["https://example.org/other"]
             with self.assertRaisesRegex(ValueError, "input changed"):
                 materialize(changed, self.catalogs, output)
+
+    def test_rejects_changed_batch_size_on_resume(self):
+        records = [dict(self.records[0], record_id=f"record:{i}") for i in range(3)]
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            materialize(records, self.catalogs, output, batch_size=2)
+            with self.assertRaisesRegex(ValueError, "batch size changed"):
+                materialize(records, self.catalogs, output, batch_size=3)
 
 
 if __name__ == "__main__":
