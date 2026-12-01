@@ -78,6 +78,7 @@ test("each catalog record can open a dedicated dynamic entry page with catalog m
   const recordPage = fs.readFileSync(path.join(root, "record", "index.html"), "utf8");
   assert.ok(html.includes("x.record_id"), "search results must carry record identity");
   assert.ok(html.includes("/record/?record_id="), "record search results must link to their internal entry page");
+  assert.ok(html.includes("&q='+encodeURIComponent(String(x.title||'').slice(0,160))"), "record links must include bounded search context");
   assert.ok(config.rewrites.some(rule =>
     rule.source === "/api/record" && rule.destination === "https://" + backend + "/api/record"
   ), "homepage must route record detail requests to the independent Vercel backend");
