@@ -216,7 +216,7 @@ class PageDerivedCatalogAnalysisTests(unittest.TestCase):
         self.assertEqual(result["metrics"]["unique_records_by_type"], {"model": 2})
         self.assertEqual(result["catalogs"][0]["title"], "Rolex Models — referenced in indexed pages")
         self.assertEqual(result["metrics"]["catalog_candidate_occurrences"], 2)
-        self.assertEqual(result["metrics"]["duplicate_catalog_candidates"], 1)
+        self.assertEqual(result["metrics"]["additional_catalog_page_associations"], 1)
         hits = search_catalog_network("Rolex", result)
         self.assertEqual(len(hits), 1)
         self.assertEqual(hits[0]["record_count"], 2)
@@ -554,7 +554,7 @@ class PageDerivedCatalogAnalysisTests(unittest.TestCase):
         result = analyze_pages(pages, source_total=2)
         self.assertEqual(result["metrics"]["unique_records"], 2)
 
-    def test_duplicate_candidate_count_uses_unique_page_catalog_pairs(self):
+    def test_additional_catalog_page_associations_are_not_labeled_duplicate_catalogs(self):
         pages = [
             {
                 "url": "https://shop.example/products/a",
@@ -574,7 +574,7 @@ class PageDerivedCatalogAnalysisTests(unittest.TestCase):
         result = analyze_pages(pages, source_total=2)
         self.assertEqual(result["metrics"]["unique_catalogs_discovered"], 1)
         self.assertEqual(result["metrics"]["catalog_candidate_page_references"], 2)
-        self.assertEqual(result["metrics"]["duplicate_catalog_candidates"], 1)
+        self.assertEqual(result["metrics"]["additional_catalog_page_associations"], 1)
 
     def test_common_title_words_do_not_masquerade_as_catalog_titles(self):
         pages = [
