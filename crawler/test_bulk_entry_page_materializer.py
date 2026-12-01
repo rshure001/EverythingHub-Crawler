@@ -8,7 +8,7 @@ from bulk_entry_page_materializer import (
     materialize,
     stable_entry_page_id,
 )
-from catalog_page_analysis import write_entry_page_staging
+from catalog_page_analysis import preflight_entry_page_records, write_entry_page_staging
 
 
 class BulkEntryPageMaterializerTests(unittest.TestCase):
@@ -93,6 +93,22 @@ class BulkEntryPageMaterializerTests(unittest.TestCase):
             self.assertEqual(manifest["unassigned_records_excluded"], 1)
             self.assertEqual(manifest["records_missing_provenance_excluded"], 1)
             self.assertEqual(manifest["records_excluded_total"], 2)
+
+    def test_preflight_only_reports_eligibility_without_creating_output(self):
+        records = [
+            self.records[0],
+            dict(self.records[0], record_id="record:unassigned", catalog_ids=[]),
+            dict(self.records[0], record_id="record:no-provenance", source_urls=[]),
+        ]
+        eligible, summary = preflight_entry_page_records({
+            "records": records,
+            "catalogs": self.catalogs,
+        })
+        self.assertEqual(len(eligible), 1)
+        self.assertEqual(summary["canonical_records_total"], 3)
+        self.assertEqual(summary["eligible_records"], 1)
+        self.assertEqual(summary["records_excluded_total"], 2)
+        self.assertFalse(summary["writes_performed"])
 
     def test_preflight_rejects_bad_catalog_reference_before_writing_any_batch(self):
         invalid = dict(self.records[0], catalog_ids=["catalog:missing"])
