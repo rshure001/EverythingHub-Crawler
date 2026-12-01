@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "status": "source_review_backlog_not_a_fetch_queue",
-  "generated_at": "2026-11-30T20:47:28Z",
+  "generated_at": "2026-12-01T01:44:29Z",
   "analysis_version": 22,
-  "source_index_pages": 260644,
-  "source_index_updated_at": "2026-11-30T18:05:57Z",
-  "source_index_sha256": "3708cb8f96b985a12fc3f7acfa6cb78200b0aad5363a7e445546652abceba5c4",
+  "source_index_pages": 262268,
+  "source_index_updated_at": "2026-12-01T01:07:03Z",
+  "source_index_sha256": "9db60ff7842e7e579e4585812607328c920e5f03392377064b5b2462361ce806",
   "metrics": {
-    "catalog_definition_candidates": 2754,
+    "catalog_definition_candidates": 2760,
     "unique_source_hosts": 119,
-    "unique_source_urls": 2753,
+    "unique_source_urls": 2759,
     "policy_preapproved_urls_needing_runtime_robots_check": 729,
     "policy_preapproved_api_urls_needing_runtime_robots_check": 0,
     "policy_preapproved_catalog_page_urls_needing_runtime_robots_check": 729,
-    "policy_review_required_urls": 1823,
+    "policy_review_required_urls": 1829,
     "path_not_allowlisted_urls": 201,
     "mixed_policy_status_urls": 0,
     "invalid_catalog_candidates": 0,
@@ -18593,6 +18593,37 @@
       "fetch_authorized": false
     },
     {
+      "catalog_id": "catalog:543e9e4312306c6ed013becd",
+      "title": "Fao Articles",
+      "catalog_type": "knowledge_base",
+      "record_type": "article",
+      "catalog_origin": "source_declared_collection",
+      "evidence_strength": "high",
+      "catalog_status": "definition_only",
+      "record_count": 0,
+      "source_page_count": 1,
+      "source_host": "fao.org",
+      "source_url": "https://fao.org/sstc-gateway/knowledge-hub/publications",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
       "catalog_id": "catalog:a466abb9a98e9c534fb8945d",
       "title": "Fao Articles",
       "catalog_type": "knowledge_base",
@@ -18686,6 +18717,37 @@
       "fetch_authorized": false
     },
     {
+      "catalog_id": "catalog:176fa04d108f431c1c927e48",
+      "title": "Fao Organizations",
+      "catalog_type": "organization_directory",
+      "record_type": "organization",
+      "catalog_origin": "source_declared_collection",
+      "evidence_strength": "medium",
+      "catalog_status": "definition_only",
+      "record_count": 0,
+      "source_page_count": 1,
+      "source_host": "fao.org",
+      "source_url": "https://fao.org/sstc-gateway/work-with-us/organizations",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
       "catalog_id": "catalog:831dae2129b5685e5939156d",
       "title": "Fao Products",
       "catalog_type": "commerce",
@@ -18728,6 +18790,99 @@
       "source_page_count": 2,
       "source_host": "fao.org",
       "source_url": "https://fao.org/agrifood-economics-policy/publications/en",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
+      "catalog_id": "catalog:00b44c2b7eb3710795b928d5",
+      "title": "Triangular Cooperation Gateway Articles",
+      "catalog_type": "knowledge_base",
+      "record_type": "article",
+      "catalog_origin": "source_declared_collection",
+      "evidence_strength": "high",
+      "catalog_status": "candidate_needs_source_validation",
+      "record_count": 3,
+      "source_page_count": 4,
+      "source_host": "fao.org",
+      "source_url": "https://fao.org/sstc-gateway/news-and-events/news",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
+      "catalog_id": "catalog:867486274f563a3b847a2b63",
+      "title": "Triangular Cooperation Gateway Events",
+      "catalog_type": "events",
+      "record_type": "event",
+      "catalog_origin": "source_declared_collection",
+      "evidence_strength": "high",
+      "catalog_status": "candidate_needs_source_validation",
+      "record_count": 3,
+      "source_page_count": 4,
+      "source_host": "fao.org",
+      "source_url": "https://fao.org/sstc-gateway/news-and-events/events",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
+      "catalog_id": "catalog:99008ed78cf164719738b32a",
+      "title": "Triangular Cooperation Gateway Media",
+      "catalog_type": "media",
+      "record_type": "media",
+      "catalog_origin": "source_declared_collection",
+      "evidence_strength": "high",
+      "catalog_status": "candidate_needs_source_validation",
+      "record_count": 3,
+      "source_page_count": 4,
+      "source_host": "fao.org",
+      "source_url": "https://fao.org/sstc-gateway/knowledge-hub/videos",
       "review_status": "policy_review_required",
       "source_access_mode": null,
       "terms_url": null,
@@ -90511,6 +90666,37 @@
       "fetch_authorized": false
     },
     {
+      "catalog_id": "catalog:ce1d0a905d891895d736c377",
+      "title": "National Park National Places",
+      "catalog_type": "geographic",
+      "record_type": "place",
+      "catalog_origin": "content_list_declared_collection",
+      "evidence_strength": "medium",
+      "catalog_status": "candidate_needs_source_validation",
+      "record_count": 72,
+      "source_page_count": 66,
+      "source_host": "nps.gov",
+      "source_url": "https://nps.gov/mora/planyourvisit/wilderness-permit.htm",
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "metadata_only": false,
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "robots_recheck_required": true,
+      "fetch_authorized": false
+    },
+    {
       "catalog_id": "catalog:5b2195ec197a40b6c19685bd",
       "title": "National Park Service) Articles",
       "catalog_type": "knowledge_base",
@@ -90549,8 +90735,8 @@
       "catalog_origin": "source_declared_collection",
       "evidence_strength": "high",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 5,
-      "source_page_count": 354,
+      "record_count": 6,
+      "source_page_count": 358,
       "source_host": "nps.gov",
       "source_url": "https://nps.gov/media/article-search.htm",
       "review_status": "policy_review_required",
@@ -90642,8 +90828,8 @@
       "catalog_origin": "source_declared_collection",
       "evidence_strength": "high",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 948,
-      "source_page_count": 952,
+      "record_count": 949,
+      "source_page_count": 953,
       "source_host": "nps.gov",
       "source_url": "https://nps.gov/subjects/aapiheritage/index.htm",
       "review_status": "policy_review_required",
@@ -100531,8 +100717,8 @@
       "catalog_origin": "source_declared_collection",
       "evidence_strength": "high",
       "catalog_status": "candidate_needs_source_validation",
-      "record_count": 814,
-      "source_page_count": 910,
+      "record_count": 817,
+      "source_page_count": 913,
       "source_host": "worldbank.org",
       "source_url": "https://worldbank.org/en/news/all",
       "review_status": "policy_review_required",
@@ -118605,6 +118791,136 @@
       "source_host": "fao.org",
       "catalog_ids": [
         "catalog:a466abb9a98e9c534fb8945d"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
+      "source_url": "https://fao.org/sstc-gateway/knowledge-hub/publications",
+      "source_host": "fao.org",
+      "catalog_ids": [
+        "catalog:543e9e4312306c6ed013becd"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
+      "source_url": "https://fao.org/sstc-gateway/knowledge-hub/videos",
+      "source_host": "fao.org",
+      "catalog_ids": [
+        "catalog:99008ed78cf164719738b32a"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
+      "source_url": "https://fao.org/sstc-gateway/news-and-events/events",
+      "source_host": "fao.org",
+      "catalog_ids": [
+        "catalog:867486274f563a3b847a2b63"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
+      "source_url": "https://fao.org/sstc-gateway/news-and-events/news",
+      "source_host": "fao.org",
+      "catalog_ids": [
+        "catalog:00b44c2b7eb3710795b928d5"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
+      "source_url": "https://fao.org/sstc-gateway/work-with-us/organizations",
+      "source_host": "fao.org",
+      "catalog_ids": [
+        "catalog:176fa04d108f431c1c927e48"
       ],
       "catalog_count": 1,
       "review_status": "policy_review_required",
@@ -181728,6 +182044,32 @@
       "policy_note": null
     },
     {
+      "source_url": "https://nps.gov/mora/planyourvisit/wilderness-permit.htm",
+      "source_host": "nps.gov",
+      "catalog_ids": [
+        "catalog:ce1d0a905d891895d736c377"
+      ],
+      "catalog_count": 1,
+      "review_status": "policy_review_required",
+      "source_access_mode": null,
+      "policy_preapproved": false,
+      "metadata_only": false,
+      "robots_recheck_required": true,
+      "fetch_authorized": false,
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "per_dataset_rights_required": true,
+      "attribution_required": null,
+      "rights_scope": null,
+      "allowed_metadata_fields": [],
+      "allowed_catalog_path_patterns": [],
+      "prohibited_content": [],
+      "max_response_bytes": 0,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null
+    },
+    {
       "source_url": "https://nps.gov/planyourvisit/pickup-pass-locations.htm",
       "source_host": "nps.gov",
       "catalog_ids": [
@@ -195597,6 +195939,97 @@
       ]
     },
     {
+      "host": "fao.org",
+      "catalog_definition_count": 11,
+      "unique_source_urls": 11,
+      "review_status_counts": {
+        "policy_review_required": 11
+      },
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "source_access_modes": [],
+      "metadata_only": false,
+      "allowed_catalog_path_patterns": [],
+      "max_response_bytes": 0,
+      "per_dataset_rights_required": true,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "sample_catalogs": [
+        {
+          "catalog_id": "catalog:20fd433879e5468fc371688c",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/webcast/archive/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:543e9e4312306c6ed013becd",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/sstc-gateway/knowledge-hub/publications",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:a466abb9a98e9c534fb8945d",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/publications/FAO-publications-catalogue/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:a602cf837ee957cdccd9ec53",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/sustainable-agricultural-mechanization/resources/publications",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:f5cda5eb9aa3d202e132c7d0",
+          "title": "Fao Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/biotechnology/resources/publications/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:176fa04d108f431c1c927e48",
+          "title": "Fao Organizations",
+          "catalog_type": "organization_directory",
+          "source_url": "https://fao.org/sstc-gateway/work-with-us/organizations",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:831dae2129b5685e5939156d",
+          "title": "Fao Products",
+          "catalog_type": "commerce",
+          "source_url": "https://fao.org/animal-health/resources/videos/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:ae1445219fd597aad510bf0d",
+          "title": "Publications Agrifood Economics Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/agrifood-economics-policy/publications/en",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:00b44c2b7eb3710795b928d5",
+          "title": "Triangular Cooperation Gateway Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://fao.org/sstc-gateway/news-and-events/news",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:867486274f563a3b847a2b63",
+          "title": "Triangular Cooperation Gateway Events",
+          "catalog_type": "events",
+          "source_url": "https://fao.org/sstc-gateway/news-and-events/events",
+          "review_status": "policy_review_required"
+        }
+      ]
+    },
+    {
       "host": "hrw.org",
       "catalog_definition_count": 11,
       "unique_source_urls": 11,
@@ -197242,6 +197675,76 @@
       ]
     },
     {
+      "host": "nps.gov",
+      "catalog_definition_count": 7,
+      "unique_source_urls": 7,
+      "review_status_counts": {
+        "policy_review_required": 7
+      },
+      "terms_url": null,
+      "terms_status": "unreviewed",
+      "reviewed_at": null,
+      "source_access_modes": [],
+      "metadata_only": false,
+      "allowed_catalog_path_patterns": [],
+      "max_response_bytes": 0,
+      "per_dataset_rights_required": true,
+      "min_interval_seconds": 1.0,
+      "max_requests_per_run": 1,
+      "policy_note": null,
+      "sample_catalogs": [
+        {
+          "catalog_id": "catalog:ae02bda166ba5cd2af7b3560",
+          "title": "Contact National Park Services",
+          "catalog_type": "service_directory",
+          "source_url": "https://nps.gov/subjects/clg/contactus.htm",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:ce1d0a905d891895d736c377",
+          "title": "National Park National Places",
+          "catalog_type": "geographic",
+          "source_url": "https://nps.gov/mora/planyourvisit/wilderness-permit.htm",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:5b2195ec197a40b6c19685bd",
+          "title": "National Park Service) Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://nps.gov/aboutus/news/factsfigures.htm",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:c8ce78a346da6de8e4347521",
+          "title": "National Park Service) Media",
+          "catalog_type": "media",
+          "source_url": "https://nps.gov/media/article-search.htm",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:99239b442a40efa82605cbda",
+          "title": "National Park Service) Organizations",
+          "catalog_type": "organization_directory",
+          "source_url": "https://nps.gov/planyourvisit/pickup-pass-locations.htm",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:70f4cca03cb5c9ba9cdcab5b",
+          "title": "Nps Articles",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://nps.gov/spar/learn/news/newsreleases.htm",
+          "review_status": "policy_review_required"
+        },
+        {
+          "catalog_id": "catalog:15166a523cae30e9f6593fc9",
+          "title": "Nps Subjects",
+          "catalog_type": "knowledge_base",
+          "source_url": "https://nps.gov/subjects/aapiheritage/index.htm",
+          "review_status": "policy_review_required"
+        }
+      ]
+    },
+    {
       "host": "bucherer.com",
       "catalog_definition_count": 6,
       "unique_source_urls": 6,
@@ -197300,69 +197803,6 @@
           "title": "Bucherer Products",
           "catalog_type": "commerce",
           "source_url": "https://bucherer.com/us/en/bucherer-finejewellery/collections",
-          "review_status": "policy_review_required"
-        }
-      ]
-    },
-    {
-      "host": "fao.org",
-      "catalog_definition_count": 6,
-      "unique_source_urls": 6,
-      "review_status_counts": {
-        "policy_review_required": 6
-      },
-      "terms_url": null,
-      "terms_status": "unreviewed",
-      "reviewed_at": null,
-      "source_access_modes": [],
-      "metadata_only": false,
-      "allowed_catalog_path_patterns": [],
-      "max_response_bytes": 0,
-      "per_dataset_rights_required": true,
-      "min_interval_seconds": 1.0,
-      "max_requests_per_run": 1,
-      "policy_note": null,
-      "sample_catalogs": [
-        {
-          "catalog_id": "catalog:20fd433879e5468fc371688c",
-          "title": "Fao Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/webcast/archive/en",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:a466abb9a98e9c534fb8945d",
-          "title": "Fao Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/publications/FAO-publications-catalogue/en",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:a602cf837ee957cdccd9ec53",
-          "title": "Fao Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/sustainable-agricultural-mechanization/resources/publications",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:f5cda5eb9aa3d202e132c7d0",
-          "title": "Fao Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/biotechnology/resources/publications/en",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:831dae2129b5685e5939156d",
-          "title": "Fao Products",
-          "catalog_type": "commerce",
-          "source_url": "https://fao.org/animal-health/resources/videos/en",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:ae1445219fd597aad510bf0d",
-          "title": "Publications Agrifood Economics Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://fao.org/agrifood-economics-policy/publications/en",
           "review_status": "policy_review_required"
         }
       ]
@@ -197552,69 +197992,6 @@
           "title": "Topics Library Congress Subjects",
           "catalog_type": "knowledge_base",
           "source_url": "https://loc.gov/topics",
-          "review_status": "policy_review_required"
-        }
-      ]
-    },
-    {
-      "host": "nps.gov",
-      "catalog_definition_count": 6,
-      "unique_source_urls": 6,
-      "review_status_counts": {
-        "policy_review_required": 6
-      },
-      "terms_url": null,
-      "terms_status": "unreviewed",
-      "reviewed_at": null,
-      "source_access_modes": [],
-      "metadata_only": false,
-      "allowed_catalog_path_patterns": [],
-      "max_response_bytes": 0,
-      "per_dataset_rights_required": true,
-      "min_interval_seconds": 1.0,
-      "max_requests_per_run": 1,
-      "policy_note": null,
-      "sample_catalogs": [
-        {
-          "catalog_id": "catalog:ae02bda166ba5cd2af7b3560",
-          "title": "Contact National Park Services",
-          "catalog_type": "service_directory",
-          "source_url": "https://nps.gov/subjects/clg/contactus.htm",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:5b2195ec197a40b6c19685bd",
-          "title": "National Park Service) Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://nps.gov/aboutus/news/factsfigures.htm",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:c8ce78a346da6de8e4347521",
-          "title": "National Park Service) Media",
-          "catalog_type": "media",
-          "source_url": "https://nps.gov/media/article-search.htm",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:99239b442a40efa82605cbda",
-          "title": "National Park Service) Organizations",
-          "catalog_type": "organization_directory",
-          "source_url": "https://nps.gov/planyourvisit/pickup-pass-locations.htm",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:70f4cca03cb5c9ba9cdcab5b",
-          "title": "Nps Articles",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://nps.gov/spar/learn/news/newsreleases.htm",
-          "review_status": "policy_review_required"
-        },
-        {
-          "catalog_id": "catalog:15166a523cae30e9f6593fc9",
-          "title": "Nps Subjects",
-          "catalog_type": "knowledge_base",
-          "source_url": "https://nps.gov/subjects/aapiheritage/index.htm",
           "review_status": "policy_review_required"
         }
       ]
