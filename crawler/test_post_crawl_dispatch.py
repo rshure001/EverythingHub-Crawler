@@ -71,5 +71,13 @@ class PostCrawlDispatchTests(unittest.TestCase):
         self.assertNotIn(".github/workflows/publish-site.yml", publisher)
 
 
+    def test_catalog_inventory_rebuilds_when_public_search_index_changes(self):
+        workflow = (ROOT / ".github" / "workflows" / "retroactive-catalog-index.yml").read_text(encoding="utf-8")
+        triggers = workflow.split("permissions:", 1)[0]
+        self.assertIn('      - "public-search/**"', triggers)
+        self.assertIn("  schedule:", triggers)
+        self.assertIn("  workflow_dispatch:", triggers)
+
+
 if __name__ == "__main__":
     unittest.main()
