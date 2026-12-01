@@ -120,12 +120,19 @@ def materialize(
     }
     if not catalog_ids:
         raise ValueError("catalog registry is empty or invalid")
-    ordered = sorted(records, key=lambda row: str(row.get("record_id") or ""))
-    if any(not isinstance(row.get("record_id"), str) or not row.get("record_id") for row in ordered):
-        raise ValueError("every record must have a non-empty record_id")
-    ids = [row["record_id"] for row in ordered]
-    if len(ids) != len(set(ids)):
-        raise ValueError("duplicate canonical record IDs in input")
+    # The catalog analyzer already supplies a deterministic canonical order.
+    # Reuse its list instead of allocating another sorted million-row list.
+    ordered = records if isinstance(records, list) else list(records)
+    seen_ids = set()
+    for row in ordered:
+        if not isinstance(row, Mapping):
+            raise ValueError("every canonical record must be an object")
+        record_id = row.get("record_id")
+        if not isinstance(record_id, str) or not record_id:
+            raise ValueError("every record must have a non-empty record_id")
+        if record_id in seen_ids:
+            raise ValueError("duplicate canonical record IDs in input")
+        seen_ids.add(record_id)
     digest = _source_digest(ordered)
     manifest_path = output_dir / "manifest.json"
     output_dir.mkdir(parents=True, exist_ok=True)
