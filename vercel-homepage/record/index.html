@@ -32,7 +32,9 @@ ul{padding-left:20px}.source-list li{margin:7px 0;overflow-wrap:anywhere}
 <script>
 'use strict';
 const app=document.getElementById('app');
-const recordId=new URLSearchParams(location.search).get('record_id')||'';
+const params=new URLSearchParams(location.search);
+const recordId=params.get('record_id')||'';
+const query=(params.get('q')||'').slice(0,160);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const recordHref=id=>'/record/?record_id='+encodeURIComponent(String(id||''));
 const safeSource=value=>{try{const u=new URL(String(value||''));return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
@@ -69,7 +71,7 @@ async function loadMore(){
  const button=document.getElementById('more');if(button){button.disabled=true;button.textContent='Loading…'}
  try{
   const url=new URL('/api/record',location.origin);
-  url.searchParams.set('record_id',recordId);url.searchParams.set('limit','20');url.searchParams.set('offset',String(offset));
+  url.searchParams.set('record_id',recordId);url.searchParams.set('q',query);url.searchParams.set('limit','20');url.searchParams.set('offset',String(offset));
   const response=await fetch(url,{headers:{accept:'application/json'}});
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||'record_page_unavailable');
@@ -79,7 +81,7 @@ async function loadMore(){
  }catch(error){app.innerHTML='<section class="panel"><h1>Entry temporarily unavailable</h1><p class="muted">'+esc(error.message||'Please try again later.')+'</p><a href="/">Return to search</a></section>'}
  finally{loading=false}
 }
-if(!recordId){app.innerHTML='<section class="panel"><h1>Entry ID required</h1><p class="muted">Open this page from a catalog search result.</p><a href="/">Return to Everything Hub</a></section>'}
+if(!recordId||!query){app.innerHTML='<section class="panel"><h1>Entry ID required</h1><p class="muted">Open this page from a catalog search result.</p><a href="/">Return to Everything Hub</a></section>'}
 else{loadMore()}
 </script>
 </body>
