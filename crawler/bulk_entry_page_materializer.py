@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Resumable bulk entry-page materializer for Everything Hub candidate records.
 
-This creates internal, provenance-preserving entry-page documents from existing
+Creates internal, provenance-preserving entry-page documents from existing
 canonical records. It does not fetch sources, publish pages, clear rights, or
-write to a production database. Output is deterministic NDJSON plus a manifest.
+write to a production database. Output is deterministic, immutable NDJSON
+batch files plus an atomically replaced checkpoint manifest.
 """
 from __future__ import annotations
 
@@ -14,7 +15,6 @@ import os
 import tempfile
 from pathlib import Path
 from typing import Any, Iterable, Mapping
-
 
 SCHEMA_VERSION = 1
 DEFAULT_BATCH_SIZE = 10_000
@@ -43,11 +43,6 @@ def build_entry_page(record: Mapping[str, Any], catalog_ids: set[str]) -> dict[s
     source_page_ids = _strings(record.get("source_page_ids"))
     if not source_urls or not source_page_ids:
         raise ValueError(f"record {record_id} has no complete source provenance")
-    rights_status = record.get(
-        "rights_status", "publicly_accessible_not_cleared_for_redistribution"
-    )
-    terms_status = record.get("source_terms_status", "not_reviewed")
-    clearance = record.get("record_level_clearance", "not_reviewed")
     return {
         "schema_version": SCHEMA_VERSION,
         "entry_page_id": page_id,
@@ -60,22 +55,23 @@ def build_entry_page(record: Mapping[str, Any], catalog_ids: set[str]) -> dict[s
         "source_urls": source_urls,
         "source_page_ids": source_page_ids,
         "last_seen_at": record.get("last_seen_at"),
-        "source_terms_status": terms_status,
-        "rights_status": rights_status,
-        "record_level_clearance": clearance,
+        "source_terms_status": record.get("source_terms_status", "not_reviewed"),
+        "rights_status": record.get(
+            "rights_status", "publicly_accessible_not_cleared_for_redistribution"
+        ),
+        "record_level_clearance": record.get("record_level_clearance", "not_reviewed"),
         "commercial_eligible": record.get("commercial_eligible") is True,
         "public_search_allowed": record.get("public_search_allowed") is True,
         "publication_status": "staged_not_published",
     }
 
 
-def _atomic_json(path: Path, payload: Mapping[str, Any]) -> None:
+def _atomic_write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=path.name + ".", dir=path.parent)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            json.dump(payload, handle, ensure_ascii=False, sort_keys=True)
-            handle.write("\n")
+            handle.write(content)
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temporary, path)
@@ -85,6 +81,15 @@ def _atomic_json(path: Path, payload: Mapping[str, Any]) -> None:
         except FileNotFoundError:
             pass
         raise
+
+
+def _atomic_json(path: Path, payload: Mapping[str, Any]) -> None:
+    _atomic_write(path, json.dumps(payload, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def _source_digest(records: list[Mapping[str, Any]]) -> str:
+    canonical = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def materialize(
@@ -108,55 +113,69 @@ def materialize(
     ids = [row["record_id"] for row in ordered]
     if len(ids) != len(set(ids)):
         raise ValueError("duplicate canonical record IDs in input")
-
-    source_digest = hashlib.sha256(
-        json.dumps(
-            [{"record_id": row["record_id"], "catalog_ids": _strings(row.get("catalog_ids")),
-              "source_urls": _strings(row.get("source_urls")),
-              "source_page_ids": _strings(row.get("source_page_ids"))} for row in ordered],
-            sort_keys=True, separators=(",", ":"),
-        ).encode("utf-8")
-    ).hexdigest()
+    digest = _source_digest(ordered)
     manifest_path = output_dir / "manifest.json"
-    entries_path = output_dir / "entry-pages.ndjson"
+    output_dir.mkdir(parents=True, exist_ok=True)
     if manifest_path.exists():
-        previous = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if previous.get("source_records_sha256") != source_digest:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("source_records_sha256") != digest:
             raise ValueError("input changed since checkpoint; use a new output directory")
-        if previous.get("schema_version") != SCHEMA_VERSION:
+        if manifest.get("schema_version") != SCHEMA_VERSION:
             raise ValueError("checkpoint schema version mismatch")
-        completed = int(previous.get("records_processed", 0))
+        completed = int(manifest.get("records_processed", 0))
+        batch_files = list(manifest.get("batch_files", []))
     else:
         completed = 0
-        output_dir.mkdir(parents=True, exist_ok=True)
-        entries_path.write_text("", encoding="utf-8")
-
+        batch_files = []
+        manifest = {
+            "schema_version": SCHEMA_VERSION,
+            "source_records_sha256": digest,
+            "records_total": len(ordered),
+            "records_processed": 0,
+            "entry_pages_materialized": 0,
+            "batch_size": batch_size,
+            "batch_files": [],
+            "publication_status": "staged_not_published",
+            "rights_clearance_performed": False,
+        }
+        _atomic_json(manifest_path, manifest)
     if completed < 0 or completed > len(ordered):
         raise ValueError("checkpoint record count is outside input bounds")
-    written = 0
+
+    # Batch files are immutable and atomically renamed. If a process dies after
+    # writing a batch but before updating the manifest, rerunning verifies and
+    # adopts that exact deterministic file instead of appending duplicates.
     for start in range(completed, len(ordered), batch_size):
         batch = ordered[start:start + batch_size]
         rendered = [build_entry_page(row, catalog_ids) for row in batch]
-        with entries_path.open("a", encoding="utf-8") as handle:
-            for page in rendered:
-                handle.write(json.dumps(page, ensure_ascii=False, sort_keys=True) + "\n")
-            handle.flush()
-            os.fsync(handle.fileno())
+        payload = "".join(
+            json.dumps(page, ensure_ascii=False, sort_keys=True) + "\n"
+            for page in rendered
+        )
+        batch_name = f"entry-pages-{start:012d}-{start + len(batch):012d}.ndjson"
+        batch_path = output_dir / batch_name
+        if batch_path.exists():
+            existing = batch_path.read_text(encoding="utf-8")
+            if existing != payload:
+                raise ValueError(f"existing batch differs from deterministic output: {batch_name}")
+        else:
+            _atomic_write(batch_path, payload)
+        if batch_name not in batch_files:
+            batch_files.append(batch_name)
         completed = start + len(batch)
-        written += len(batch)
-        _atomic_json(manifest_path, {
+        manifest = {
             "schema_version": SCHEMA_VERSION,
-            "source_records_sha256": source_digest,
+            "source_records_sha256": digest,
             "records_total": len(ordered),
             "records_processed": completed,
             "entry_pages_materialized": completed,
-            "records_written_this_run": written,
             "batch_size": batch_size,
-            "output": entries_path.name,
+            "batch_files": batch_files,
             "publication_status": "staged_not_published",
             "rights_clearance_performed": False,
-        })
-    return json.loads(manifest_path.read_text(encoding="utf-8"))
+        }
+        _atomic_json(manifest_path, manifest)
+    return manifest
 
 
 def main() -> None:
@@ -169,8 +188,9 @@ def main() -> None:
     source = json.loads(args.input.read_text(encoding="utf-8"))
     if not isinstance(source, dict) or not isinstance(source.get("records"), list) or not isinstance(source.get("catalogs"), list):
         raise SystemExit("input must contain records and catalogs arrays")
-    print(json.dumps(materialize(source["records"], source["catalogs"], args.output_dir,
-                                 batch_size=args.batch_size), indent=2))
+    result = materialize(source["records"], source["catalogs"], args.output_dir,
+                         batch_size=args.batch_size)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
