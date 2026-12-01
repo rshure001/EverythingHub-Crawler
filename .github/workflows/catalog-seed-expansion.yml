@@ -142,7 +142,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/page-catalog-expansion.json.gz data/page-catalog-membership-staging.json
+          git rm --cached --ignore-unmatch data/page-catalog-membership-staging.json
+git add -f data/page-catalog-expansion.json.gz
           if git diff --cached --quiet; then
             echo "No expansion ledger changes."
             exit 0
@@ -164,7 +165,8 @@ jobs:
             python database/stage_page_catalog_memberships.py
             python -m unittest database.test_import_page_catalog_memberships -v
             python database/import_page_catalog_memberships.py
-            git add -f data/page-catalog-expansion.json.gz data/page-catalog-membership-staging.json
+            git rm --cached --ignore-unmatch data/page-catalog-membership-staging.json
+git add -f data/page-catalog-expansion.json.gz
             if git diff --cached --quiet; then
               echo "Latest main already contains this bounded expansion checkpoint."
               exit 0
