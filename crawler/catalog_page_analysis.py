@@ -4432,6 +4432,7 @@ def main() -> None:
     entry_page_mode.add_argument("--preflight-entry-pages", action="store_true", help="Count eligible entry pages and validate registries without writing staging files")
     entry_page_mode.add_argument("--materialize-entry-pages", action="store_true", help="Build resumable, unpublished entry-page batches from canonical analyzer records")
     parser.add_argument("--entry-page-batch-size", type=int, default=10_000, help="Records per resumable entry-page staging batch")
+    parser.add_argument("--entry-page-output-dir", type=Path, default=None, help="Keep staged entry-page batches outside the catalog snapshot directory")
     args = parser.parse_args()
     if args.validate_only:
         print(json.dumps(validate_outputs(args.output_dir, progress=True), indent=2))
@@ -4491,7 +4492,7 @@ def main() -> None:
     if args.materialize_entry_pages:
         entry_page_staging = write_entry_page_staging(
             analysis,
-            args.output_dir / "entry-pages",
+            args.entry_page_output_dir or (args.output_dir / "entry-pages"),
             batch_size=args.entry_page_batch_size,
         )
     print(json.dumps({
