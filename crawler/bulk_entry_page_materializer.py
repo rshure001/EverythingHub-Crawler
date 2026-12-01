@@ -122,6 +122,8 @@ def materialize(
             raise ValueError("input changed since checkpoint; use a new output directory")
         if manifest.get("schema_version") != SCHEMA_VERSION:
             raise ValueError("checkpoint schema version mismatch")
+        if manifest.get("batch_size") != batch_size:
+            raise ValueError("batch size changed since checkpoint; resume with the original batch size")
         completed = int(manifest.get("records_processed", 0))
         batch_files = list(manifest.get("batch_files", []))
     else:
