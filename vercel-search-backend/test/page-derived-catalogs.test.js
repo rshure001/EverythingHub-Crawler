@@ -3,7 +3,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const crypto=require('node:crypto');
 const zlib=require('node:zlib');
-const {validatePageDerivedCatalogs,loadPageDerivedCatalogsFromManifest,loadQueryScopedPageDerivedCatalogs,searchPageDerivedCatalogs,resolveRelatedRecords}=require('../src/lib/page-derived-catalogs');
+const {validateManifest,validatePageDerivedCatalogs,loadPageDerivedCatalogsFromManifest,loadQueryScopedPageDerivedCatalogs,searchPageDerivedCatalogs,resolveRelatedRecords}=require('../src/lib/page-derived-catalogs');
 const gzip=value=>zlib.gzipSync(Buffer.from(JSON.stringify(value)));
 const hash=buffer=>crypto.createHash('sha256').update(buffer).digest('hex');
 
@@ -47,6 +47,26 @@ test('related records use canonical record IDs and deduplicate shared membership
  const next=resolveRelatedRecords('owner',network,1,1);
  assert.equal(next.related_records[0].record_id,'related-b');
  assert.equal(resolveRelatedRecords('missing',network),null);
+});
+
+test('accepts current production corpus dimensions with bounded headroom',()=>{
+ const f=fixture();
+ f.manifest.source_index_pages=262636;
+ f.manifest.catalog_count=29451;
+ f.manifest.record_count=1574057;
+ assert.doesNotThrow(()=>validateManifest(f.manifest));
+});
+
+test('rejects catalog preview manifests beyond the expanded safety ceilings',()=>{
+ const f=fixture();
+ f.manifest.source_index_pages=500001;
+ assert.throws(()=>validateManifest(f.manifest),/page_catalog_source_count_invalid/);
+ f.manifest.source_index_pages=262636;
+ f.manifest.catalog_count=50001;
+ assert.throws(()=>validateManifest(f.manifest),/page_catalog_counts_invalid/);
+ f.manifest.catalog_count=29451;
+ f.manifest.record_count=3000001;
+ assert.throws(()=>validateManifest(f.manifest),/page_catalog_counts_invalid/);
 });
 
 test('validates the compressed registry and global records against the manifest',()=>{
@@ -288,9 +308,9 @@ test('loads the live catalog manifest after index files exceed twenty thousand a
  assert.equal(loaded.records.length,3);
 });
 
-test('rejects a page-catalog manifest beyond the forty-thousand-file safety ceiling', () => {
+test('rejects a page-catalog manifest beyond the fifty-thousand-file safety ceiling', () => {
  const f=fixture();
- f.manifest.files=Array.from({length:40001},(_,index)=>({
+ f.manifest.files=Array.from({length:50001},(_,index)=>({
   file:'search-index/overflow-'+String(index)+'.json.gz',
   bytes:1,sha256:'a'.repeat(64),items:0
  }));
@@ -300,9 +320,9 @@ test('rejects a page-catalog manifest beyond the forty-thousand-file safety ceil
  );
 });
 
-test('rejects page-catalog manifest bytes beyond the eight-megabyte safety ceiling', async () => {
+test('rejects page-catalog manifest bytes beyond the twelve-megabyte safety ceiling', async () => {
  const f=fixture();
- const oversized=Buffer.from(JSON.stringify(f.manifest).padEnd(8000001,' '));
+ const oversized=Buffer.from(JSON.stringify(f.manifest).padEnd(12000001,' '));
  await assert.rejects(
   loadPageDerivedCatalogsFromManifest(f.manifest,'f'.repeat(40),oversized,async()=>f.registry),
   /page_catalog_manifest_raw_size_invalid/
