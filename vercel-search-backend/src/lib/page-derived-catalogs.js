@@ -453,12 +453,12 @@ function resolveRelatedRecords(recordId,network,limit=20,offset=0){
  const size=Math.max(1,Math.min(50,Number.isInteger(limit)?limit:20));
  return {
   record_id:key,
-  owner_record:{record_id:owner.record_id,title:owner.title,record_type:owner.record_type,description:owner.description||'',source_urls:owner.source_urls||[],source_page_ids:owner.source_page_ids||[],catalog_ids:owner.catalog_ids||[]},
+  owner_record:{record_id:owner.record_id,record_catalog_id:'record-catalog:'+crypto.createHash('sha256').update(key).digest('hex').slice(0,24),title:owner.title,record_type:owner.record_type,description:owner.description||'',source_urls:owner.source_urls||[],source_page_ids:owner.source_page_ids||[],catalog_ids:owner.catalog_ids||[]},
   related_count:ordered.length,
   offset:start,
   limit:size,
   has_more:start+size<ordered.length,
-  related_records:ordered.slice(start,start+size).map(record=>({record_id:record.record_id,title:record.title,record_type:record.record_type,description:record.description||'',source_urls:record.source_urls||[],source_page_ids:record.source_page_ids||[],catalog_ids:record.catalog_ids||[],last_seen_at:record.last_seen_at||null,source_terms_status:record.source_terms_status||'not_reviewed',record_level_clearance:record.record_level_clearance||'not_reviewed',commercial_eligible:false}))
+  related_records:ordered.slice(start,start+size).map(record=>({record_id:record.record_id,record_catalog_id:'record-catalog:'+crypto.createHash('sha256').update(record.record_id).digest('hex').slice(0,24),title:record.title,record_type:record.record_type,description:record.description||'',source_urls:record.source_urls||[],source_page_ids:record.source_page_ids||[],catalog_ids:record.catalog_ids||[],last_seen_at:record.last_seen_at||null,source_terms_status:record.source_terms_status||'not_reviewed',record_level_clearance:record.record_level_clearance||'not_reviewed',commercial_eligible:false}))
  };
 }
 function matchesPageIndexSnapshot(pageDerived,pageIndex){
