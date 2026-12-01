@@ -37,6 +37,10 @@
       "destination": "https://everythinghub-search-backend.vercel.app/api/health"
     },
     {
+      "source": "/api/record",
+      "destination": "https://everythinghub-search-backend.vercel.app/api/record"
+    },
+    {
       "source": "/topics",
       "destination": "/discover/"
     },
