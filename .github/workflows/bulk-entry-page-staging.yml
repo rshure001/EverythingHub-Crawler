@@ -1,0 +1,31 @@
+name: Bulk entry-page staging tests
+
+on:
+  pull_request:
+    paths:
+      - "crawler/bulk_entry_page_materializer.py"
+      - "crawler/catalog_page_analysis.py"
+      - "crawler/test_bulk_entry_page_materializer.py"
+      - ".github/workflows/bulk-entry-page-staging.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bulk-entry-page-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile staging modules
+        working-directory: crawler
+        run: python -m py_compile bulk_entry_page_materializer.py catalog_page_analysis.py
+      - name: Run bulk entry-page tests
+        working-directory: crawler
+        run: python -m unittest test_bulk_entry_page_materializer -v
