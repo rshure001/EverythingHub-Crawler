@@ -40,9 +40,11 @@ test('related records use canonical record IDs and deduplicate shared membership
  };
  const result=resolveRelatedRecords('owner',network,1,0);
  assert.equal(result.owner_record.record_id,'owner');
+ assert.equal(result.owner_record.record_catalog_id,'record-catalog:'+crypto.createHash('sha256').update('owner').digest('hex').slice(0,24));
  assert.equal(result.related_count,2);
  assert.equal(result.related_records.length,1);
  assert.equal(result.related_records[0].record_id,'related-a');
+ assert.equal(result.related_records[0].record_catalog_id,'record-catalog:'+crypto.createHash('sha256').update('related-a').digest('hex').slice(0,24));
  assert.equal(result.has_more,true);
  const next=resolveRelatedRecords('owner',network,1,1);
  assert.equal(next.related_records[0].record_id,'related-b');

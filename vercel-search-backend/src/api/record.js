@@ -18,8 +18,12 @@ module.exports = async function handler(req, res) {
 
   const params = new URL(req.url, 'https://everythinghub.invalid').searchParams;
   const recordId = String(params.get('record_id') || '').trim();
+  const query = String(params.get('q') || '').trim();
   if (!recordId || recordId.length > 160) {
     return res.status(400).json({ error: 'record_id_required' });
+  }
+  if (!query || query.length > 160) {
+    return res.status(400).json({ error: 'record_query_required' });
   }
   const limit = Number(params.get('limit') || 20);
   const offset = Number(params.get('offset') || 0);
@@ -29,7 +33,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const network = await loadPageDerivedCatalogs();
+    const network = await loadPageDerivedCatalogs(query);
     const result = resolveRelatedRecords(recordId, network, limit, offset);
     if (!result) return res.status(404).json({ error: 'record_not_found' });
     return res.status(200).json({
